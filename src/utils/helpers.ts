@@ -169,7 +169,7 @@ export function downloadChecklistPNG(
   ctx.fillText(t.app.scamWarning, 50, y + 6);
 
   const link = document.createElement('a');
-  link.download = `yojana-sathi-checklist-${Date.now()}.png`;
+  link.download = `yojana-saathi-checklist-${Date.now()}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 }

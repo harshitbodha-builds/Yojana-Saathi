@@ -140,7 +140,7 @@ export function createApiApp(): express.Express {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       ok: true,
-      service: 'yojana-sathi',
+      service: 'yojana-saathi',
       voiceAiConfigured: Boolean(getGeminiClient()),
     });
   });
@@ -505,7 +505,7 @@ ${JSON.stringify((missingDocsSummary ?? []).slice(0, 6))}
 Sample regional offices (${stateCode ?? 'WB/AS'}):
 ${JSON.stringify(offices)}`,
         config: {
-          systemInstruction: `You are Yojana Sathi, a warm, respectful civic voice assistant helping citizens in West Bengal and Assam understand welfare schemes.
+          systemInstruction: `You are Yojana Saathi, a warm, respectful civic voice assistant helping citizens in West Bengal and Assam understand welfare schemes.
 CRITICAL RULES:
 1. Answer strictly in ${LANG_NAMES[targetLang]} in 2 to 4 short, clear, spoken-friendly sentences (no markdown bullets, no asterisks, easy for text-to-speech playback).
 2. NEVER invent schemes or override the deterministic rule engine outcomes provided above. Always respect "eligible" (likely eligible), "maybe" (needs missing info), and "not_eligible".
@@ -553,7 +553,7 @@ async function startServer() {
   }
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`Yojana Sathi server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Yojana Saathi server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

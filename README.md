@@ -1,8 +1,8 @@
-# Yojana Sathi · যোজনা সাথী
+# Yojana Saathi · যোজনা সাথী
 
 An offline-first, multilingual civic PWA that helps citizens in **West Bengal** and **Assam** discover Central and State welfare schemes they may qualify for, plan missing documents, locate nearby application offices, and track applications privately on their own device.
 
-> **Important Notice**: Always verify scheme details with the issuing government office before applying. Yojana Sathi is a citizen guidance tool—not an official government app—and applications for welfare schemes are free (never pay an agent or middleman).
+> **Important Notice**: Always verify scheme details with the issuing government office before applying. Yojana Saathi is a citizen guidance tool—not an official government app—and applications for welfare schemes are free (never pay an agent or middleman).
 
 ---
 

@@ -1,6 +1,6 @@
 export const en = {
   app: {
-    name: 'Yojana Sathi',
+    name: 'Yojana Saathi',
     tagline: 'Speak. Find schemes you qualify for. Get exact documents to bring and where to go.',
     disclaimer: 'Likely eligible. Final decision by government office. Not an official government app.',
     placeholderNotice: 'Pilot prototype · Placeholder scheme data marked Unverified until checked with official sources.',

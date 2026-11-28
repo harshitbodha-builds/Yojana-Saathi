@@ -468,7 +468,7 @@ export default function App() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F4EF] text-stone-700 text-sm font-semibold">
-        Yojana Sathi…
+        Yojana Saathi…
       </div>
     );
   }

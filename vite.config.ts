@@ -15,8 +15,8 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Yojana Sathi · যোজনা সাথী',
-          short_name: 'Yojana Sathi',
+          name: 'Yojana Saathi · যোজনা সাথী',
+          short_name: 'Yojana Saathi',
           description: 'Speak. Find schemes you qualify for. Get exact documents to bring and where to go.',
           theme_color: '#0f4c3a',
           background_color: '#f6f4ef',
