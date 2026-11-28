@@ -9,12 +9,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-schemes-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync-schemes:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -44,7 +50,17 @@ jobs:
           git add public/packs/
           if git diff --cached --quiet; then
             echo "No scheme pack changes detected."
-          else
-            git commit -m "chore(packs): sync Central, WB & Assam government schemes"
-            git push
+            exit 0
           fi
+          git commit -m "chore(packs): sync Central, WB & Assam government schemes"
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin "$BRANCH"
+            if git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep 2
+          done
+          echo "Failed to push after 3 attempts."
+          exit 1
