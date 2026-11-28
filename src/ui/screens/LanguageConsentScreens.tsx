@@ -39,8 +39,8 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12 ys-fade-up">
-      <div className="overflow-hidden rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] shadow-[var(--ys-shadow-card)]">
-        <div className="ys-gamosa-strip" aria-hidden="true" />
+      <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] shadow-[var(--ys-shadow-card)]">
+        <div className="ys-gamosa-strip rounded-t-[19px]" aria-hidden="true" />
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2 min-w-0">
@@ -133,13 +133,14 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
             })}
           </div>
 
-          <div className="mt-6">
+          <div className="sticky bottom-[calc(16px+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 mt-6">
             <Button
               variant="primary"
               size="lg"
               fullWidth
               onClick={onContinue}
               rightIcon={<ArrowRight className="h-5 w-5 stroke-[2]" />}
+              className="shadow-[var(--ghost-glow)] ring-4 ring-[var(--surface-1)]"
             >
               {t.language.continue}
             </Button>
@@ -173,8 +174,8 @@ export const ConsentScreen: React.FC<ConsentScreenProps> = ({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12 ys-fade-up">
-      <div className="overflow-hidden rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] shadow-[var(--ys-shadow-card)]">
-        <div className="ys-gamosa-strip" aria-hidden="true" />
+      <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] shadow-[var(--ys-shadow-card)]">
+        <div className="ys-gamosa-strip rounded-t-[19px]" aria-hidden="true" />
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ys-ink)] text-balance leading-snug">
@@ -233,23 +234,26 @@ export const ConsentScreen: React.FC<ConsentScreenProps> = ({
             <p className="text-sm text-[var(--ys-muted)]">{t.consent.sensitiveLine}</p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={onBack}
-              className="sm:w-1/3"
-            >
-              {t.consent.decline}
-            </Button>
+          <div className="sticky bottom-[calc(16px+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 mt-8">
             <Button
               variant="primary"
               size="lg"
+              fullWidth
               onClick={onAccept}
               leftIcon={<CheckCircle2 className="h-5 w-5 stroke-[2]" />}
-              className="flex-1"
+              className="shadow-[var(--ghost-glow)] ring-4 ring-[var(--surface-1)]"
             >
               {t.consent.accept}
+            </Button>
+          </div>
+          <div className="mt-2.5">
+            <Button
+              variant="secondary"
+              size="lg"
+              fullWidth
+              onClick={onBack}
+            >
+              {t.consent.decline}
             </Button>
           </div>
         </div>

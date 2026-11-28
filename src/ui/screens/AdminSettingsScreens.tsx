@@ -194,6 +194,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ lang, schemes, onSaveS
 interface SettingsScreenProps {
   settings: AppSettings;
   packSource: string;
+  packSummary?: string;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
   onRefreshPacks: () => Promise<void>;
   onClearSession: () => Promise<void>;
@@ -203,6 +204,7 @@ interface SettingsScreenProps {
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   settings,
   packSource,
+  packSummary,
   onUpdateSettings,
   onRefreshPacks,
   onClearSession,
@@ -391,9 +393,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </label>
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-3">
-              <div className="text-xs text-[var(--ys-muted)]">
+              <div className="text-xs text-[var(--ys-muted)] space-y-0.5">
                 <div className="font-bold text-[var(--ys-ink)]">{t.settings.packStatus}</div>
-                <div>Source: {packSource}</div>
+                <div>
+                  Source: <span className="font-semibold text-[var(--ghost)]">{packSource}</span>
+                </div>
+                {packSummary && (
+                  <div className="tabular-nums">{packSummary}</div>
+                )}
               </div>
               <Button
                 variant="secondary"
