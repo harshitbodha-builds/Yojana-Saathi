@@ -1,0 +1,2703 @@
+{
+  "meta": {
+    "name": "Yojana Sathi (working title)",
+    "tagline": "Speak. Find schemes you qualify for. Get exact documents to bring and where to go.",
+    "version": "plan-1.1",
+    "date": "2026-11-27",
+    "budget_constraint": "Free tiers only for pilot. Play Store one-time $25 is only fixed cost.",
+    "data_warning": "All scheme names, limits, offices are PLACEHOLDERS. Never invent real scheme facts. Every scheme must be verified from official source before status=active."
+  },
+  "problem": {
+    "statement": "Millions miss government benefits because they do not know they qualify or lack the right documents.",
+    "existing": [
+      "MyScheme",
+      "UMANG"
+    ],
+    "gap": "Text-heavy, English/Hindi-leaning. No spoken regional guidance, no personal document checklist, no application tracking, no where-to-go detail.",
+    "wedge": "Document-first guidance: what you qualify for, what to bring, which one document unlocks most schemes, where to go."
+  },
+  "scope": {
+    "states": [
+      "West Bengal (stage A)",
+      "Assam (stage B, after WB pilot works)"
+    ],
+    "languages": {
+      "stage_A": [
+        "bn"
+      ],
+      "stage_B": [
+        "as",
+        "bn (Barak Valley)"
+      ],
+      "later": [
+        "Bodo",
+        "Karbi",
+        "Sadri",
+        "Hindi",
+        "Nepali"
+      ]
+    },
+    "target_group_default": "All groups in target_groups modelled. Pilot starts with pilot_1 and pilot_2 groups: women, elderly, BPL/low-income, widows, pregnant mothers, children, disabled. Others unlock as schemes are verified.",
+    "initial_scheme_count": "Pilot: 20 state + 5 central verified for pilot groups. Then add per group as it unlocks.",
+    "platform_order": [
+      "Android app or PWA first",
+      "iOS later"
+    ]
+  },
+  "principles": [
+    "LLM NEVER decides eligibility. Deterministic rules engine decides.",
+    "LLM only optional: messy speech to structured fields, and rewrite text in simple local words. Only when online.",
+    "Buttons are primary input. Voice is helper. Always confirm-back what was understood.",
+    "Offline first. Eligibility runs on device.",
+    "Personal data stays on device by default.",
+    "Multi-state and multi-language from day 1. Nothing hardcoded to WB.",
+    "Every result shows source_url and last_verified. Show 'Likely eligible. Final decision by government office.'",
+    "Never store Aadhaar number or bank account number.",
+    "Test on cheapest 2GB Android phone."
+  ],
+  "users": [
+    {
+      "persona": "Rural woman, low literacy, regional language only",
+      "needs": "voice, icons, big buttons, audio prompts"
+    },
+    {
+      "persona": "Elderly person with helper family member",
+      "needs": "large text, slow speech, family profiles"
+    },
+    {
+      "persona": "Helper: CSC operator, ASHA, Anganwadi worker, NGO",
+      "needs": "many profiles, search, print/share checklist"
+    },
+    {
+      "persona": "Migrant worker (home state differs from current state)",
+      "needs": "home_state and current_state both"
+    },
+    {
+      "persona": "Admin / data steward",
+      "needs": "edit, verify, publish schemes with versions"
+    },
+    {
+      "persona": "Family decision maker covering many groups in one household (farmer father, widowed mother, student daughter)",
+      "needs": "group tags per member, one household view"
+    },
+    {
+      "persona": "Person with multiple tags (example: elderly + disabled + SC)",
+      "needs": "merged result list, no duplicate questions"
+    }
+  ],
+  "features": {
+    "v1_must": [
+      "Language pick with audio on tap",
+      "Consent screen spoken + written, local language",
+      "Voice and button interview, max 5-7 questions, one per screen",
+      "Confirm-back summary before matching",
+      "Offline eligibility with reason ('eligible because age >= X')",
+      "Three outcomes per scheme: Eligible, Maybe (missing info), Not eligible (reason)",
+      "Document gap plan: have / missing / how to get / which schemes it unlocks",
+      "Where to go: office type, address, timings, map link, call button",
+      "Scam warning on every result: no agent fee for free schemes",
+      "Share checklist as image or PDF to WhatsApp",
+      "Delete my data button",
+      "Human fallback: nearest CSC / helper"
+    ],
+    "v2_should": [
+      "Family profiles (one phone, many people)",
+      "Case tracker: docs_ready > applied > app_no_saved > follow_up > outcome",
+      "Local reminders for deadlines and follow-ups (voice note style)",
+      "Document photo scan with on-device OCR, prefill fields, delete photo after use",
+      "Rejection helper: user enters reason, app shows fix steps from curated table",
+      "Helper mode: bulk cases, search, print checklist",
+      "Low-bandwidth mode",
+      "Migrant mode (home + current state)"
+    ],
+    "v3_later": [
+      "IVR / missed-call line for feature phones (paid, needs partner)",
+      "Scheme-change alerts",
+      "Grievance escalation guide",
+      "Multi-state packs beyond WB and Assam",
+      "Impact dashboard for NGOs and govt",
+      "Offline-first helper PWA",
+      "Optional login with OTP once funded"
+    ],
+    "accessibility": [
+      "Large font and high contrast",
+      "Icons plus voice for low literacy",
+      "TalkBack support",
+      "Slow speech option",
+      "Voice-only navigation for key flows"
+    ]
+  },
+  "architecture": {
+    "summary": "Client app holds everything personal. Server only serves versioned scheme packs and admin data.",
+    "client_modules": [
+      "ui (screens, theme, i18n)",
+      "voice (asr, tts, confirm-back)",
+      "conversation (state machine, slot filling)",
+      "engine (rules evaluator, matcher, checklist builder)",
+      "storage (local DB: profiles, cases, reminders)",
+      "sync (download scheme pack when online, version check)",
+      "notifications (local reminders)",
+      "offices (nearest office via GPS + OSM)"
+    ],
+    "server_modules": [
+      "pack_api (GET /packs/{state}/latest, GET /packs/{state}/version)",
+      "admin_panel (edit, verify, publish schemes)",
+      "metrics (anonymous, opt-in)"
+    ],
+    "scheme_pack": "One versioned JSON bundle per state plus central, built from YAML in Git, cached on device, checked on Wi-Fi.",
+    "data_flow": [
+      "User speaks or taps",
+      "ASR to text (confidence gate)",
+      "Field extractor: regex/buttons first, optional LLM when online",
+      "Confirm-back",
+      "Rules engine (three-valued logic) over scheme pack",
+      "Next-question picker chooses field resolving most Maybe schemes",
+      "Checklist builder: eligible schemes, document gap, unlock counts, offices",
+      "TTS reads top 3, text shows all",
+      "Save case locally, schedule local reminders"
+    ]
+  },
+  "tech_stack": {
+    "production_target": {
+      "app": "Flutter (Dart), Android first",
+      "local_db": "SQLite via drift or Isar",
+      "backend": "Supabase free tier or FastAPI on Render/Fly/Oracle always-free",
+      "push_and_analytics": "Firebase Cloud Messaging, Crashlytics (no personal data)",
+      "asr": "Android SpeechRecognizer first; Bhashini upgrade; Vosk/Whisper-small for offline",
+      "tts": "Android system TTS first; Bhashini upgrade",
+      "ocr": "Google ML Kit on-device (test Bengali/Assamese quality)",
+      "maps": "OpenStreetMap via flutter_map",
+      "admin": "Next.js or Supabase dashboard",
+      "scheme_source_of_truth": "YAML in Git, CI validates and builds packs"
+    },
+    "ai_studio_prototype_target": {
+      "note": "AI Studio builds web apps best. Build a mobile-first installable PWA prototype first (React + TypeScript + Tailwind). Use Web Speech API for ASR/TTS (bn-IN supported in Chrome; Assamese support limited, test). Store data in IndexedDB. Rules engine in TypeScript. Port to Flutter later using the same JSON pack and spec.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "IndexedDB (idb)",
+        "Web Speech API",
+        "Service worker for offline",
+        "Leaflet + OpenStreetMap"
+      ],
+      "optional_llm": "Gemini API call only for free-speech field extraction, strict JSON output, never eligibility"
+    },
+    "avoid": [
+      "Paid SMS OTP",
+      "Paid WhatsApp templates for reminders",
+      "Storing Aadhaar numbers",
+      "Scraping thousands of schemes"
+    ]
+  },
+  "fields": {
+    "description": "Fixed profile field list. Add a field only when a scheme needs it.",
+    "list": [
+      {
+        "id": "age",
+        "type": "number",
+        "question_type": "number_picker"
+      },
+      {
+        "id": "gender",
+        "type": "enum",
+        "values": [
+          "female",
+          "male",
+          "transgender",
+          "other"
+        ],
+        "question_type": "buttons"
+      },
+      {
+        "id": "state",
+        "type": "enum",
+        "values": [
+          "WB",
+          "AS"
+        ],
+        "question_type": "gps_or_buttons"
+      },
+      {
+        "id": "district",
+        "type": "string",
+        "question_type": "list"
+      },
+      {
+        "id": "occupation",
+        "type": "enum",
+        "values": [
+          "farmer",
+          "tenant_farmer",
+          "fisher",
+          "artisan",
+          "labourer",
+          "construction_worker",
+          "domestic_worker",
+          "street_vendor",
+          "gig_worker",
+          "tea_garden_worker",
+          "homemaker",
+          "student",
+          "self_employed",
+          "entrepreneur",
+          "unemployed",
+          "ex_serviceman",
+          "artist_sportsperson",
+          "other"
+        ],
+        "question_type": "icons"
+      },
+      {
+        "id": "category",
+        "type": "enum",
+        "values": [
+          "general",
+          "sc",
+          "st",
+          "obc",
+          "other"
+        ],
+        "question_type": "buttons"
+      },
+      {
+        "id": "income_band",
+        "type": "enum",
+        "values": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "question_type": "buttons",
+        "note": "ask in bands, not exact"
+      },
+      {
+        "id": "marital_status",
+        "type": "enum",
+        "values": [
+          "unmarried",
+          "married",
+          "widow",
+          "separated",
+          "divorced"
+        ],
+        "question_type": "buttons"
+      },
+      {
+        "id": "is_disabled",
+        "type": "boolean",
+        "question_type": "yes_no"
+      },
+      {
+        "id": "has_ration_card",
+        "type": "boolean",
+        "question_type": "yes_no"
+      },
+      {
+        "id": "has_other_pension",
+        "type": "boolean",
+        "question_type": "yes_no"
+      },
+      {
+        "id": "owns_land",
+        "type": "boolean",
+        "question_type": "yes_no"
+      },
+      {
+        "id": "has_bank_account",
+        "type": "boolean",
+        "question_type": "yes_no"
+      },
+      {
+        "id": "documents_held",
+        "type": "list",
+        "question_type": "checklist_with_icons"
+      },
+      {
+        "id": "home_state",
+        "type": "enum",
+        "question_type": "buttons",
+        "note": "migrant mode"
+      },
+      {
+        "id": "is_pregnant",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_lactating",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "number_of_living_children",
+        "question_type": "number_picker",
+        "type": "number"
+      },
+      {
+        "id": "has_children_under_18",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "child_age",
+        "question_type": "number_picker",
+        "type": "number"
+      },
+      {
+        "id": "has_birth_cert",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_orphan",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "has_guardian",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_in_school",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_student",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "education_level",
+        "question_type": "icons",
+        "type": "enum",
+        "values": [
+          "none",
+          "primary",
+          "upper_primary",
+          "secondary",
+          "higher_secondary",
+          "graduate",
+          "postgraduate",
+          "technical"
+        ]
+      },
+      {
+        "id": "institution_type",
+        "question_type": "buttons",
+        "type": "enum",
+        "values": [
+          "govt",
+          "govt_aided",
+          "private"
+        ]
+      },
+      {
+        "id": "percent_marks_band",
+        "question_type": "buttons",
+        "type": "enum",
+        "values": [
+          "below_50",
+          "50_to_60",
+          "60_to_75",
+          "above_75"
+        ]
+      },
+      {
+        "id": "is_unemployed",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "lives_alone",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "land_size_band",
+        "question_type": "buttons",
+        "type": "enum",
+        "values": [
+          "none",
+          "marginal",
+          "small",
+          "medium",
+          "large"
+        ]
+      },
+      {
+        "id": "is_tenant_farmer",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "has_kisan_credit_card",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_fisher",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_artisan",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_unorganised_worker",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_construction_worker",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_registered_worker",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_domestic_worker",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_street_vendor",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_gig_worker",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_migrant",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_tea_garden_worker",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "disability_type",
+        "question_type": "icons",
+        "type": "enum",
+        "values": [
+          "locomotor",
+          "visual",
+          "hearing",
+          "speech",
+          "intellectual",
+          "mental",
+          "multiple",
+          "other"
+        ]
+      },
+      {
+        "id": "disability_percent_band",
+        "question_type": "buttons",
+        "type": "enum",
+        "values": [
+          "below_40",
+          "40_to_60",
+          "60_to_80",
+          "above_80",
+          "unknown"
+        ]
+      },
+      {
+        "id": "has_chronic_illness",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "illness_type",
+        "question_type": "icons",
+        "type": "enum",
+        "values": [
+          "tb",
+          "cancer",
+          "kidney",
+          "hiv",
+          "diabetes",
+          "heart",
+          "other"
+        ]
+      },
+      {
+        "id": "ration_card_type",
+        "question_type": "buttons",
+        "type": "enum",
+        "values": [
+          "none",
+          "type_a",
+          "type_b",
+          "type_c",
+          "other_state_specific"
+        ]
+      },
+      {
+        "id": "house_type",
+        "question_type": "icons",
+        "type": "enum",
+        "values": [
+          "pucca",
+          "semi_pucca",
+          "kutcha",
+          "homeless"
+        ]
+      },
+      {
+        "id": "is_forest_dweller",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_minority_community",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_shg_member",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_entrepreneur",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "is_ex_serviceman",
+        "question_type": "yes_no",
+        "type": "boolean"
+      },
+      {
+        "id": "disaster_affected",
+        "question_type": "yes_no",
+        "type": "boolean"
+      }
+    ],
+    "note_groups": "Group tags in target_groups are derived from these fields. profile.group_tags is auto-computed and also user-selectable in the group router."
+  },
+  "documents_catalog_sample": {
+    "note": "Placeholders. Verify issuing office, cost, days per state.",
+    "items": [
+      {
+        "id": "aadhaar",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "ration_card",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "income_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "caste_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "residence_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "bank_passbook",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "age_proof",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "disability_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "passport_photo",
+        "how_to_get": "any photo studio",
+        "issuing_office": null,
+        "cost": "small",
+        "typical_days": 0
+      },
+      {
+        "id": "death_cert_spouse",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "mother_child_protection_card",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "immunisation_card",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "birth_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "school_id",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "marksheet",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "education_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "land_record",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "tenancy_proof_or_local_certificate",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "fisher_id_or_society_membership",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "artisan_id_or_trade_proof",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "work_proof_90_days_or_contractor_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "udid_card",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "diagnosis_or_treatment_papers",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "transgender_certificate",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "forest_rights_record_if_any",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "garden_employment_proof",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "damage_assessment_slip",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "shg_membership_proof",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "udyam_registration_if_any",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "discharge_book_or_ppo",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "ex_servicemen_id",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "community_declaration_or_cert",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "caste_cert_obc",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "mobile_linked_to_aadhaar",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "vendor_survey_id_or_local_body_letter",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "migrant_registration_if_any",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "guardian_id",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "performance_or_achievement_proof",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "land_or_residence_proof",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      },
+      {
+        "id": "platform_id",
+        "how_to_get": "TODO verify",
+        "issuing_office": "TODO",
+        "cost": "TODO",
+        "typical_days": null
+      }
+    ]
+  },
+  "scheme_schema": {
+    "format": "YAML per scheme in Git, compiled to JSON pack",
+    "example": {
+      "id": "wb_example_scheme",
+      "level": "state",
+      "state": "WB",
+      "status": "unverified",
+      "name": {
+        "en": "Example scheme",
+        "bn": "TODO"
+      },
+      "benefit": {
+        "en": "TODO",
+        "bn": "TODO"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 25
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 60
+          },
+          {
+            "field": "has_other_pension",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "income_cert"
+          ]
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "TODO"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "TODO official url",
+      "last_verified": null,
+      "verified_by": null,
+      "owner": null,
+      "tests": [
+        {
+          "profile": {
+            "gender": "female",
+            "age": 30,
+            "has_other_pension": false
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "gender": "male",
+            "age": 30
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "gender": "female"
+          },
+          "expect": "maybe",
+          "missing": [
+            "age",
+            "has_other_pension"
+          ]
+        }
+      ],
+      "target_groups": [
+        "women"
+      ]
+    },
+    "status_values": [
+      "active",
+      "paused",
+      "closed",
+      "unverified"
+    ],
+    "publish_flow": "draft > second person verifies > CI runs scheme tests > publish > version bump",
+    "staleness_rule": "If last_verified older than 90 days, show 'confirm at office' note and flag to owner.",
+    "group_tag_note": "Scheme lists target_groups for browsing and analytics only. Eligibility always comes from the eligibility rules."
+  },
+  "rules_engine": {
+    "logic": "Three-valued: yes / no / unknown",
+    "operators": [
+      "==",
+      "!=",
+      ">=",
+      "<=",
+      ">",
+      "<",
+      "in",
+      "contains"
+    ],
+    "combinators": [
+      "all",
+      "any",
+      "not"
+    ],
+    "semantics": {
+      "leaf": "Missing field => unknown with missing={field}. Else compare.",
+      "all": "Any no => no. Else any unknown => unknown (union of missing). Else yes.",
+      "any": "Any yes => yes. Else any unknown => unknown. Else no.",
+      "not": "Flip yes/no, unknown stays unknown."
+    },
+    "scheme_outcome_map": {
+      "yes": "Eligible",
+      "unknown": "Maybe",
+      "no": "Not eligible (show failed condition as reason)"
+    },
+    "next_question_picker": "Count missing fields across Maybe schemes. Ask the most frequent. Stop at max 7 questions or when no Maybe remain.",
+    "document_gap": [
+      "For each Eligible or Maybe scheme, resolve documents against documents_held. any_of satisfied if one held.",
+      "Output have[], missing[] per scheme.",
+      "Aggregate missing docs: doc_id -> list of schemes it unlocks. Sort by unlock count desc.",
+      "Headline card: 'Get <doc>, unlock N schemes.'"
+    ],
+    "required_unit_tests": [
+      "all with missing field returns unknown not no",
+      "all with one hard no returns no even with unknowns",
+      "any with one yes returns yes even with unknowns",
+      "not flips correctly and keeps unknown",
+      "any_of document alternatives",
+      "next question picks most frequent missing field",
+      "every scheme YAML tests block passes"
+    ]
+  },
+  "conversation_design": {
+    "type": "state machine with slot filling, not free-form LLM",
+    "states": [
+      "language",
+      "consent",
+      "state_select",
+      "group_router",
+      "interview",
+      "confirm_back",
+      "results",
+      "doc_gap",
+      "where_to_go",
+      "save_case"
+    ],
+    "rules": [
+      "One question per screen, short sentences, spoken aloud",
+      "Buttons for yes/no and categories",
+      "Income in bands, never exact",
+      "ASR confidence gate: low => 'Sorry, say again?' Never guess",
+      "Confirm-back: 'You said 45 years, farmer, yes?'",
+      "Read top 3 results aloud (about 30 seconds), full list as text",
+      "Use local spoken words, not formal textbook language",
+      "Slow speech option"
+    ],
+    "group_router": {
+      "purpose": "First question after state: 'Who is this for? Pick all that fit.' Large icon chips from target_groups. Multi-select.",
+      "effects": [
+        "Pre-fills known fields (example: tap Widow sets marital_status=widow, gender=female)",
+        "Prioritises questions relevant to chosen groups first",
+        "Always runs ALL schemes in the pack after interview, not only chosen groups, so hidden eligibility is not missed",
+        "Chips shown only for groups with enough verified schemes (group_enable_flag)"
+      ],
+      "fallback": "Skip option: 'Not sure, just ask me'",
+      "household_mode": "After results, offer 'Add another family member' and re-run router for them."
+    }
+  },
+  "screens": [
+    {
+      "id": "language",
+      "desc": "Big native-script buttons, audio on tap"
+    },
+    {
+      "id": "consent",
+      "desc": "Spoken and written plain consent"
+    },
+    {
+      "id": "home",
+      "desc": "Giant mic, tiles: My schemes, My documents, My cases, Near me, Help"
+    },
+    {
+      "id": "interview",
+      "desc": "One question per screen with answer buttons and mic"
+    },
+    {
+      "id": "group_router",
+      "desc": "Icon chips for all enabled groups, multi-select, audio label per chip, skip option"
+    },
+    {
+      "id": "confirm",
+      "desc": "Summary of understood answers, edit or confirm"
+    },
+    {
+      "id": "results",
+      "desc": "Cards with status, reason, benefit, scam warning; top 3 read aloud"
+    },
+    {
+      "id": "scheme_detail",
+      "desc": "Why eligible, docs, steps, cost, source, last_verified"
+    },
+    {
+      "id": "document_wallet",
+      "desc": "Have / missing, how to get, unlocks N schemes"
+    },
+    {
+      "id": "where_to_go",
+      "desc": "Nearest office, timings, map link, call button"
+    },
+    {
+      "id": "case_tracker",
+      "desc": "Stage per scheme, app number, reminders"
+    },
+    {
+      "id": "family",
+      "desc": "Switch between profiles"
+    },
+    {
+      "id": "helper",
+      "desc": "Many profiles, search, print or share checklist"
+    },
+    {
+      "id": "settings",
+      "desc": "Language, text size, slow speech, delete all data, export"
+    },
+    {
+      "id": "household_summary",
+      "desc": "One view for all family members, merged document gap across the household"
+    }
+  ],
+  "data_model": {
+    "local_db_tables": {
+      "profiles": [
+        "id",
+        "relation",
+        "name_or_nickname",
+        "age",
+        "gender",
+        "state",
+        "district",
+        "category",
+        "occupation",
+        "income_band",
+        "marital_status",
+        "flags",
+        "documents_held",
+        "home_state",
+        "created_at",
+        "group_tags"
+      ],
+      "cases": [
+        "id",
+        "profile_id",
+        "scheme_id",
+        "scheme_version",
+        "stage",
+        "app_no",
+        "next_followup",
+        "notes",
+        "updated_at"
+      ],
+      "reminders": [
+        "id",
+        "case_id",
+        "fire_at",
+        "type",
+        "message_key"
+      ],
+      "settings": [
+        "language",
+        "font_scale",
+        "slow_speech",
+        "consent_at",
+        "pack_versions"
+      ]
+    },
+    "server_tables": {
+      "schemes": [
+        "id",
+        "level",
+        "state",
+        "status",
+        "name_i18n",
+        "source_url",
+        "last_verified",
+        "owner"
+      ],
+      "scheme_versions": [
+        "scheme_id",
+        "version",
+        "rules_json",
+        "valid_from"
+      ],
+      "documents": [
+        "id",
+        "name_i18n",
+        "how_to_get_i18n",
+        "issuing_office",
+        "cost",
+        "typical_days"
+      ],
+      "offices": [
+        "id",
+        "type",
+        "name",
+        "address",
+        "lat",
+        "lng",
+        "timings",
+        "district",
+        "state",
+        "verified_at"
+      ],
+      "rejection_reasons": [
+        "id",
+        "scheme_id",
+        "reason_i18n",
+        "fix_steps_i18n"
+      ],
+      "groups": [
+        "id",
+        "name_i18n",
+        "icon",
+        "enabled",
+        "verified_scheme_count"
+      ],
+      "scheme_groups": [
+        "scheme_id",
+        "group_id"
+      ]
+    },
+    "never_store": [
+      "Aadhaar number",
+      "bank account number",
+      "raw document photos after OCR"
+    ]
+  },
+  "per_state_design": {
+    "pack_layout": {
+      "central": "schemes shared across states",
+      "wb": "schemes, offices, documents for West Bengal",
+      "as": "schemes, offices, documents for Assam",
+      "i18n": "bn, as language strings (questions, names, TTS text)"
+    },
+    "rules": [
+      "State chosen by GPS suggestion plus manual override",
+      "Language pack separate from state pack",
+      "Same document may have different issuing office per state",
+      "Central scheme participation verified per state, never assumed",
+      "Bundle Noto Sans Bengali (covers Assamese)",
+      "2026 elections in both states: new governments may rename, change, stop schemes. Treat all as unverified until checked."
+    ]
+  },
+  "privacy_and_trust": [
+    "DPDP Act 2023: consent in local language, purpose limitation, data minimisation, delete button, retention limit",
+    "Data on device by default. Sync opt-in and anonymous",
+    "Photos processed on device then deleted",
+    "Clear label: not an official government app unless partnered",
+    "Crash reports with no personal data",
+    "Helper mode: explicit consent from each citizen before saving their profile"
+  ],
+  "testing": {
+    "unit": "Rules engine and every scheme YAML tests (5+ sample profiles each)",
+    "conversation": "Scripted flows per language",
+    "asr_eval": "100 real clips per language, measure word error rate, include rural, old, noisy, male, female",
+    "device": "Baseline 2GB RAM Android phone",
+    "field": "30 real users, observe without helping, measure completion and wrong-answer rate",
+    "regression": "Scheme edit reruns its own tests in CI",
+    "performance_targets": {
+      "apk_size_mb": 20,
+      "first_screen_seconds": 3
+    }
+  },
+  "roadmap": [
+    {
+      "phase": 0,
+      "weeks": "1-2",
+      "name": "Research",
+      "deliver": [
+        "Confirm target group",
+        "Verify schemes for pilot_1 and pilot_2 groups first, then queue other groups by rollout_phase",
+        "20 WB + 5 central schemes verified with sources",
+        "Paper test with 10 people"
+      ]
+    },
+    {
+      "phase": 1,
+      "weeks": "3-4",
+      "name": "Engine",
+      "deliver": [
+        "Rules engine with tests",
+        "Pack builder + validator",
+        "CI"
+      ]
+    },
+    {
+      "phase": 2,
+      "weeks": "5-8",
+      "name": "App core",
+      "deliver": [
+        "Bengali UI, buttons interview",
+        "Results, doc wallet, local DB",
+        "Offline works"
+      ]
+    },
+    {
+      "phase": 3,
+      "weeks": "9-11",
+      "name": "Voice",
+      "deliver": [
+        "ASR/TTS",
+        "Confirm-back",
+        "100-clip test"
+      ]
+    },
+    {
+      "phase": 4,
+      "weeks": "12-16",
+      "name": "WB pilot",
+      "deliver": [
+        "1 CSC/NGO partner, 100 users",
+        "Case tracker, reminders, offices, metrics"
+      ]
+    },
+    {
+      "phase": 5,
+      "weeks": "17-20",
+      "name": "Assam pack",
+      "deliver": [
+        "20 Assam schemes",
+        "Assamese strings and voice test",
+        "1 NGO partner in Assam"
+      ]
+    },
+    {
+      "phase": 6,
+      "weeks": "21-24",
+      "name": "Launch",
+      "deliver": [
+        "Helper mode, OCR, rejection helper",
+        "Play Store",
+        "Funding pitch with two-state data"
+      ]
+    },
+    {
+      "phase": 7,
+      "weeks": "25+",
+      "name": "Group expansion",
+      "deliver": [
+        "Unlock phase_3 groups, then phase_4, phase_5",
+        "Each group: 5+ verified schemes, doc entries, fix steps, voice test"
+      ]
+    }
+  ],
+  "metrics": [
+    "Completion rate of interview",
+    "Schemes found per user",
+    "Document gaps closed",
+    "Applications started and approved (user-reported)",
+    "ASR failure rate",
+    "Helper cases per day",
+    "Data freshness: % schemes verified in last 90 days",
+    "Trips saved (survey)",
+    "Users and schemes found per group (to see which groups are underserved)",
+    "Group chips unlocked vs planned"
+  ],
+  "risks": [
+    {
+      "risk": "Stale or wrong scheme data",
+      "fix": "Owners, monthly review, last_verified shown, 'confirm at office'"
+    },
+    {
+      "risk": "ASR fails on dialects",
+      "fix": "Buttons primary, confirm-back, helper mode"
+    },
+    {
+      "risk": "No distribution",
+      "fix": "CSC, Anganwadi, ASHA, NGO networks; share APK/PWA link by WhatsApp"
+    },
+    {
+      "risk": "No funding",
+      "fix": "Pilot data pitch to NGO, CSR, govt at month 4"
+    },
+    {
+      "risk": "Scope creep",
+      "fix": "One state, one group, one language until pilot works"
+    },
+    {
+      "risk": "Legal reuse of scheme content",
+      "fix": "Manual entry, cite sources, check terms"
+    },
+    {
+      "risk": "Free tiers sleep or end",
+      "fix": "Fine for pilot; plan paid hosting by scale"
+    },
+    {
+      "risk": "Too many groups dilute data quality",
+      "fix": "Model all groups, enable a group only after 5+ verified schemes. Rollout phases in target_groups."
+    },
+    {
+      "risk": "Sensitive tags (disability, illness, caste, minority, transgender)",
+      "fix": "Optional questions, 'prefer not to say' option, stored only on device, never in analytics, explicit consent line"
+    }
+  ],
+  "open_decisions": [
+    "Confirm pilot partner (CSC/NGO) in West Bengal",
+    "Confirm which pilot groups get verified schemes first (default pilot_1 + pilot_2)",
+    "Confirm which 20 WB schemes after current-status research",
+    "Decide sensitive-tag handling wording with legal/NGO advice"
+  ],
+  "ai_studio_build_instructions": {
+    "role": "You are a senior full-stack engineer. Build this app exactly per this JSON plan.",
+    "global_rules": [
+      "Follow principles[] strictly. Never let an LLM decide eligibility.",
+      "Mobile-first, installable PWA, works offline after first load.",
+      "UI in Bengali with English toggle. All strings in i18n files, no hardcoded text.",
+      "Use placeholder scheme data clearly marked unverified. Do not invent real scheme facts.",
+      "Large touch targets, large fonts, high contrast, icons with every button.",
+      "Write unit tests for the rules engine.",
+      "Support multi-tag profiles. Group is a tag, never a silo. Sample pack must include at least one placeholder scheme tagged to each of 5 different groups to test the router."
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Scaffold",
+        "prompt": "Create React + TypeScript + Tailwind PWA with folders: engine, voice, conversation, storage, i18n, packs, ui. Add service worker and manifest. Add IndexedDB wrapper."
+      },
+      {
+        "step": 2,
+        "title": "Rules engine",
+        "prompt": "Implement three-valued rules engine per rules_engine spec in TypeScript (evalRule, combine, nextQuestion, documentGap with unlock counts). Add Vitest tests listed in required_unit_tests."
+      },
+      {
+        "step": 3,
+        "title": "Scheme pack loader",
+        "prompt": "Create sample pack JSON (central + wb) with 8 placeholder schemes following scheme_schema including tests block. Loader caches pack in IndexedDB and shows last_verified. Add a script that runs each scheme's tests."
+      },
+      {
+        "step": 4,
+        "title": "Conversation state machine",
+        "prompt": "Implement states per conversation_design. Slot filling from fields.list. Max 7 questions. Next question chosen by nextQuestion(). Confirm-back screen before results."
+      },
+      {
+        "step": 5,
+        "title": "Groups and group router",
+        "prompt": "Load target_groups from this JSON as groups.json. Build group router screen: icon chips, multi-select, skip option, audio label per chip. Selecting chips pre-fills fields (profile_fields) and reorders questions, but matching still runs over ALL schemes. Hide chips for groups with fewer than 5 verified active schemes. Add household mode: add another member, merged document gap. Sensitive groups (disability, chronic illness, caste, minority, transgender) need 'prefer not to say'."
+      },
+      {
+        "step": 6,
+        "title": "UI screens",
+        "prompt": "Build all screens in screens[] with Bengali strings, giant mic button, large buttons with icons, scam warning banner on results, disclaimer footer."
+      },
+      {
+        "step": 7,
+        "title": "Voice",
+        "prompt": "Add Web Speech API ASR (bn-IN) and speechSynthesis TTS. Confidence gate, 'say again' flow, slow speech toggle. Read top 3 results aloud. Graceful fallback to buttons if unsupported."
+      },
+      {
+        "step": 8,
+        "title": "Document wallet and where-to-go",
+        "prompt": "Document wallet with have/missing and 'unlocks N schemes'. Offices list from pack with Leaflet + OpenStreetMap, nearest by GPS, call button."
+      },
+      {
+        "step": 9,
+        "title": "Cases, family, reminders",
+        "prompt": "Case tracker stages, family profiles, local reminders using Notification API where available plus in-app reminder list."
+      },
+      {
+        "step": 10,
+        "title": "Share and privacy",
+        "prompt": "Generate checklist as image/PDF for WhatsApp share. Add delete-all-data, export, consent record. Never store Aadhaar or bank numbers."
+      },
+      {
+        "step": 11,
+        "title": "Helper mode and admin",
+        "prompt": "Helper mode: many profiles, search, print checklist. Simple admin page to edit scheme JSON with validation, verify flag, and version bump."
+      },
+      {
+        "step": 12,
+        "title": "Optional LLM extraction",
+        "prompt": "Optional Gemini call to turn free speech text into the fields JSON (strict JSON only, no eligibility). Always followed by confirm-back. App must work fully without it."
+      },
+      {
+        "step": 13,
+        "title": "Polish and test",
+        "prompt": "Accessibility pass, low-end performance pass, Lighthouse PWA audit, README with how to port to Flutter reusing the same pack JSON and rules spec."
+      }
+    ],
+    "port_to_flutter_later": "Reuse pack JSON, fields list, rules semantics and test cases. Replace Web Speech with Android SpeechRecognizer/TTS, IndexedDB with SQLite, Leaflet with flutter_map."
+  },
+  "target_groups": {
+    "note": "Group is a tag set, not a silo. One person can have many tags (example: widow + elderly + BPL + SC). Matching runs on fields, never on group alone. Group names above are categories only. Do not treat any benefit_types as verified scheme facts.",
+    "multi_tag_allowed": true,
+    "rollout_note": "All groups are modelled in the data from day 1. Only groups marked pilot_1 and pilot_2 get verified schemes in the first pilot. Others are enabled when their schemes are verified.",
+    "rollout_phases": {
+      "pilot_1": "First verified schemes, first pilot",
+      "pilot_2": "Added within pilot",
+      "phase_3": "After pilot works, before Assam",
+      "phase_4": "Alongside Assam pack",
+      "phase_5": "Region-specific groups with weaker ASR or complex data",
+      "later": "When funded or partner requests"
+    },
+    "groups": [
+      {
+        "id": "women",
+        "name": {
+          "en": "Women",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Adult women: cash support, health, safety, livelihood, self-help groups.",
+        "profile_fields": [
+          "gender",
+          "age",
+          "marital_status",
+          "is_shg_member"
+        ],
+        "benefit_types": [
+          "monthly cash support",
+          "maternity/health",
+          "skill and livelihood",
+          "SHG credit",
+          "safety and legal aid"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "ration_card",
+          "residence_cert"
+        ],
+        "state_notes": {
+          "WB": "TODO verify current state schemes",
+          "AS": "TODO verify current state schemes"
+        },
+        "rollout_phase": "pilot_1",
+        "reach_channels": [
+          "ASHA",
+          "Anganwadi",
+          "SHG meetings",
+          "CSC"
+        ]
+      },
+      {
+        "id": "elderly",
+        "name": {
+          "en": "Elderly (60+)",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Pension, health cover, travel and care support.",
+        "profile_fields": [
+          "age",
+          "has_other_pension",
+          "is_disabled",
+          "lives_alone"
+        ],
+        "benefit_types": [
+          "old age pension",
+          "health insurance",
+          "free/concession travel",
+          "senior care"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "age_proof",
+          "bank_passbook",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "pilot_1",
+        "reach_channels": [
+          "CSC",
+          "post office",
+          "family members",
+          "ASHA"
+        ]
+      },
+      {
+        "id": "widows_single_women",
+        "name": {
+          "en": "Widows and single/separated women",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Widow pension, remarriage and livelihood support, child support.",
+        "profile_fields": [
+          "gender",
+          "marital_status",
+          "has_children_under_18",
+          "age"
+        ],
+        "benefit_types": [
+          "widow pension",
+          "child education support",
+          "livelihood",
+          "legal aid"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "death_cert_spouse",
+          "bank_passbook",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "pilot_2",
+        "reach_channels": [
+          "Anganwadi",
+          "NGO",
+          "CSC"
+        ]
+      },
+      {
+        "id": "pregnant_lactating_mothers",
+        "name": {
+          "en": "Pregnant and lactating mothers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Maternity benefit, nutrition, institutional delivery support.",
+        "profile_fields": [
+          "gender",
+          "is_pregnant",
+          "is_lactating",
+          "number_of_living_children"
+        ],
+        "benefit_types": [
+          "maternity cash benefit",
+          "nutrition support",
+          "delivery and newborn care"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "mother_child_protection_card",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "pilot_2",
+        "reach_channels": [
+          "ASHA",
+          "Anganwadi",
+          "health sub-centre"
+        ]
+      },
+      {
+        "id": "children_infants",
+        "name": {
+          "en": "Children (0-14) and infants",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Nutrition, immunisation, child care, birth registration, school entry.",
+        "profile_fields": [
+          "child_age",
+          "has_birth_cert",
+          "is_orphan",
+          "is_in_school"
+        ],
+        "benefit_types": [
+          "nutrition (Anganwadi)",
+          "immunisation",
+          "school meal and uniform",
+          "child protection"
+        ],
+        "common_documents": [
+          "birth_cert",
+          "aadhaar",
+          "ration_card",
+          "immunisation_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "pilot_2",
+        "reach_channels": [
+          "Anganwadi",
+          "ASHA",
+          "school"
+        ]
+      },
+      {
+        "id": "adolescent_girls",
+        "name": {
+          "en": "Adolescent girls",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Education retention, anti-early-marriage, skill and health support.",
+        "profile_fields": [
+          "gender",
+          "age",
+          "is_student",
+          "education_level"
+        ],
+        "benefit_types": [
+          "education cash support",
+          "bicycle/uniform/books",
+          "health and hygiene",
+          "skill training"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "school_id",
+          "bank_passbook",
+          "age_proof"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "school",
+          "Anganwadi",
+          "NGO"
+        ]
+      },
+      {
+        "id": "students",
+        "name": {
+          "en": "Students",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Scholarships, fee waivers, education loans, hostel and exam support.",
+        "profile_fields": [
+          "age",
+          "is_student",
+          "education_level",
+          "institution_type",
+          "category",
+          "income_band",
+          "percent_marks_band"
+        ],
+        "benefit_types": [
+          "scholarship",
+          "fee waiver",
+          "education loan subsidy",
+          "hostel/stipend",
+          "coaching support"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "income_cert",
+          "caste_cert",
+          "school_id",
+          "marksheet",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "school",
+          "college",
+          "NGO",
+          "CSC"
+        ]
+      },
+      {
+        "id": "unemployed_youth",
+        "name": {
+          "en": "Unemployed youth and job seekers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Skill training, apprenticeships, self-employment loans, employment registration.",
+        "profile_fields": [
+          "age",
+          "is_unemployed",
+          "education_level",
+          "category"
+        ],
+        "benefit_types": [
+          "skill training",
+          "apprenticeship stipend",
+          "self-employment loan subsidy",
+          "employment exchange registration"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "education_cert",
+          "age_proof",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "CSC",
+          "skill centre",
+          "NGO",
+          "college"
+        ]
+      },
+      {
+        "id": "farmers",
+        "name": {
+          "en": "Farmers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Income support, crop insurance, irrigation, credit, equipment subsidy.",
+        "profile_fields": [
+          "occupation",
+          "owns_land",
+          "land_size_band",
+          "is_tenant_farmer",
+          "has_kisan_credit_card"
+        ],
+        "benefit_types": [
+          "income support",
+          "crop insurance",
+          "credit",
+          "irrigation and equipment subsidy",
+          "disaster compensation"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "land_record",
+          "bank_passbook",
+          "residence_cert"
+        ],
+        "state_notes": {
+          "WB": "TODO: land records via state portal",
+          "AS": "TODO: land records, flood compensation relevance"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "Krishi office",
+          "CSC",
+          "FPO",
+          "cooperative"
+        ]
+      },
+      {
+        "id": "tenant_sharecroppers",
+        "name": {
+          "en": "Tenant farmers and sharecroppers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Often excluded since land is not in own name.",
+        "profile_fields": [
+          "occupation",
+          "is_tenant_farmer",
+          "owns_land"
+        ],
+        "benefit_types": [
+          "crop insurance",
+          "relief",
+          "credit alternatives"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "tenancy_proof_or_local_certificate",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "NGO",
+          "Krishi office",
+          "panchayat"
+        ]
+      },
+      {
+        "id": "fishermen",
+        "name": {
+          "en": "Fishermen and fish farmers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Insurance, equipment, relief during ban season, credit.",
+        "profile_fields": [
+          "occupation",
+          "is_fisher"
+        ],
+        "benefit_types": [
+          "insurance",
+          "lean-season relief",
+          "equipment subsidy",
+          "credit"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "fisher_id_or_society_membership",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "fisheries office",
+          "cooperative",
+          "NGO"
+        ]
+      },
+      {
+        "id": "artisans_weavers",
+        "name": {
+          "en": "Artisans, weavers and handicraft workers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Artisan ID, credit, tools, market access, pension.",
+        "profile_fields": [
+          "occupation",
+          "is_artisan"
+        ],
+        "benefit_types": [
+          "artisan card",
+          "tools subsidy",
+          "credit",
+          "marketing support"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "artisan_id_or_trade_proof",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO: handloom/weaving relevance"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "handloom office",
+          "cooperative",
+          "NGO"
+        ]
+      },
+      {
+        "id": "unorganised_workers",
+        "name": {
+          "en": "Unorganised and daily-wage workers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Social security registration, accident cover, pension.",
+        "profile_fields": [
+          "occupation",
+          "is_unorganised_worker",
+          "age",
+          "income_band"
+        ],
+        "benefit_types": [
+          "worker registration card",
+          "accident/health cover",
+          "old-age pension scheme"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "mobile_linked_to_aadhaar"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "CSC",
+          "labour office",
+          "union",
+          "NGO"
+        ]
+      },
+      {
+        "id": "construction_workers",
+        "name": {
+          "en": "Construction workers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Welfare board registration, tools, education, accident cover.",
+        "profile_fields": [
+          "occupation",
+          "is_construction_worker",
+          "is_registered_worker",
+          "age"
+        ],
+        "benefit_types": [
+          "welfare board benefits",
+          "education aid for children",
+          "accident cover",
+          "pension"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "work_proof_90_days_or_contractor_cert",
+          "bank_passbook",
+          "age_proof"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "labour office",
+          "union",
+          "contractor",
+          "NGO"
+        ]
+      },
+      {
+        "id": "domestic_workers",
+        "name": {
+          "en": "Domestic workers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Registration, social security, health cover.",
+        "profile_fields": [
+          "occupation",
+          "is_domestic_worker"
+        ],
+        "benefit_types": [
+          "worker registration",
+          "health/social security",
+          "skills"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "employer_letter_optional"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "NGO",
+          "union",
+          "CSC"
+        ]
+      },
+      {
+        "id": "street_vendors",
+        "name": {
+          "en": "Street vendors and small traders",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Vendor certificate, working-capital loans, digital payment incentive.",
+        "profile_fields": [
+          "occupation",
+          "is_street_vendor"
+        ],
+        "benefit_types": [
+          "vending certificate",
+          "small working-capital loan",
+          "digital payment incentive"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "vendor_survey_id_or_local_body_letter",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "municipality",
+          "CSC",
+          "vendor union"
+        ]
+      },
+      {
+        "id": "gig_platform_workers",
+        "name": {
+          "en": "Gig and platform workers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Registration, accident and health cover where available.",
+        "profile_fields": [
+          "occupation",
+          "is_gig_worker"
+        ],
+        "benefit_types": [
+          "registration",
+          "accident/health cover"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "platform_id"
+        ],
+        "state_notes": {
+          "WB": "TODO verify availability",
+          "AS": "TODO verify availability"
+        },
+        "rollout_phase": "later",
+        "reach_channels": [
+          "worker groups",
+          "NGO"
+        ]
+      },
+      {
+        "id": "migrant_workers",
+        "name": {
+          "en": "Migrant workers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Portability of ration, health and worker benefits; home_state vs current_state.",
+        "profile_fields": [
+          "home_state",
+          "state",
+          "is_migrant"
+        ],
+        "benefit_types": [
+          "ration portability",
+          "worker registration",
+          "health cover",
+          "remittance/bank access"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "ration_card",
+          "bank_passbook",
+          "migrant_registration_if_any"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "NGO",
+          "labour office",
+          "CSC",
+          "worker camps"
+        ]
+      },
+      {
+        "id": "tea_garden_workers",
+        "name": {
+          "en": "Tea garden workers and families",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Plantation welfare, wages, housing, education; strong in Assam and North Bengal (Dooars, Terai, Darjeeling).",
+        "profile_fields": [
+          "occupation",
+          "is_tea_garden_worker",
+          "state",
+          "district"
+        ],
+        "benefit_types": [
+          "plantation welfare",
+          "housing",
+          "children education",
+          "special state schemes"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "garden_employment_proof",
+          "bank_passbook",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO: North Bengal tea belt",
+          "AS": "TODO: tea belt, Sadri/Adivasi languages"
+        },
+        "rollout_phase": "phase_5",
+        "reach_channels": [
+          "garden management",
+          "NGO",
+          "union",
+          "Anganwadi"
+        ]
+      },
+      {
+        "id": "persons_with_disabilities",
+        "name": {
+          "en": "Persons with disabilities",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Disability pension, UDID card, assistive devices, education and job support.",
+        "profile_fields": [
+          "is_disabled",
+          "disability_type",
+          "disability_percent_band",
+          "age"
+        ],
+        "benefit_types": [
+          "disability pension",
+          "assistive devices",
+          "education support",
+          "travel concession",
+          "job reservation info"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "disability_cert",
+          "udid_card",
+          "bank_passbook",
+          "income_cert"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "pilot_2",
+        "reach_channels": [
+          "hospital/medical board",
+          "CSC",
+          "NGO",
+          "special schools"
+        ]
+      },
+      {
+        "id": "chronic_illness_patients",
+        "name": {
+          "en": "Patients with chronic illness (TB, cancer, kidney, HIV etc.)",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Treatment cost support, nutrition aid, travel support, pensions.",
+        "profile_fields": [
+          "has_chronic_illness",
+          "illness_type",
+          "income_band"
+        ],
+        "benefit_types": [
+          "free treatment",
+          "nutrition support",
+          "financial aid",
+          "pension"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "diagnosis_or_treatment_papers",
+          "bank_passbook",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "hospital",
+          "ASHA",
+          "NGO",
+          "health sub-centre"
+        ]
+      },
+      {
+        "id": "bpl_low_income",
+        "name": {
+          "en": "BPL and low-income households",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Food security, health insurance, housing, LPG, electricity.",
+        "profile_fields": [
+          "has_ration_card",
+          "ration_card_type",
+          "income_band",
+          "house_type"
+        ],
+        "benefit_types": [
+          "subsidised food grain",
+          "health insurance",
+          "housing",
+          "cooking gas",
+          "electricity"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "ration_card",
+          "income_cert",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "pilot_1",
+        "reach_channels": [
+          "CSC",
+          "panchayat",
+          "fair price shop",
+          "ASHA"
+        ]
+      },
+      {
+        "id": "housing_seekers",
+        "name": {
+          "en": "Homeless and kutcha-house families",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Rural and urban housing support, toilet, water and electricity connections.",
+        "profile_fields": [
+          "house_type",
+          "owns_land",
+          "has_ration_card",
+          "income_band"
+        ],
+        "benefit_types": [
+          "housing assistance",
+          "toilet",
+          "water connection",
+          "electricity connection"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "land_or_residence_proof",
+          "bank_passbook",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "panchayat",
+          "block office",
+          "municipality"
+        ]
+      },
+      {
+        "id": "sc",
+        "name": {
+          "en": "Scheduled Castes",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Scholarships, loans, housing, hostel, legal protection.",
+        "profile_fields": [
+          "category"
+        ],
+        "benefit_types": [
+          "scholarship",
+          "loan subsidy",
+          "hostel",
+          "legal protection"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "caste_cert",
+          "income_cert",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "CSC",
+          "block office",
+          "NGO",
+          "school"
+        ]
+      },
+      {
+        "id": "st",
+        "name": {
+          "en": "Scheduled Tribes and forest dwellers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Scholarships, forest rights, livelihood, tribal-area programmes.",
+        "profile_fields": [
+          "category",
+          "is_forest_dweller",
+          "district"
+        ],
+        "benefit_types": [
+          "scholarship",
+          "forest rights recognition",
+          "livelihood",
+          "tribal-area programmes"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "caste_cert",
+          "forest_rights_record_if_any",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO: Sixth Schedule/BTC and hill area nuances"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "tribal welfare office",
+          "NGO",
+          "gram sabha"
+        ]
+      },
+      {
+        "id": "obc",
+        "name": {
+          "en": "Other Backward Classes",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Scholarships, loans, hostel; check state OBC list and creamy-layer rules.",
+        "profile_fields": [
+          "category",
+          "income_band"
+        ],
+        "benefit_types": [
+          "scholarship",
+          "loan subsidy",
+          "hostel"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "caste_cert_obc",
+          "income_cert",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO: state OBC list",
+          "AS": "TODO: state OBC/MOBC list"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "CSC",
+          "block office",
+          "school"
+        ]
+      },
+      {
+        "id": "minorities",
+        "name": {
+          "en": "Minority communities",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Scholarships, skill and livelihood, education support.",
+        "profile_fields": [
+          "is_minority_community",
+          "category",
+          "income_band",
+          "is_student"
+        ],
+        "benefit_types": [
+          "scholarship",
+          "skill and livelihood",
+          "coaching support"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "community_declaration_or_cert",
+          "income_cert",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_3",
+        "reach_channels": [
+          "minority affairs office",
+          "NGO",
+          "madrasa/school",
+          "CSC"
+        ]
+      },
+      {
+        "id": "transgender_persons",
+        "name": {
+          "en": "Transgender persons",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Identity certificate, pension, welfare and health support.",
+        "profile_fields": [
+          "gender",
+          "age"
+        ],
+        "benefit_types": [
+          "identity certificate",
+          "pension/welfare",
+          "health support",
+          "skill support"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "transgender_certificate",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "NGO",
+          "community organisations",
+          "CSC"
+        ]
+      },
+      {
+        "id": "orphans_vulnerable_children",
+        "name": {
+          "en": "Orphans and vulnerable children",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Sponsorship, institutional care, education support.",
+        "profile_fields": [
+          "is_orphan",
+          "child_age",
+          "has_guardian"
+        ],
+        "benefit_types": [
+          "sponsorship",
+          "care and education support"
+        ],
+        "common_documents": [
+          "birth_cert",
+          "guardian_id",
+          "aadhaar",
+          "school_id"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "later",
+        "reach_channels": [
+          "child welfare office",
+          "NGO",
+          "Anganwadi"
+        ]
+      },
+      {
+        "id": "self_help_groups_entrepreneurs",
+        "name": {
+          "en": "SHG members, micro-entrepreneurs and MSMEs",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Group credit, interest subvention, training, market linkage.",
+        "profile_fields": [
+          "is_shg_member",
+          "is_entrepreneur",
+          "occupation",
+          "gender"
+        ],
+        "benefit_types": [
+          "group credit",
+          "interest subvention",
+          "entrepreneurship training",
+          "market linkage"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "shg_membership_proof",
+          "udyam_registration_if_any"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "phase_4",
+        "reach_channels": [
+          "SHG federation",
+          "bank",
+          "CSC",
+          "NGO"
+        ]
+      },
+      {
+        "id": "ex_servicemen_families",
+        "name": {
+          "en": "Ex-servicemen, veterans and their families",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Pension, health, resettlement, education aid for dependants.",
+        "profile_fields": [
+          "is_ex_serviceman",
+          "age"
+        ],
+        "benefit_types": [
+          "pension",
+          "health cover",
+          "resettlement",
+          "education aid"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "discharge_book_or_ppo",
+          "bank_passbook",
+          "ex_servicemen_id"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "later",
+        "reach_channels": [
+          "Zila Sainik Board",
+          "CSC"
+        ]
+      },
+      {
+        "id": "disaster_flood_affected",
+        "name": {
+          "en": "Disaster and flood-affected families",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Relief, compensation, housing repair; very relevant in Assam and parts of WB.",
+        "profile_fields": [
+          "disaster_affected",
+          "district",
+          "house_type",
+          "owns_land"
+        ],
+        "benefit_types": [
+          "relief compensation",
+          "housing repair",
+          "crop loss compensation"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "bank_passbook",
+          "damage_assessment_slip",
+          "ration_card"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO: flood and erosion, char areas"
+        },
+        "rollout_phase": "phase_5",
+        "reach_channels": [
+          "revenue circle office",
+          "disaster management office",
+          "NGO",
+          "panchayat"
+        ]
+      },
+      {
+        "id": "sportspersons_artists",
+        "name": {
+          "en": "Sportspersons, artists and folk performers",
+          "bn": "TODO",
+          "as": "TODO"
+        },
+        "description": "Pension, grants, training and recognition schemes.",
+        "profile_fields": [
+          "occupation",
+          "age"
+        ],
+        "benefit_types": [
+          "artist pension",
+          "grants",
+          "training support"
+        ],
+        "common_documents": [
+          "aadhaar",
+          "performance_or_achievement_proof",
+          "bank_passbook"
+        ],
+        "state_notes": {
+          "WB": "TODO",
+          "AS": "TODO"
+        },
+        "rollout_phase": "later",
+        "reach_channels": [
+          "culture office",
+          "sports office",
+          "associations"
+        ]
+      }
+    ],
+    "group_enable_flag": "Group is hidden from the router until it has at least 5 verified active schemes in the loaded pack."
+  }
+}

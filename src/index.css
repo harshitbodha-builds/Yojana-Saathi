@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --ys-canvas: #f6f4ef;
+    --ys-surface: #ffffff;
+    --ys-well: #efece4;
+    --ys-border: #e3ddd1;
+    --ys-ink: #1c1917;
+    --ys-muted: #57534e;
+    --ys-accent: #0f4c3a;
+    --ys-accent-hover: #0a382a;
+    --ys-accent-soft: #eaf3ef;
+    --ys-brass: #925710;
+    --ys-brass-soft: #fbf5e8;
+    font-family: var(--font-sans);
+  }
+
+  html.scale-normal {
+    font-size: 16px;
+  }
+
+  html.scale-large {
+    font-size: 18px;
+  }
+
+  html.scale-xl {
+    font-size: 20px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ys-canvas);
+    color: var(--ys-ink);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ys-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
