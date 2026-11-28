@@ -5,6 +5,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type Request, type Response } from 'express';
 import { GoogleGenAI, Type } from '@google/genai';
+import type { SchemePack } from './src/engine/types';
+import {
+  getAllPackStatuses,
+  normalizePackState,
+  refreshAllPacks,
+  resolvePack,
+  type PackStateKey,
+} from './src/packs/packFeed';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -108,11 +116,7 @@ function normalizeLang(input: unknown): SupportedLang {
   return 'en';
 }
 
-interface PackBundle {
-  CENTRAL: { version: string; schemes: unknown[] };
-  WB: { version: string; schemes: unknown[] };
-  AS: { version: string; schemes: unknown[] };
-}
+type PackBundle = Record<PackStateKey, SchemePack>;
 
 const require = createRequire(import.meta.url);
 
@@ -145,25 +149,56 @@ export function createApiApp(): express.Express {
     });
   });
 
-  // Pack API: GET /api/packs/:state/version and /api/packs/:state/latest
-  app.get('/api/packs/:state/version', (req: Request, res: Response) => {
-    const stateKey = String(req.params.state || '').toUpperCase();
-    if (stateKey !== 'CENTRAL' && stateKey !== 'WB' && stateKey !== 'AS') {
-      res.status(404).json({ error: 'Unknown pack state' });
-      return;
-    }
-    const packs = loadSamplePacks();
-    res.json({ state: stateKey, version: packs[stateKey].version });
+  // Pack Status & Refresh API (Remote Feed -> Synced Local Packs -> Bundled Fallback)
+  app.get('/api/packs/status', async (_req: Request, res: Response) => {
+    const bundled = loadSamplePacks();
+    const packs = await getAllPackStatuses(bundled, __dirname);
+    res.json({
+      ok: true,
+      packs,
+      checkedAt: new Date().toISOString(),
+    });
   });
 
-  app.get('/api/packs/:state/latest', (req: Request, res: Response) => {
-    const stateKey = String(req.params.state || '').toUpperCase();
-    if (stateKey !== 'CENTRAL' && stateKey !== 'WB' && stateKey !== 'AS') {
+  app.post('/api/packs/refresh', async (_req: Request, res: Response) => {
+    const bundled = loadSamplePacks();
+    const result = await refreshAllPacks(bundled, __dirname);
+    res.json({
+      ok: true,
+      ...result,
+      checkedAt: new Date().toISOString(),
+    });
+  });
+
+  // Pack API: GET /api/packs/:state/version and /api/packs/:state/latest
+  app.get('/api/packs/:state/version', async (req: Request, res: Response) => {
+    const stateKey = normalizePackState(String(req.params.state || ''));
+    if (!stateKey) {
       res.status(404).json({ error: 'Unknown pack state' });
       return;
     }
-    const packs = loadSamplePacks();
-    res.json(packs[stateKey]);
+    const bundled = loadSamplePacks();
+    const resolved = await resolvePack(stateKey, bundled[stateKey], __dirname);
+    res.setHeader('X-Pack-Source', resolved.origin);
+    res.json({
+      state: stateKey,
+      version: resolved.pack.version,
+      updatedAt: resolved.pack.updatedAt,
+      source: resolved.origin,
+      schemeCount: resolved.pack.schemes.length,
+    });
+  });
+
+  app.get('/api/packs/:state/latest', async (req: Request, res: Response) => {
+    const stateKey = normalizePackState(String(req.params.state || ''));
+    if (!stateKey) {
+      res.status(404).json({ error: 'Unknown pack state' });
+      return;
+    }
+    const bundled = loadSamplePacks();
+    const resolved = await resolvePack(stateKey, bundled[stateKey], __dirname);
+    res.setHeader('X-Pack-Source', resolved.origin);
+    res.json(resolved.pack);
   });
 
   // Built-in Audio Transcription (MediaRecorder -> Gemini 3.5 Transcribe)

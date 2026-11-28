@@ -115,43 +115,48 @@ export function downloadChecklistPNG(
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  ctx.fillStyle = '#F8FAFC';
+  const styles = getComputedStyle(document.documentElement);
+  const token = (name: string) => styles.getPropertyValue(name).trim();
+
+  ctx.fillStyle = token('--bg');
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Header band
-  ctx.fillStyle = '#065F46';
+  ctx.fillStyle = token('--surface-1');
   ctx.fillRect(0, 0, canvas.width, 104);
+  ctx.fillStyle = token('--border');
+  ctx.fillRect(0, 103, canvas.width, 1);
 
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = token('--text');
   ctx.font = 'bold 30px sans-serif';
   ctx.fillText(`${t.app.name} — ${profile.name_or_nickname || 'Citizen'} (${profile.state ?? 'WB'})`, 36, 52);
   ctx.font = '18px sans-serif';
-  ctx.fillStyle = '#D1FAE5';
+  ctx.fillStyle = token('--text-muted');
   ctx.fillText(t.app.disclaimer, 36, 84);
 
   let y = 150;
-  ctx.fillStyle = '#0F172A';
+  ctx.fillStyle = token('--ghost');
   ctx.font = 'bold 22px sans-serif';
   ctx.fillText(`${t.results.eligible}: ${eligible.length}`, 36, y);
   y += 36;
 
   ctx.font = '18px sans-serif';
-  ctx.fillStyle = '#1E293B';
+  ctx.fillStyle = token('--text');
   for (const ev of eligible.slice(0, 6)) {
     ctx.fillText(`• ${pickLocalized(ev.scheme.name, lang)}`, 48, y);
     y += lineHeight;
   }
 
   y += 18;
-  ctx.fillStyle = '#0F172A';
+  ctx.fillStyle = token('--text');
   ctx.font = 'bold 22px sans-serif';
   ctx.fillText(t.docs.missingSection, 36, y);
   y += 36;
 
   ctx.font = '18px sans-serif';
-  ctx.fillStyle = '#B45309';
+  ctx.fillStyle = token('--warning');
   if (missingRanked.length === 0) {
-    ctx.fillStyle = '#047857';
+    ctx.fillStyle = token('--ghost');
     ctx.fillText('• All required documents marked ready', 48, y);
     y += lineHeight;
   } else {
@@ -162,9 +167,11 @@ export function downloadChecklistPNG(
   }
 
   y += 28;
-  ctx.fillStyle = '#FEF3C7';
+  ctx.fillStyle = token('--surface-2');
   ctx.fillRect(36, y - 24, canvas.width - 72, 48);
-  ctx.fillStyle = '#92400E';
+  ctx.strokeStyle = token('--warning-border');
+  ctx.strokeRect(36, y - 24, canvas.width - 72, 48);
+  ctx.fillStyle = token('--warning');
   ctx.font = 'bold 16px sans-serif';
   ctx.fillText(t.app.scamWarning, 50, y + 6);
 

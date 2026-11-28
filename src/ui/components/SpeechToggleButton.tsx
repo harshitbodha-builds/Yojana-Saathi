@@ -55,12 +55,12 @@ export const SpeechToggleButton: React.FC<SpeechToggleButtonProps> = ({
       onClick={() => toggleSpeakText(speechId, text, lang, { slow: slowSpeech })}
       aria-pressed={isPlayingThis}
       aria-label={ariaLabel ?? (isPlayingThis ? activeLabel : idleLabel)}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border transition disabled:opacity-45 whitespace-nowrap shrink-0 ${
+      className={`inline-flex items-center justify-center gap-1.5 rounded-[12px] border transition disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer ${
         compact ? 'min-h-[40px] min-w-[40px] px-2.5' : 'min-h-[44px] px-3 py-2 text-xs font-semibold'
       } ${
         isPlayingThis
-          ? 'border-[#C8848E] bg-[#FDF2F4] text-[#881337] hover:bg-[#FCE7EB]'
-          : 'border-[#E3DDD1] bg-white text-[#0F4C3A] hover:bg-[#EFECE4]'
+          ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] shadow-[var(--focus-halo)]'
+          : 'border-[var(--border)] bg-[var(--surface-1)] text-[var(--ghost)] hover:bg-[var(--surface-2)] hover:border-[var(--ghost-border)]'
       } ${className}`}
     >
       {isPlayingThis ? <VolumeX className="h-4 w-4 shrink-0" /> : <Volume2 className="h-4 w-4 shrink-0" />}

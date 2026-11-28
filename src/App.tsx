@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Briefcase,
   ClipboardList,
   FileCheck2,
+  FileText,
   Home,
+  LifeBuoy,
   MapPin,
   Mic,
   Settings,
@@ -11,6 +14,7 @@ import {
   Users,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import {
   applyAnswerSideEffects,
@@ -49,7 +53,8 @@ import {
   saveSettings,
   sanitizeProfileForStorage,
 } from './storage/db';
-import { OfflineBanner } from './ui/components/OfflineBanner';
+import { OfflineBanner, useOnlineStatus } from './ui/components/OfflineBanner';
+import { SplashLoader } from './ui/components/SplashLoader';
 import { useSpeechPlayback } from './ui/components/SpeechToggleButton';
 import { AdminScreen, SettingsScreen } from './ui/screens/AdminSettingsScreens';
 import { CasesScreen } from './ui/screens/CasesScreen';
@@ -103,7 +108,10 @@ export default function App() {
   const [singleEditField, setSingleEditField] = useState<string | null>(null);
   const [returnToConfirm, setReturnToConfirm] = useState(false);
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
+  const [helpSheetOpen, setHelpSheetOpen] = useState(false);
   const [pendingDeepLinkSchemeId, setPendingDeepLinkSchemeId] = useState<string | null>(null);
+  const isOnline = useOnlineStatus();
+  const shouldReduceMotion = useReducedMotion();
 
   const settingsRef = useRef<AppSettings>(settings);
   settingsRef.current = settings;
@@ -467,9 +475,10 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F6F4EF] text-stone-700 text-sm font-semibold">
-        Yojana Saathi…
-      </div>
+      <SplashLoader
+        title={t.app.name}
+        subtitle={t.home.editorialBilingualSub}
+      />
     );
   }
 
@@ -477,124 +486,228 @@ export default function App() {
 
   const showCasesNav = activeProfileCases.length > 0 || settings.helper_mode;
 
-  const navItems: Array<{ id: ConversationScreen; label: string; icon: React.ReactNode }> = [
-    { id: 'home', label: t.nav.home, icon: <Home className="h-5 w-5" /> },
-    { id: 'results', label: t.nav.schemes, icon: <ClipboardList className="h-5 w-5" /> },
-    { id: 'doc_gap', label: t.nav.documents, icon: <FileCheck2 className="h-5 w-5" /> },
-    { id: 'where_to_go', label: t.nav.offices, icon: <MapPin className="h-5 w-5" /> },
-    ...(showCasesNav
-      ? [{ id: 'cases' as ConversationScreen, label: t.nav.cases, icon: <Briefcase className="h-5 w-5" /> }]
-      : []),
+  const desktopNavItems: Array<{ id: ConversationScreen; label: string }> = [
+    { id: 'home', label: t.nav.home },
+    { id: 'results', label: t.nav.schemesShort },
+    { id: 'doc_gap', label: t.nav.documents },
+    { id: 'where_to_go', label: t.nav.offices },
+    ...(showCasesNav ? [{ id: 'cases' as ConversationScreen, label: t.nav.cases }] : []),
+  ];
+
+  const isSchemesActive =
+    screen === 'results' ||
+    screen === 'state_select' ||
+    screen === 'group_router' ||
+    screen === 'interview' ||
+    screen === 'confirm_back';
+
+  const isHelpRouteActive =
+    helpSheetOpen ||
+    screen === 'where_to_go' ||
+    screen === 'cases' ||
+    screen === 'family' ||
+    screen === 'helper' ||
+    screen === 'settings' ||
+    screen === 'admin';
+
+  const topLangOptions: Array<{ code: 'en' | 'bn' | 'as'; label: string }> = [
+    { code: 'en', label: 'EN' },
+    { code: 'bn', label: 'বাংলা' },
+    { code: 'as', label: 'অসমীয়া' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF] text-stone-900 flex flex-col pb-16 md:pb-0">
-      {/* Top Bar Contract: 3 clean zones on desktop, compact 48px bar on mobile */}
+    <div className="ys-paper-bg min-h-screen text-[var(--ys-ink)] flex flex-col pb-20 md:pb-0">
+      <a href="#main-content" className="ys-skip-link">
+        Skip to main content
+      </a>
+      {/* Top App Bar: Logo left, EN/বাংলা/অসমীয়া switcher center-right, Works offline pill */}
       {showChrome && (
-        <header className="no-print sticky top-0 z-30 border-b border-[#E3DDD1] bg-[#FAF8F4]/92 backdrop-blur-md">
-          <div className="mx-auto flex h-12 md:h-14 max-w-6xl items-center justify-between gap-4 md:gap-8 px-4">
-            {/* Zone 1: Single-line Brand wordmark */}
+        <header className="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface-1)]">
+          <div className="mx-auto flex h-[54px] md:h-[60px] max-w-6xl items-center justify-between gap-1.5 md:gap-6 px-2.5 sm:px-4">
+            {/* Left: Single-stroke craft emblem + Fraunces wordmark */}
             <button
               type="button"
-              onClick={() => setScreen('home')}
-              className="text-base md:text-lg font-bold tracking-tight text-[#0F4C3A] whitespace-nowrap shrink-0"
+              onClick={() => {
+                setHelpSheetOpen(false);
+                setScreen('home');
+              }}
+              className="flex items-center gap-1.5 sm:gap-2 text-left min-w-0 min-h-[44px] py-1 cursor-pointer"
             >
-              {t.app.name}
+              <svg
+                viewBox="0 0 28 28"
+                fill="none"
+                aria-hidden="true"
+                className="h-6 w-6 shrink-0 text-[var(--ys-green-ink)]"
+              >
+                <rect
+                  x="2.5"
+                  y="2.5"
+                  width="23"
+                  height="23"
+                  rx="7"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                />
+                <path
+                  d="M8.5 16.5C8.5 12 11.5 9 16.5 8.5C16.5 13.5 13.5 16.5 8.5 16.5Z"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="19" cy="19" r="2.2" fill="var(--ghost)" />
+              </svg>
+              <span className="font-serif text-[13px] sm:text-lg font-semibold tracking-tight text-[var(--text)] truncate max-w-[92px] min-[400px]:max-w-[135px] sm:max-w-none">
+                {t.app.name}
+              </span>
             </button>
 
-            {/* Zone 2: Clean single-line nav links on desktop */}
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setScreen(item.id)}
-                  className={`whitespace-nowrap shrink-0 transition-colors hover:text-stone-950 ${
-                    screen === item.id
-                      ? 'text-[#0F4C3A] font-semibold underline decoration-2 underline-offset-8'
-                      : ''
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            {/* Desktop Navigation Links */}
+            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 text-sm font-medium text-[var(--ys-muted)]">
+              {desktopNavItems.map((item) => {
+                const active =
+                  item.id === 'results' ? isSchemesActive : screen === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setScreen(item.id)}
+                    className={`whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[var(--ys-ink)] cursor-pointer ${
+                      active
+                        ? 'text-[var(--ghost)] font-semibold underline decoration-[var(--ghost)] decoration-2 underline-offset-8'
+                        : ''
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </nav>
 
-            {/* Zone 3: Single primary utility action (plus Family only in helper mode) */}
-            <div className="flex items-center gap-2 shrink-0">
-              {settings.helper_mode && (
+            {/* Center-Right: Language Switcher + Works Offline Pill + Desktop utilities */}
+            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+              <div
+                role="group"
+                aria-label="Language switcher"
+                className="inline-flex items-center rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] p-0.5"
+              >
+                {topLangOptions.map((opt) => {
+                  const isCurrent = settings.language === opt.code;
+                  return (
+                    <button
+                      key={opt.code}
+                      type="button"
+                      onClick={() => updateSettingsState({ language: opt.code })}
+                      aria-pressed={isCurrent}
+                      className={`min-h-[32px] sm:min-h-[36px] rounded-[9px] px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap shrink-0 cursor-pointer ${
+                        isCurrent
+                          ? 'bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-1)]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Works offline status pill (ghost green online, warning offline) */}
+              <span
+                role="status"
+                aria-live="polite"
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2 sm:px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
+                  isOnline
+                    ? 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                    : 'border-[var(--warning-border)] bg-[var(--warning-dim)] text-[var(--warning)]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2 w-2 rounded-full shrink-0 ${
+                    isOnline ? 'bg-[var(--ghost)]' : 'bg-[var(--warning)]'
+                  }`}
+                />
+                <span className="hidden min-[400px]:inline">
+                  {isOnline ? t.app.worksOffline : t.app.offlineNow}
+                </span>
+                <span className="min-[400px]:hidden">
+                  {isOnline
+                    ? settings.language === 'bn' || settings.language === 'as'
+                      ? 'অফলাইন'
+                      : 'Offline'
+                    : t.app.offlineNow}
+                </span>
+              </span>
+
+              {/* Desktop / Tablet Secondary Actions */}
+              <div className="hidden md:flex items-center gap-1.5">
+                {settings.helper_mode && (
+                  <button
+                    type="button"
+                    onClick={() => setScreen('family')}
+                    aria-label={t.nav.family}
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-[12px] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                      screen === 'family'
+                        ? 'bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
+                        : 'text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
+                    }`}
+                  >
+                    <Users className="h-4 w-4 stroke-[1.75]" />
+                    <span className="hidden xl:inline">{t.nav.family}</span>
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => setScreen('family')}
-                  aria-label={t.nav.family}
-                  className={`hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition ${
-                    screen === 'family'
-                      ? 'bg-[#EAF3EF] text-[#0A3528]'
-                      : 'text-stone-700 hover:bg-[#EFECE4]'
+                  onClick={() => setVoiceModalOpen(true)}
+                  aria-label={t.voice.askBtn}
+                  className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[12px] border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                    voiceModalOpen
+                      ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                      : 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)] hover:opacity-90'
                   }`}
                 >
-                  <Users className="h-4 w-4" />
-                  <span>{t.nav.family}</span>
+                  <Mic className="h-4 w-4 stroke-[1.75]" />
+                  <span className="hidden xl:inline">{t.voice.askBtn}</span>
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setVoiceModalOpen(true)}
-                aria-label={t.voice.askBtn}
-                className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition ${
-                  voiceModalOpen
-                    ? 'border-[#0F4C3A] bg-[#0F4C3A] text-white'
-                    : 'border-[#C5DDD3] bg-[#EAF3EF] text-[#0F4C3A] hover:bg-[#DCECE5]'
-                }`}
-              >
-                <Mic className="h-4 w-4" />
-                <span className="hidden lg:inline">{t.voice.askBtn}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => updateSettingsState({ speech_enabled: !settings.speech_enabled })}
-                aria-pressed={settings.speech_enabled}
-                aria-label={
-                  settings.speech_enabled
-                    ? playback.speaking
-                      ? t.settings.muteSpeech
-                      : t.settings.speechOn
-                    : t.settings.speechOff
-                }
-                className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition ${
-                  settings.speech_enabled
-                    ? playback.speaking
-                      ? 'border-[#0F4C3A] bg-[#0F4C3A] text-white hover:bg-[#0A382A]'
-                      : 'border-[#E3DDD1] bg-white text-[#0F4C3A] hover:bg-[#EFECE4]'
-                    : 'border-[#E3DDD1] bg-[#EFECE4] text-stone-600 hover:bg-[#E5E0D5]'
-                }`}
-              >
-                {settings.speech_enabled ? (
-                  <Volume2 className={`h-4 w-4 ${playback.speaking ? 'animate-pulse' : ''}`} />
-                ) : (
-                  <VolumeX className="h-4 w-4" />
-                )}
-                <span className="hidden sm:inline">
-                  {settings.speech_enabled
-                    ? playback.speaking
-                      ? t.settings.muteSpeech
-                      : t.settings.speechOn
-                    : t.settings.speechOff}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setScreen('settings')}
-                aria-label={t.nav.settings}
-                className={`inline-flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition ${
-                  screen === 'settings'
-                    ? 'bg-stone-900 text-white'
-                    : 'border border-[#E3DDD1] bg-white text-stone-800 hover:bg-[#EFECE4]'
-                }`}
-              >
-                <Settings className="h-4 w-4" />
-                <span className="hidden sm:inline">{t.nav.settings}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => updateSettingsState({ speech_enabled: !settings.speech_enabled })}
+                  aria-pressed={settings.speech_enabled}
+                  aria-label={
+                    settings.speech_enabled
+                      ? playback.speaking
+                        ? t.settings.muteSpeech
+                        : t.settings.speechOn
+                      : t.settings.speechOff
+                  }
+                  className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-[12px] border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                    settings.speech_enabled
+                      ? playback.speaking
+                        ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--ghost)] hover:border-[var(--ghost-border)]'
+                      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  {settings.speech_enabled ? (
+                    <Volume2 className="h-4 w-4 stroke-[1.75]" />
+                  ) : (
+                    <VolumeX className="h-4 w-4 stroke-[1.75]" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScreen('settings')}
+                  aria-label={t.nav.settings}
+                  className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center gap-1.5 rounded-[12px] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
+                    screen === 'settings'
+                      ? 'bg-[var(--ghost)] text-[var(--on-ghost)]'
+                      : 'border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--ghost-border)]'
+                  }`}
+                >
+                  <Settings className="h-4 w-4 stroke-[1.75]" />
+                </button>
+              </div>
             </div>
           </div>
         </header>
@@ -602,7 +715,13 @@ export default function App() {
 
       <OfflineBanner lang={settings.language} />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <motion.div
+          key={screen}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+        >
         {screen === 'language' && (
           <LanguageScreen
             currentLang={settings.language}
@@ -643,6 +762,10 @@ export default function App() {
             onStartCheck={startFreshInterview}
             onReviewAnswers={() => setScreen('confirm_back')}
             onNavigate={(nextScreen) => setScreen(nextScreen)}
+            onOpenScheme={(schemeId) => {
+              setPendingDeepLinkSchemeId(schemeId);
+              setScreen('results');
+            }}
             onVoiceFieldsExtracted={async (fields) => {
               await updateActiveProfile(fields as Partial<CitizenProfile>);
               setScreen('confirm_back');
@@ -698,6 +821,9 @@ export default function App() {
             selectedGroups={activeProfile.selected_groups ?? []}
             currentValue={activeProfile[currentInterviewField]}
             onAnswer={handleAnswerInterview}
+            onApplyMultiFields={async (fields) => {
+              await updateActiveProfile(fields as Partial<CitizenProfile>);
+            }}
             onSkip={handleSkipInterviewField}
             onBack={handleInterviewBack}
             onFinishEarly={singleEditField ? undefined : () => setScreen('confirm_back')}
@@ -723,6 +849,9 @@ export default function App() {
               setReturnToConfirm(true);
               setScreen('interview');
             }}
+            onUpdateProfileFields={async (fields) => {
+              await updateActiveProfile(fields as Partial<CitizenProfile>);
+            }}
             onConfirm={() => setScreen('results')}
             onBack={() => setScreen('group_router')}
           />
@@ -747,6 +876,9 @@ export default function App() {
               setReturnToConfirm(true);
               setScreen('interview');
             }}
+            onUpdateProfileFields={async (fields) => {
+              await updateActiveProfile(fields as Partial<CitizenProfile>);
+            }}
             onConfirm={() => setScreen('results')}
             onBack={() => setScreen('group_router')}
           />
@@ -765,6 +897,7 @@ export default function App() {
             onApplyExtractedFields={async (fields) => {
               await updateActiveProfile(fields as Partial<CitizenProfile>);
             }}
+            onToggleDocument={handleToggleDocument}
             onSaveCase={handleSaveCase}
             onAnswerField={(fieldId) => {
               setSingleEditField(fieldId);
@@ -896,7 +1029,7 @@ export default function App() {
             packSource={packSource}
             onUpdateSettings={updateSettingsState}
             onRefreshPacks={async () => {
-              const res = await loadAllPacksWithOfflineCache(true);
+              const res = await loadAllPacksWithOfflineCache(true, true);
               setSchemes(res.schemes);
               setPackSource(res.source);
             }}
@@ -904,63 +1037,287 @@ export default function App() {
             onDeleteAllData={handleDeleteAllData}
           />
         )}
+        </motion.div>
       </main>
 
-      {/* Quiet civic disclaimer footer on desktop */}
+      {/* Quiet civic disclaimer footer with thin Assamese gamosa border strip */}
       {showChrome && (
-        <footer className="no-print hidden md:block border-t border-[#E3DDD1] bg-[#FAF8F4] px-4 py-4 text-xs text-stone-500">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-            <span className="inline-flex items-center gap-1.5">
-              <Shield className="h-3.5 w-3.5 text-[#0F4C3A]" />
+        <footer className="no-print bg-[var(--surface-1)] border-t border-[var(--border)]">
+          <div className="ys-gamosa-strip" aria-hidden="true" />
+          <div className="mx-auto flex flex-col sm:flex-row max-w-6xl sm:items-center justify-between gap-3 px-4 py-4 text-xs text-[var(--text-muted)]">
+            <span className="inline-flex items-start sm:items-center gap-2">
+              <Shield className="h-3.5 w-3.5 mt-0.5 sm:mt-0 shrink-0 text-[var(--ghost)] stroke-[1.75]" />
               <span>{t.app.disclaimer}</span>
             </span>
-            {settings.helper_mode && (
-              <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4">
+              {settings.helper_mode && (
                 <button
                   type="button"
                   onClick={() => setScreen('helper')}
-                  className="hover:text-stone-900"
+                  className="hover:text-[var(--text)] cursor-pointer"
                 >
                   {t.nav.helper}
                 </button>
-              </div>
-            )}
+              )}
+              <button
+                type="button"
+                onClick={() => setScreen('settings')}
+                className="hover:text-[var(--text)] cursor-pointer"
+              >
+                {t.nav.settings}
+              </button>
+            </div>
           </div>
         </footer>
       )}
 
-      {/* Mobile Fixed Bottom Thumb Navigation Bar (compact h-14) */}
+      {/* Mobile Help & Support Drawer (keeps all existing routes 1 tap away) */}
+      {showChrome && helpSheetOpen && (
+        <div
+          className="no-print md:hidden fixed inset-0 z-40 flex items-end bg-[var(--backdrop)]"
+          onClick={() => setHelpSheetOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.nav.help}
+            className="w-full rounded-t-[20px] border-t border-[var(--border)] bg-[var(--surface-2)] px-4 pt-3 pb-20 ys-fade-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--ys-border)]" aria-hidden="true" />
+            <div className="flex items-center justify-between pb-3 border-b border-dashed border-[var(--ys-green-ink)]/25">
+              <h2 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+                {t.nav.help}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setHelpSheetOpen(false)}
+                aria-label={t.settings.cancel}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] text-[var(--ys-muted)] hover:bg-[var(--ys-well)] cursor-pointer"
+              >
+                <X className="h-5 w-5 stroke-[1.75]" />
+              </button>
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setHelpSheetOpen(false);
+                  setScreen('where_to_go');
+                }}
+                className={`flex min-h-[48px] items-center gap-3 rounded-[14px] border px-4 py-2.5 text-left text-sm font-semibold transition cursor-pointer ${
+                  screen === 'where_to_go'
+                    ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
+                    : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-ink)]'
+                }`}
+              >
+                <MapPin className="h-5 w-5 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+                <span>{t.nav.offices}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setHelpSheetOpen(false);
+                  setVoiceModalOpen(true);
+                }}
+                className="flex min-h-[48px] items-center gap-3 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-4 py-2.5 text-left text-sm font-semibold text-[var(--ys-ink)] cursor-pointer"
+              >
+                <Mic className="h-5 w-5 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+                <span>{t.voice.askBtn}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setHelpSheetOpen(false);
+                  setScreen('cases');
+                }}
+                className={`flex min-h-[48px] items-center justify-between gap-3 rounded-[14px] border px-4 py-2.5 text-left text-sm font-semibold transition cursor-pointer ${
+                  screen === 'cases'
+                    ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
+                    : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-ink)]'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Briefcase className="h-5 w-5 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+                  <span>{t.nav.cases}</span>
+                </span>
+                {activeProfileCases.length > 0 && (
+                  <span className="tabular-nums text-xs text-[var(--ys-muted)]">
+                    {activeProfileCases.length}
+                  </span>
+                )}
+              </button>
+
+              {settings.helper_mode && (
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHelpSheetOpen(false);
+                      setScreen('family');
+                    }}
+                    className="flex min-h-[48px] items-center gap-2 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ys-ink)] cursor-pointer"
+                  >
+                    <Users className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+                    <span>{t.nav.family}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHelpSheetOpen(false);
+                      setScreen('helper');
+                    }}
+                    className="flex min-h-[48px] items-center gap-2 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-3.5 py-2 text-sm font-semibold text-[var(--ys-ink)] cursor-pointer"
+                  >
+                    <ClipboardList className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+                    <span>{t.nav.helper}</span>
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setHelpSheetOpen(false);
+                  setScreen('settings');
+                }}
+                className={`flex min-h-[48px] items-center gap-3 rounded-[14px] border px-4 py-2.5 text-left text-sm font-semibold transition cursor-pointer ${
+                  screen === 'settings'
+                    ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
+                    : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-ink)]'
+                }`}
+              >
+                <Settings className="h-5 w-5 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+                <span>{t.nav.settings}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Sticky Bottom Navigation: Home, Schemes, Documents, Help */}
       {showChrome && (
         <nav
           aria-label="Primary mobile navigation"
-          className="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#E3DDD1] bg-[#FAF8F4]/95 backdrop-blur-md pb-safe"
+          className="no-print md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border)] bg-[var(--surface-1)] pb-safe"
         >
-          <div className={`grid items-center h-14 ${navItems.length === 5 ? 'grid-cols-5' : 'grid-cols-4'}`}>
-            {navItems.map((item) => {
-              const active = screen === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setScreen(item.id)}
-                  className={`flex flex-col items-center justify-center min-h-[44px] px-1 transition ${
-                    active ? 'text-[#0F4C3A]' : 'text-stone-500'
-                  }`}
-                >
-                  {item.icon}
-                  <span className="mt-0.5 text-[10px] font-semibold tracking-tight truncate max-w-full">
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="grid grid-cols-4 items-center min-h-[60px]">
+            <button
+              type="button"
+              onClick={() => {
+                setHelpSheetOpen(false);
+                setScreen('home');
+              }}
+              aria-current={screen === 'home' && !helpSheetOpen ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
+                screen === 'home' && !helpSheetOpen
+                  ? 'text-[var(--ghost)]'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {screen === 'home' && !helpSheetOpen && (
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
+              )}
+              <span
+                className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
+                  screen === 'home' && !helpSheetOpen ? 'bg-[var(--ghost-dim)]' : ''
+                }`}
+              >
+                <Home className="h-[19px] w-[19px] stroke-[1.85]" />
+              </span>
+              <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold leading-[1.35] text-center max-w-full">
+                {t.nav.home}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setHelpSheetOpen(false);
+                setScreen('results');
+              }}
+              aria-current={isSchemesActive && !helpSheetOpen ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
+                isSchemesActive && !helpSheetOpen
+                  ? 'text-[var(--ghost)]'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {isSchemesActive && !helpSheetOpen && (
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
+              )}
+              <span
+                className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
+                  isSchemesActive && !helpSheetOpen ? 'bg-[var(--ghost-dim)]' : ''
+                }`}
+              >
+                <FileText className="h-[19px] w-[19px] stroke-[1.85]" />
+              </span>
+              <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold leading-[1.35] text-center max-w-full">
+                {t.nav.schemesShort}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setHelpSheetOpen(false);
+                setScreen('doc_gap');
+              }}
+              aria-current={screen === 'doc_gap' && !helpSheetOpen ? 'page' : undefined}
+              className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
+                screen === 'doc_gap' && !helpSheetOpen
+                  ? 'text-[var(--ghost)]'
+                  : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {screen === 'doc_gap' && !helpSheetOpen && (
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
+              )}
+              <span
+                className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
+                  screen === 'doc_gap' && !helpSheetOpen ? 'bg-[var(--ghost-dim)]' : ''
+                }`}
+              >
+                <FileCheck2 className="h-[19px] w-[19px] stroke-[1.85]" />
+              </span>
+              <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold leading-[1.35] text-center max-w-full">
+                {t.nav.documents}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setHelpSheetOpen((prev) => !prev)}
+              aria-expanded={helpSheetOpen}
+              className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
+                isHelpRouteActive ? 'text-[var(--ghost)]' : 'text-[var(--text-muted)]'
+              }`}
+            >
+              {isHelpRouteActive && (
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
+              )}
+              <span
+                className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
+                  isHelpRouteActive ? 'bg-[var(--ghost-dim)]' : ''
+                }`}
+              >
+                <LifeBuoy className="h-[19px] w-[19px] stroke-[1.85]" />
+              </span>
+              <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold leading-[1.35] text-center max-w-full">
+                {t.nav.help}
+              </span>
+            </button>
           </div>
         </nav>
       )}
       {/* Global Built-in Voice Q&A Modal */}
       {voiceModalOpen && (
-        <div className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-stone-950/45 p-0 sm:p-4 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
+        <div className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--backdrop)] p-0 sm:p-4">
+          <div className="w-full max-w-2xl rounded-t-[20px] sm:rounded-[20px] border border-[var(--border)] bg-[var(--surface-2)] overflow-hidden">
             <VoiceAnswerPanel
               lang={settings.language}
               slowSpeech={settings.slow_speech}

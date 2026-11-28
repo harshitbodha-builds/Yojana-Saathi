@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Loader2, Mic, Send, Square, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowRight, Mic, Send, Square, Volume2, VolumeX, X } from 'lucide-react';
 import type { CitizenProfile, LanguageCode, Scheme } from '../../engine/types';
 import { getDict } from '../../i18n';
 import {
@@ -10,7 +10,9 @@ import {
   toggleSpeakText,
 } from '../../voice/speech';
 import { askVoiceQuestion, type VoiceAnswerResult } from '../../voice/voiceAssistant';
+import { Button } from './Button';
 import { useSpeechPlayback } from './SpeechToggleButton';
+import { VoiceTranscriptBubble, type VoiceBubbleState } from './VoiceTranscriptBubble';
 
 interface VoiceAnswerPanelProps {
   lang: LanguageCode;
@@ -38,10 +40,12 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
   const t = getDict(lang);
   const playback = useSpeechPlayback();
   const [question, setQuestion] = useState('');
+  const [liveTranscript, setLiveTranscript] = useState('');
   const [listening, setListening] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [result, setResult] = useState<VoiceAnswerResult | null>(null);
+  const [detectedFields, setDetectedFields] = useState<Record<string, unknown>>({});
   const captureStopRef = useRef<(() => void) | null>(null);
   const captureCancelRef = useRef<(() => void) | null>(null);
 
@@ -60,6 +64,7 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
     const clean = rawQuestion.trim();
     if (!clean) return;
     setErrorMsg('');
+    setLiveTranscript(clean);
     setProcessing(true);
     try {
       const answer = await askVoiceQuestion({
@@ -69,8 +74,10 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
         schemes,
       });
       setResult(answer);
-      if (Object.keys(answer.extractedFields).length > 0 && onApplyExtractedFields) {
-        await onApplyExtractedFields(answer.extractedFields);
+      const extracted = answer.extractedFields ?? {};
+      setDetectedFields(extracted);
+      if (Object.keys(extracted).length > 0 && onApplyExtractedFields) {
+        await onApplyExtractedFields(extracted);
       }
       if (speechEnabled && answer.answerText) {
         speakText(answer.answerText, lang, {
@@ -96,8 +103,11 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
       return;
     }
     stopSpeaking();
+    setLiveTranscript('');
     setListening(true);
-    const capture = startVoiceCapture(lang);
+    const capture = startVoiceCapture(lang, {
+      onInterim: (interim) => setLiveTranscript(interim),
+    });
     captureStopRef.current = capture.stop;
     captureCancelRef.current = capture.cancel;
     try {
@@ -113,6 +123,7 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
         return;
       }
       setQuestion(res.transcript);
+      setLiveTranscript(res.transcript);
       await submitQuestion(res.transcript);
     } catch (err) {
       captureStopRef.current = null;
@@ -127,16 +138,45 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
     }
   };
 
+  const bubbleState: VoiceBubbleState = listening
+    ? 'listening'
+    : processing
+      ? 'processing'
+      : errorMsg
+        ? 'error'
+        : 'idle';
+
+  const handleEditDetectedField = (fieldId: string, newValue: unknown) => {
+    setDetectedFields((prev) => ({ ...prev, [fieldId]: newValue }));
+    if (onApplyExtractedFields) {
+      void onApplyExtractedFields({ [fieldId]: newValue });
+    }
+  };
+
+  const handleRemoveDetectedField = (fieldId: string) => {
+    setDetectedFields((prev) => {
+      const next = { ...prev };
+      delete next[fieldId];
+      return next;
+    });
+  };
+
   return (
     <div
-      className={`rounded-3xl border border-[#D8D1C4] bg-white shadow-sm ${
-        compact ? 'p-4 sm:p-5 space-y-3' : 'p-5 sm:p-6 space-y-4'
+      className={`rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] shadow-[var(--ys-shadow-card)] ${
+        compact ? 'p-4 sm:p-5 space-y-3.5' : 'p-5 sm:p-6 space-y-4'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-stone-900">{t.voice.panelTitle}</h2>
-          {!compact && <p className="mt-0.5 text-xs sm:text-sm text-stone-600">{t.voice.panelSubtitle}</p>}
+          <h2 className="font-serif text-lg sm:text-xl font-semibold text-[var(--ys-ink)] leading-snug">
+            {t.voice.panelTitle}
+          </h2>
+          {!compact && (
+            <p className="mt-1 text-xs sm:text-sm text-[var(--ys-muted)]">
+              {t.voice.panelSubtitle}
+            </p>
+          )}
         </div>
         {onClose && (
           <button
@@ -147,106 +187,126 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
               onClose();
             }}
             aria-label="Close"
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-[#E3DDD1] text-stone-600 hover:bg-[#EFECE4] shrink-0"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-muted)] hover:bg-[var(--ys-well)] hover:text-[var(--ys-ink)] shrink-0 cursor-pointer"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4 stroke-[1.85]" />
           </button>
         )}
       </div>
 
-      {/* Primary Tap-to-Speak + Text Question Row */}
-      <div className="flex flex-col sm:flex-row gap-2.5">
-        <button
-          type="button"
-          onClick={handleMicToggle}
-          disabled={processing}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-bold transition whitespace-nowrap shrink-0 disabled:opacity-50 ${
-            listening
-              ? 'bg-[#9F1239] text-white hover:bg-[#881337]'
-              : 'bg-[#0F4C3A] text-white hover:bg-[#0A382A]'
-          }`}
-        >
-          {listening ? <Square className="h-4 w-4 animate-pulse" /> : <Mic className="h-4 w-4" />}
-          <span>{listening ? t.voice.stopListening : t.voice.startListening}</span>
-        </button>
+      {/* Live Speech Bubble + Offline Notice + Editable Extracted Chips */}
+      <VoiceTranscriptBubble
+        lang={lang}
+        state={bubbleState}
+        transcript={liveTranscript}
+        errorMessage={errorMsg}
+        processingText={t.voice.answeringVoice}
+        detectedFields={detectedFields}
+        onEditField={handleEditDetectedField}
+        onRemoveField={handleRemoveDetectedField}
+      />
 
-        <div className="flex flex-1 gap-2">
-          <input
-            type="text"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && question.trim() && !processing) {
-                void submitQuestion(question);
-              }
-            }}
-            placeholder={t.voice.inputPlaceholder}
-            className="min-h-[48px] min-w-0 flex-1 rounded-2xl border border-[#D8D1C4] bg-[#F8F6F2] px-4 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#0F4C3A] focus:bg-white focus:outline-none"
-          />
-          <button
-            type="button"
-            disabled={!question.trim() || processing || listening}
-            onClick={() => void submitQuestion(question)}
-            aria-label={t.voice.sendQuestion}
-            className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-800 disabled:opacity-40 whitespace-nowrap shrink-0"
-          >
-            {processing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            <span className="hidden sm:inline">{t.voice.sendQuestion}</span>
-          </button>
-        </div>
-      </div>
-
-      {processing && (
-        <div className="flex items-center gap-2 rounded-xl bg-[#EAF3EF] border border-[#C5DDD3] px-4 py-2.5 text-xs font-semibold text-[#0A3528]">
-          <Loader2 className="h-4 w-4 animate-spin shrink-0" />
-          <span>{t.voice.answeringVoice}</span>
-        </div>
-      )}
-
-      {errorMsg && (
-        <div className="rounded-xl border border-[#E6D3AE] bg-[#FBF5E8] px-4 py-2.5 text-xs sm:text-sm text-[#5D3608]">
-          {errorMsg}
-        </div>
-      )}
-
+      {/* Spoken Answer Card */}
       {result && (
-        <div className="rounded-2xl border border-[#C5DDD3] bg-[#F3F8F6] p-4 space-y-3">
+        <div className="rounded-[16px] border border-[var(--ys-sage-border)] bg-[var(--ys-sage)]/55 p-4 space-y-3 ys-fade-up">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#0F4C3A]">{t.voice.answerLabel}</span>
+            <span className="text-xs font-bold text-[var(--ys-green-ink)]">
+              {t.voice.answerLabel}
+            </span>
             <button
               type="button"
               disabled={!speechEnabled}
               onClick={() =>
                 toggleSpeakText('voice_qa_answer', result.answerText, lang, { slow: slowSpeech })
               }
-              className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-45 ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-45 cursor-pointer ${
                 playingAnswer
-                  ? 'border-[#C8848E] bg-[#FDF2F4] text-[#881337]'
-                  : 'border-[#C5DDD3] bg-white text-[#0F4C3A] hover:bg-[#EAF3EF]'
+                  ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] shadow-[var(--focus-halo)]'
+                  : 'border-[var(--ghost-border)] bg-[var(--surface-1)] text-[var(--ghost)] hover:bg-[var(--surface-2)]'
               }`}
             >
-              {playingAnswer ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+              {playingAnswer ? (
+                <VolumeX className="h-3.5 w-3.5 stroke-[1.85]" />
+              ) : (
+                <Volume2 className="h-3.5 w-3.5 stroke-[1.85]" />
+              )}
               <span>{playingAnswer ? t.voice.stopAnswer : t.voice.replayAnswer}</span>
             </button>
           </div>
-          <p className="text-sm sm:text-base text-stone-900 leading-relaxed">{result.answerText}</p>
+          <p className="text-sm sm:text-base text-[var(--ys-ink)] leading-relaxed">
+            {result.answerText}
+          </p>
           {result.quotaNotice && (
-            <p className="text-xs text-[#693D09] bg-[#FBF5E8] border border-[#E6D3AE] rounded-xl px-3 py-1.5">
+            <p className="text-xs text-[var(--ys-amber-ink)] bg-[var(--ys-marigold-soft)] border border-[var(--ys-marigold-border)] rounded-[12px] px-3 py-2">
               {result.quotaNotice}
             </p>
           )}
-          {onViewResults && (
-            <button
-              type="button"
-              onClick={onViewResults}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#0F4C3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#0A382A]"
-            >
-              <span>{t.voice.viewMatchedSchemes}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          )}
         </div>
       )}
+
+      {/* Text Question Input Row */}
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && question.trim() && !processing) {
+              void submitQuestion(question);
+            }
+          }}
+          placeholder={t.voice.inputPlaceholder}
+          className="min-h-[48px] min-w-0 flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
+        />
+        <Button
+          variant="secondary"
+          size="md"
+          disabled={!question.trim() || processing || listening}
+          onClick={() => void submitQuestion(question)}
+          aria-label={t.voice.sendQuestion}
+          leftIcon={<Send className="h-4 w-4 stroke-[1.85]" />}
+          className="shrink-0"
+        >
+          <span className="hidden sm:inline">{t.voice.sendQuestion}</span>
+        </Button>
+      </div>
+
+      {/* Bottom Thumb Zone: Big Marigold Primary CTA (View Schemes when ready, or Tap to Speak) */}
+      <div className="space-y-2.5 pt-1">
+        {listening ? (
+          <button
+            type="button"
+            onClick={handleMicToggle}
+            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[14px] border border-[var(--ghost-strong)] bg-[var(--ghost-strong)] px-5 py-3 text-base font-semibold text-[var(--on-ghost)] shadow-[var(--ghost-glow)] transition hover:bg-[var(--ghost)] cursor-pointer"
+          >
+            <Square className="h-4 w-4 animate-pulse stroke-[2]" />
+            <span>{t.voice.stopListening}</span>
+          </button>
+        ) : (
+          <Button
+            variant="primary"
+            size="lg"
+            fullWidth
+            disabled={processing}
+            onClick={handleMicToggle}
+            leftIcon={<Mic className="h-5 w-5 stroke-[2]" />}
+          >
+            {t.voice.startListening}
+          </Button>
+        )}
+
+        {onViewResults && result && (
+          <Button
+            variant="secondary"
+            size="md"
+            fullWidth
+            onClick={onViewResults}
+            rightIcon={<ArrowRight className="h-4 w-4 stroke-[2]" />}
+          >
+            {t.voice.viewMatchedSchemes}
+          </Button>
+        )}
+      </div>
     </div>
   );
 };

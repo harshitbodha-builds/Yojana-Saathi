@@ -18,6 +18,9 @@ import {
   downloadChecklistPNG,
   getDocName,
 } from '../../utils/helpers';
+import { Button } from '../components/Button';
+import { EmptyState } from '../components/EmptyState';
+import { SectionHeader } from '../components/SectionHeader';
 
 interface FamilyScreenProps {
   lang: LanguageCode;
@@ -67,27 +70,24 @@ export const FamilyScreen: React.FC<FamilyScreenProps> = ({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl text-balance">{t.family.title}</h1>
-        <p className="mt-1 text-sm text-stone-600">{t.family.subtitle}</p>
-      </div>
+      <SectionHeader as="h1" title={t.family.title} subtitle={t.family.subtitle} />
 
       {/* Add family member */}
       <form
         onSubmit={handleAdd}
-        className="rounded-3xl border border-[#E3DDD1] bg-white p-5 shadow-sm flex flex-col sm:flex-row gap-3"
+        className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 shadow-[var(--ys-shadow-flat)] flex flex-col sm:flex-row gap-3"
       >
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Name / Nickname (e.g. Maa, Baba)"
-          className="min-h-[48px] flex-1 rounded-xl border border-[#D8D1C4] bg-[#F8F6F2] px-4 py-2 text-sm focus:border-[#0F4C3A] focus:bg-white focus:outline-none"
+          className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
         />
         <select
           value={relation}
           onChange={(e) => setRelation(e.target.value as CitizenProfile['relation'])}
-          className="min-h-[48px] rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-sm text-stone-900 focus:border-[#0F4C3A] focus:outline-none"
+          className="min-h-[48px] rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
         >
           {(['self', 'spouse', 'parent', 'child', 'other'] as const).map((rel) => (
             <option key={rel} value={rel}>
@@ -95,14 +95,15 @@ export const FamilyScreen: React.FC<FamilyScreenProps> = ({
             </option>
           ))}
         </select>
-        <button
+        <Button
           type="submit"
+          variant="green"
+          size="md"
           disabled={!name.trim()}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0F4C3A] px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#0A382A] disabled:opacity-40 whitespace-nowrap shrink-0"
+          leftIcon={<UserPlus className="h-4 w-4 stroke-[2]" />}
         >
-          <UserPlus className="h-4 w-4" />
-          <span>{t.family.addMember}</span>
-        </button>
+          {t.family.addMember}
+        </Button>
       </form>
 
       {/* Household cards */}
@@ -112,63 +113,68 @@ export const FamilyScreen: React.FC<FamilyScreenProps> = ({
           return (
             <div
               key={profile.id}
-              className={`flex flex-col justify-between rounded-2xl border p-5 shadow-sm space-y-4 ${
-                isActive ? 'border-[#0F4C3A] bg-[#F3F8F6]' : 'border-[#E3DDD1] bg-white'
+              className={`flex flex-col justify-between rounded-[18px] border p-5 shadow-[var(--ys-shadow-flat)] space-y-4 ${
+                isActive
+                  ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)]/55'
+                  : 'border-[var(--ys-border)] bg-[var(--ys-surface)]'
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
-                  <span>{t.family.relationLabels[profile.relation]} · {profile.state ?? 'WB'}</span>
+                <div className="flex items-center justify-between gap-2 text-xs text-[var(--ys-muted)]">
+                  <span>
+                    {t.family.relationLabels[profile.relation]} · {profile.state ?? 'WB'}
+                  </span>
                   {profiles.length > 1 && (
                     <button
                       type="button"
                       onClick={() => onDeleteProfile(profile.id)}
-                      className="text-stone-400 transition hover:text-[#881337] p-1"
+                      className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[10px] text-[var(--ys-muted)] transition hover:bg-[var(--ys-vermilion-soft)] hover:text-[var(--ys-vermilion-ink)] cursor-pointer"
                       aria-label={t.family.deleteMember}
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   )}
                 </div>
-                <h2 className="mt-1 text-lg font-bold text-stone-900">{profile.name_or_nickname}</h2>
-                <p className="mt-2 text-xs font-semibold text-stone-700 tabular-nums">
+                <h2 className="mt-1 font-serif text-lg font-semibold text-[var(--ys-ink)]">
+                  {profile.name_or_nickname}
+                </h2>
+                <p className="mt-2 text-xs font-semibold text-[var(--ys-ink)] tabular-nums">
                   {t.results.eligible}: {eligible.length} · {t.results.maybe}: {maybe.length}
                 </p>
               </div>
 
-              <button
-                type="button"
+              <Button
+                variant={isActive ? 'green' : 'secondary'}
+                size="sm"
+                fullWidth
                 onClick={() => onSwitchProfile(profile.id)}
-                className={`min-h-[44px] w-full rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                  isActive
-                    ? 'bg-[#0F4C3A] text-white'
-                    : 'border border-[#D8D1C4] bg-white text-stone-800 hover:bg-[#FAF8F4]'
-                }`}
               >
                 {isActive ? t.family.activeNow : t.family.switchTo}
-              </button>
+              </Button>
             </div>
           );
         })}
       </div>
 
       {/* Household merged summary */}
-      <section className="rounded-3xl border border-[#E3DDD1] bg-white p-6 shadow-sm space-y-3">
+      <section className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 sm:p-6 shadow-[var(--ys-shadow-flat)] space-y-3">
         <div className="flex items-center gap-2">
-          <Users className="h-5 w-5 text-[#0F4C3A]" />
-          <h2 className="text-lg font-bold text-stone-900">{t.family.householdSummary}</h2>
+          <Users className="h-5 w-5 text-[var(--ys-green-ink)]" />
+          <h2 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+            {t.family.householdSummary}
+          </h2>
         </div>
         {mergedDocs.size === 0 ? (
-          <p className="text-sm text-[#0F4C3A] flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4" />
+          <p className="text-sm text-[var(--ys-green-ink)] flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>No missing documents detected across current household profiles.</span>
           </p>
         ) : (
-          <div className="divide-y divide-[#EAE4D9]">
+          <div className="divide-y divide-[var(--ys-border)]">
             {Array.from(mergedDocs.entries()).map(([docId, count]) => (
-              <div key={docId} className="flex items-center justify-between py-2.5 text-sm">
-                <span className="font-semibold text-stone-800">{getDocName(docId, lang)}</span>
-                <span className="text-xs font-bold text-[#925710] tabular-nums">
+              <div key={docId} className="flex items-center justify-between gap-2 py-2.5 text-sm">
+                <span className="font-semibold text-[var(--ys-ink)]">{getDocName(docId, lang)}</span>
+                <span className="text-xs font-bold text-[var(--ys-amber-ink)] tabular-nums shrink-0">
                   Unlocks up to {count} schemes
                 </span>
               </div>
@@ -219,9 +225,11 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
     activeGap.missingRanked,
     lang
   );
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
 
-  const handleShareWhatsApp = async () => {
+  const handleShareWhatsApp = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (navigator.share) {
+      e.preventDefault();
       try {
         await navigator.share({
           title: `${t.app.name} — ${activeProfile.name_or_nickname}`,
@@ -229,34 +237,34 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
         });
         return;
       } catch {
-        // fallback to whatsapp link
+        // Fallback to opening anchor link
+        const a = document.createElement('a');
+        a.href = whatsappUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.click();
       }
     }
-    const url = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl text-balance">{t.helper.title}</h1>
-        <p className="mt-1 text-sm text-stone-600">{t.helper.subtitle}</p>
-      </div>
+      <SectionHeader as="h1" title={t.helper.title} subtitle={t.helper.subtitle} />
 
       {/* Explicit citizen consent rule */}
-      <div className="flex items-start gap-3 rounded-2xl border border-[#E6D3AE] bg-[#FBF5E8] p-4 text-sm text-[#5D3608]">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#925710]" />
+      <div className="flex items-start gap-3 rounded-[16px] border border-[var(--ys-marigold-border)] bg-[var(--ys-marigold-soft)] p-4 text-sm text-[var(--ys-amber-ink)]">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ys-amber-ink)]" aria-hidden="true" />
         <p className="font-medium">{t.helper.consentWarning}</p>
       </div>
 
       {/* New citizen quick intake */}
-      <div className="rounded-3xl border border-[#E3DDD1] bg-white p-5 shadow-sm space-y-3 no-print">
-        <label className="flex items-center gap-2 text-xs font-semibold text-stone-700 cursor-pointer">
+      <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 shadow-[var(--ys-shadow-flat)] space-y-3 no-print">
+        <label className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[var(--ys-ink)] cursor-pointer min-h-[40px]">
           <input
             type="checkbox"
             checked={consentChecked}
             onChange={(e) => setConsentChecked(e.target.checked)}
-            className="h-4 w-4 rounded border-[#D8D1C4] text-[#0F4C3A] accent-[#0F4C3A]"
+            className="h-5 w-5 rounded border-[var(--ys-border)] text-[var(--ys-green)] accent-[var(--ys-green)]"
           />
           <span>Citizen gave explicit spoken/written permission to save profile</span>
         </label>
@@ -266,69 +274,71 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
             value={newCitizenName}
             onChange={(e) => setNewCitizenName(e.target.value)}
             placeholder="Citizen name / village"
-            className="min-h-[44px] flex-1 rounded-xl border border-[#D8D1C4] bg-[#F8F6F2] px-4 py-2 text-sm focus:border-[#0F4C3A] focus:bg-white focus:outline-none"
+            className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
           />
-          <button
-            type="button"
+          <Button
+            variant="green"
+            size="md"
             disabled={!consentChecked || !newCitizenName.trim()}
             onClick={() => {
               onCreateCitizen(newCitizenName.trim());
               setNewCitizenName('');
               setConsentChecked(false);
             }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0F4C3A] px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#0A382A] disabled:opacity-40 whitespace-nowrap shrink-0"
+            leftIcon={<UserPlus className="h-4 w-4 stroke-[2]" />}
           >
-            <UserPlus className="h-4 w-4" />
-            <span>{t.helper.newCitizen}</span>
-          </button>
+            {t.helper.newCitizen}
+          </Button>
         </div>
       </div>
 
       {/* Share & Print Actions for active citizen */}
-      <div className="rounded-3xl border border-[#E3DDD1] bg-white p-6 shadow-sm space-y-4">
+      <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 sm:p-6 shadow-[var(--ys-shadow-flat)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="text-xs text-stone-500">{t.home.activeProfile}</div>
-            <h2 className="text-lg font-bold text-stone-900">
+            <div className="text-xs text-[var(--ys-muted)]">{t.home.activeProfile}</div>
+            <h2 className="font-serif text-lg sm:text-xl font-semibold text-[var(--ys-ink)]">
               {activeProfile.name_or_nickname} ({activeProfile.state ?? 'WB'})
             </h2>
           </div>
           <div className="flex flex-wrap gap-2 no-print">
-            <button
-              type="button"
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={handleShareWhatsApp}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F4C3A] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0A382A]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] bg-[var(--ghost)] px-4 py-2 text-xs font-semibold text-[var(--on-ghost)] transition hover:bg-[var(--ghost-strong)]"
             >
               <Share2 className="h-4 w-4" />
               <span>{t.helper.shareWhatsApp}</span>
-            </button>
-            <button
-              type="button"
+            </a>
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() =>
                 downloadChecklistPNG(activeProfile, activeEvals, activeGap.missingRanked, lang)
               }
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
+              leftIcon={<Download className="h-4 w-4" />}
             >
-              <Download className="h-4 w-4" />
-              <span>{t.helper.downloadImage}</span>
-            </button>
-            <button
-              type="button"
+              {t.helper.downloadImage}
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => window.print()}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
+              leftIcon={<Printer className="h-4 w-4" />}
             >
-              <Printer className="h-4 w-4" />
-              <span>{t.helper.printChecklist}</span>
-            </button>
+              {t.helper.printChecklist}
+            </Button>
           </div>
         </div>
 
         {/* Printable Checklist preview */}
-        <div className="rounded-2xl border border-[#E3DDD1] bg-[#F8F6F2] p-4 text-sm space-y-2">
-          <div className="font-bold text-stone-900">
+        <div className="rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-paper)] p-4 text-sm space-y-2">
+          <div className="font-semibold text-[var(--ys-ink)] tabular-nums">
             {t.results.eligible}: {activeEvals.filter((e) => e.outcome === 'eligible').length}
           </div>
-          <ul className="list-disc list-inside space-y-1 text-stone-700">
+          <ul className="list-disc list-inside space-y-1 text-[var(--ys-muted)]">
             {activeEvals
               .filter((e) => e.outcome === 'eligible')
               .map((e) => (
@@ -341,36 +351,52 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
       {/* Search saved profiles */}
       <div className="space-y-3 no-print">
         <div className="relative">
-          <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-stone-400" />
+          <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[var(--ys-muted)]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.helper.searchPlaceholder}
-            className="min-h-[44px] w-full rounded-xl border border-[#D8D1C4] bg-white pl-10 pr-4 py-2 text-sm focus:border-[#0F4C3A] focus:outline-none"
+            className="min-h-[48px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] pl-10 pr-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
           />
         </div>
 
-        <div className="divide-y divide-[#E3DDD1] rounded-2xl border border-[#E3DDD1] bg-white">
-          {filtered.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => onSwitchAndCheck(p.id)}
-              className="flex min-h-[56px] w-full items-center justify-between px-4 py-3 text-left transition hover:bg-[#FAF8F4]"
-            >
-              <div>
-                <div className="text-sm font-bold text-stone-900">{p.name_or_nickname}</div>
-                <div className="text-xs text-stone-500">
-                  {p.state ?? 'WB'} {p.district ? `· ${p.district}` : ''}
+        {filtered.length === 0 ? (
+          <EmptyState
+            illustration="search"
+            title={t.helper.searchPlaceholder}
+            action={
+              query ? (
+                <Button variant="secondary" size="sm" onClick={() => setQuery('')}>
+                  {t.results.filters.all}
+                </Button>
+              ) : undefined
+            }
+          />
+        ) : (
+          <div className="divide-y divide-[var(--ys-border)] rounded-[18px] border border-[var(--ys-border)] bg-[var(--ys-surface)] overflow-hidden">
+            {filtered.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onSwitchAndCheck(p.id)}
+                className="flex min-h-[56px] w-full items-center justify-between px-4 py-3 text-left transition hover:bg-[var(--ys-well)] cursor-pointer"
+              >
+                <div>
+                  <div className="text-sm font-semibold text-[var(--ys-ink)]">
+                    {p.name_or_nickname}
+                  </div>
+                  <div className="text-xs text-[var(--ys-muted)]">
+                    {p.state ?? 'WB'} {p.district ? `· ${p.district}` : ''}
+                  </div>
                 </div>
-              </div>
-              <span className="text-xs font-semibold text-[#0F4C3A]">
-                {p.id === activeProfile.id ? t.family.activeNow : t.family.switchTo}
-              </span>
-            </button>
-          ))}
-        </div>
+                <span className="text-xs font-semibold text-[var(--ys-green-ink)]">
+                  {p.id === activeProfile.id ? t.family.activeNow : t.family.switchTo}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -5,6 +5,9 @@ import type { LanguageCode, OfficeLocation, StateCode } from '../../engine/types
 import { getDict } from '../../i18n';
 import { OFFICES_CATALOG } from '../../packs/loader';
 import { haversineKm } from '../../utils/helpers';
+import { Button } from '../components/Button';
+import { EmptyState } from '../components/EmptyState';
+import { SectionHeader } from '../components/SectionHeader';
 
 interface WhereToGoScreenProps {
   lang: LanguageCode;
@@ -79,6 +82,11 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       }
     });
 
+    const styles = getComputedStyle(document.documentElement);
+    const ghostColor = styles.getPropertyValue('--ghost').trim();
+    const bgColor = styles.getPropertyValue('--bg').trim();
+    const warningColor = styles.getPropertyValue('--warning').trim();
+
     const markers: L.LatLngExpression[] = [];
     for (const item of filteredOffices) {
       const o = item.office;
@@ -86,8 +94,8 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       markers.push(latlng);
       L.circleMarker(latlng, {
         radius: 8,
-        color: '#0A3528',
-        fillColor: '#0F4C3A',
+        color: bgColor,
+        fillColor: ghostColor,
         fillOpacity: 0.92,
         weight: 2,
       })
@@ -98,8 +106,8 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
     if (userCoords) {
       L.circleMarker([userCoords.lat, userCoords.lng], {
         radius: 9,
-        color: '#693D09',
-        fillColor: '#925710',
+        color: bgColor,
+        fillColor: warningColor,
         fillOpacity: 0.92,
         weight: 2,
       })
@@ -132,32 +140,35 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl text-balance">{t.offices.title}</h1>
-          <p className="mt-1 text-sm text-stone-600">{t.offices.subtitle}</p>
-        </div>
-        <button
-          type="button"
-          onClick={handleLocate}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F4C3A] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0A382A] whitespace-nowrap shrink-0"
-        >
-          <LocateFixed className="h-4 w-4" />
-          <span>{t.offices.findNearest}</span>
-        </button>
-      </div>
+      <SectionHeader
+        as="h1"
+        title={t.offices.title}
+        subtitle={t.offices.subtitle}
+        action={
+          <Button
+            variant="green"
+            size="sm"
+            onClick={handleLocate}
+            leftIcon={<LocateFixed className="h-4 w-4 stroke-[1.85]" />}
+          >
+            {t.offices.findNearest}
+          </Button>
+        }
+      />
 
-      {gpsStatus && <p className="text-xs font-medium text-[#0F4C3A]">{gpsStatus}</p>}
+      {gpsStatus && <p className="text-xs font-semibold text-[var(--ys-green-ink)]">{gpsStatus}</p>}
 
       {/* State filter buttons */}
-      <div className="flex items-center gap-1.5 rounded-2xl border border-[#E3DDD1] bg-[#EFECE4] p-1.5 w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)] p-1.5 w-fit max-w-full">
         {(['ALL', 'WB', 'AS'] as const).map((st) => (
           <button
             key={st}
             type="button"
             onClick={() => setStateFilter(st)}
-            className={`min-h-[40px] rounded-xl px-4 py-1.5 text-xs font-semibold transition whitespace-nowrap shrink-0 ${
-              stateFilter === st ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-600 hover:text-stone-900'
+            className={`min-h-[40px] rounded-[12px] border px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              stateFilter === st
+                ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
             {st === 'ALL' ? t.offices.allStates : st === 'WB' ? t.stateSelect.wb : t.stateSelect.as}
@@ -166,74 +177,82 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        {/* Leaflet OpenStreetMap container */}
+        {/* Leaflet OpenStreetMap container or offline placeholder */}
         <div className="lg:col-span-6">
           {lowBandwidth || (typeof navigator !== 'undefined' && !navigator.onLine) ? (
-            <div className="flex h-64 items-center justify-center rounded-3xl border border-[#E3DDD1] bg-[#EFECE4] p-6 text-center text-sm text-stone-600">
-              Map tiles paused in offline / low-bandwidth mode. Use the office addresses & call buttons beside.
-            </div>
+            <EmptyState
+              illustration="office"
+              title={t.results.offlineMapCaption}
+              description="Map tiles paused in offline / low-bandwidth mode. Use the office addresses & call buttons beside."
+            />
           ) : (
             <div
               ref={mapRef}
-              className="h-80 lg:h-[460px] w-full rounded-3xl border border-[#E3DDD1] shadow-sm z-10"
+              className="h-80 lg:h-[460px] w-full rounded-[20px] border border-[var(--border)] z-10 overflow-hidden"
             />
           )}
         </div>
 
         {/* Offices List */}
         <div className="lg:col-span-6 space-y-3">
-          {filteredOffices.map(({ office, distanceKm }) => (
-            <div
-              key={office.id}
-              className="rounded-2xl border border-[#E3DDD1] bg-white p-5 shadow-sm space-y-3"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-xs font-medium text-stone-500">
-                    {office.state} · {office.district} · {office.type.replace(/_/g, ' ')}
+          {filteredOffices.length === 0 ? (
+            <EmptyState illustration="office" title={t.offices.title} />
+          ) : (
+            filteredOffices.map(({ office, distanceKm }) => (
+              <div
+                key={office.id}
+                className="rounded-[18px] border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">
+                      {office.state} · {office.district} · {office.type.replace(/_/g, ' ')}
+                    </div>
+                    <h2 className="mt-0.5 font-serif text-lg font-semibold text-[var(--text)] leading-snug">
+                      {officeTitle(office)}
+                    </h2>
                   </div>
-                  <h2 className="mt-0.5 text-base font-bold text-stone-900">{officeTitle(office)}</h2>
+                  {distanceKm !== null && (
+                    <span className="text-xs font-bold text-[var(--ghost)] tabular-nums whitespace-nowrap shrink-0">
+                      {distanceKm.toFixed(1)} {t.offices.distanceAway}
+                    </span>
+                  )}
                 </div>
-                {distanceKm !== null && (
-                  <span className="text-xs font-bold text-[#0F4C3A] tabular-nums whitespace-nowrap">
-                    {distanceKm.toFixed(1)} {t.offices.distanceAway}
-                  </span>
-                )}
-              </div>
 
-              <div className="space-y-1 text-xs text-stone-600">
-                <p className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 shrink-0 text-stone-400 mt-0.5" />
-                  <span>{office.address}</span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 shrink-0 text-stone-400" />
-                  <span>{office.timings}</span>
-                </p>
-              </div>
+                <div className="space-y-1.5 text-xs sm:text-sm text-[var(--text-muted)]">
+                  <p className="flex items-start gap-2">
+                    <MapPin className="h-4 w-4 shrink-0 text-[var(--ghost)] mt-0.5" />
+                    <span>{office.address}</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 shrink-0 text-[var(--ghost)]" />
+                    <span>{office.timings}</span>
+                  </p>
+                </div>
 
-              <div className="flex flex-wrap gap-2 pt-1">
-                {office.phone && (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {office.phone && (
+                    <a
+                      href={`tel:${office.phone}`}
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border border-[var(--ghost)] bg-[var(--ghost)] px-4 py-2 text-xs font-semibold text-[var(--on-ghost)] transition hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)] focus-visible:shadow-[var(--focus-halo)]"
+                    >
+                      <Phone className="h-4 w-4 shrink-0" />
+                      <span>{t.offices.callBtn}</span>
+                    </a>
+                  )}
                   <a
-                    href={`tel:${office.phone}`}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0F4C3A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0A382A]"
+                    href={`https://www.openstreetmap.org/?mlat=${office.lat}&mlon=${office.lng}#map=15/${office.lat}/${office.lng}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border border-[var(--ghost)] bg-transparent px-4 py-2 text-xs font-semibold text-[var(--ghost)] transition hover:bg-[var(--ghost-dim)] focus-visible:shadow-[var(--focus-halo)]"
                   >
-                    <Phone className="h-4 w-4" />
-                    <span>{t.offices.callBtn}</span>
+                    <ExternalLink className="h-4 w-4 shrink-0" />
+                    <span>{t.offices.mapBtn}</span>
                   </a>
-                )}
-                <a
-                  href={`https://www.openstreetmap.org/?mlat=${office.lat}&mlon=${office.lng}#map=15/${office.lat}/${office.lng}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  <span>{t.offices.mapBtn}</span>
-                </a>
+                </div>
               </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>

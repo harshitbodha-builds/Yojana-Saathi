@@ -1,0 +1,51 @@
+name: Daily Scheme Pack Sync
+
+on:
+  schedule:
+    # Runs daily at 01:30 UTC (07:00 AM IST) on GitHub Actions free tier
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-schemes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Central, West Bengal & Assam scheme packs
+        env:
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+          DATA_GOV_RESOURCE_IDS: ${{ vars.DATA_GOV_RESOURCE_IDS }}
+          API_SETU_API_KEY: ${{ secrets.API_SETU_API_KEY }}
+          API_SETU_CLIENT_ID: ${{ secrets.API_SETU_CLIENT_ID }}
+          API_SETU_MYSCHEME_URL: ${{ vars.API_SETU_MYSCHEME_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run sync:schemes
+
+      - name: Verify rules engine & pack tests
+        run: npm test
+
+      - name: Commit updated scheme packs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/packs/
+          if git diff --cached --quiet; then
+            echo "No scheme pack changes detected."
+          else
+            git commit -m "chore(packs): sync Central, WB & Assam government schemes"
+            git push
+          fi

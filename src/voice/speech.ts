@@ -779,7 +779,11 @@ export function recordAndTranscribe(
 
 export function startVoiceCapture(
   lang: LanguageCode,
-  options?: { confidenceThreshold?: number; preferRecorder?: boolean }
+  options?: {
+    confidenceThreshold?: number;
+    preferRecorder?: boolean;
+    onInterim?: (transcript: string) => void;
+  }
 ): { promise: Promise<VoiceCaptureResult>; stop: () => void; cancel: () => void } {
   const confidenceThreshold = options?.confidenceThreshold ?? 0.6;
   const Ctor = getSpeechRecognitionCtor();
@@ -795,10 +799,12 @@ export function startVoiceCapture(
   const promise = new Promise<VoiceCaptureResult>((resolve, reject) => {
     const recognition = new Ctor();
     recognition.lang = langToLocale(lang);
-    recognition.interimResults = false;
+    recognition.interimResults = Boolean(options?.onInterim);
     recognition.maxAlternatives = 1;
 
     let settled = false;
+    let latestTranscript = '';
+    let latestConfidence = 0.85;
 
     activeStop = () => {
       try {
@@ -825,17 +831,41 @@ export function startVoiceCapture(
 
     recognition.onresult = (event) => {
       if (settled) return;
-      settled = true;
-      const first = event.results?.[0]?.[0];
-      const transcript = (first?.transcript ?? '').trim();
-      const rawConf = typeof first?.confidence === 'number' && first.confidence > 0 ? first.confidence : 0.85;
-      const lowConfidence = !transcript || rawConf < confidenceThreshold;
-      resolve({
-        transcript,
-        confidence: rawConf,
-        lowConfidence,
-        source: 'browser_asr',
-      });
+      const results = event.results;
+      let combined = '';
+      let allFinal = true;
+      let conf = 0.85;
+      for (let i = 0; i < results.length; i += 1) {
+        const res = results[i] as unknown as {
+          isFinal?: boolean;
+          0?: { transcript: string; confidence: number };
+        };
+        const alt = res?.[0];
+        if (alt?.transcript) {
+          combined += (combined ? ' ' : '') + alt.transcript.trim();
+          if (typeof alt.confidence === 'number' && alt.confidence > 0) {
+            conf = alt.confidence;
+          }
+        }
+        if (res && res.isFinal === false) {
+          allFinal = false;
+        }
+      }
+      latestTranscript = combined.trim();
+      latestConfidence = conf;
+      if (latestTranscript && options?.onInterim) {
+        options.onInterim(latestTranscript);
+      }
+      if (!options?.onInterim || allFinal) {
+        settled = true;
+        const lowConfidence = !latestTranscript || latestConfidence < confidenceThreshold;
+        resolve({
+          transcript: latestTranscript,
+          confidence: latestConfidence,
+          lowConfidence,
+          source: 'browser_asr',
+        });
+      }
     };
 
     recognition.onerror = (ev) => {
@@ -858,7 +888,13 @@ export function startVoiceCapture(
     recognition.onend = () => {
       if (!settled) {
         settled = true;
-        resolve({ transcript: '', confidence: 0, lowConfidence: true, source: 'browser_asr' });
+        const lowConfidence = !latestTranscript || latestConfidence < confidenceThreshold;
+        resolve({
+          transcript: latestTranscript,
+          confidence: latestTranscript ? latestConfidence : 0,
+          lowConfidence,
+          source: 'browser_asr',
+        });
       }
     };
 

@@ -1,0 +1,2021 @@
+{
+  "packId": "as_welfare_pack_v2",
+  "state": "AS",
+  "version": "2.0.0",
+  "updatedAt": "2026-11-27",
+  "schemes": [
+    {
+      "id": "as_orunodoi_3",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Orunodoi 3.0 (Assam Monthly Household Assistance)",
+        "bn": "অরুণোদয় ৩.০ (আসাম মাসিক পরিবার সহায়তা)",
+        "as": "অৰুণোদয় ৩.০ (অসম মাহিলী পৰিয়াল সাহায্য)",
+        "hi": "अरुणोदोई 3.0 (असम मासिक परिवार सहायता)",
+        "ne": "अरुणोदोइ ३.० (आसाम मासिक परिवार सहायता)"
+      },
+      "benefit": {
+        "en": "₹1,250 per month direct bank transfer to woman head (or Divyangjan member) of NFSA Ration Card households with income below ₹2 Lakh.",
+        "bn": "₹২ লক্ষের কম আয়ের রেশন কার্ডধারী পরিবারের মহিলা প্রধান বা দিব্যাঙ্গ সদস্যকে মাসে ₹১,২৫০ টাকা সরাসরি সহায়তা।",
+        "as": "₹২ লাখতকৈ কম আয়ৰ ৰেচন কাৰ্ড থকা পৰিয়ালৰ মহিলা মুৰব্বী বা দিব্যাংগ সদস্যলৈ মাহিলী ₹১,২৫০ টকা DBT সাহায্য।",
+        "hi": "₹2 लाख से कम आय वाले राशन कार्ड परिवारों की महिला मुखिया या दिव्यांगजन को ₹1,250/माह DBT सहायता।",
+        "ne": "₹२ लाखभन्दा कम आय भएका रासन कार्ड परिवारकी महिला मूली वा अपाङ्गता सदस्यलाई मासिक ₹१,२५० सहयोग।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2
+            ]
+          },
+          {
+            "field": "has_ration_card",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "gender",
+                    "op": "==",
+                    "value": "female"
+                  },
+                  {
+                    "field": "age",
+                    "op": ">=",
+                    "value": 18
+                  }
+                ]
+              },
+              {
+                "field": "is_disabled",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "ration_card"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "panchayat",
+          "block_office"
+        ],
+        "portal_url": "https://orunodoi.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://orunodoi.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_finance_dept",
+      "target_groups": [
+        "women",
+        "bpl_low_income",
+        "persons_with_disabilities"
+      ],
+      "steps": {
+        "en": [
+          "Ensure NFSA Ration Card is Aadhaar-seeded",
+          "Submit Orunodoi verification form through Gaon Panchayat / ULB / District Level Monitoring Committee"
+        ],
+        "bn": [
+          "রেশন কার্ডের সাথে আধার লিঙ্ক নিশ্চিত করুন",
+          "গ্রাম পঞ্চায়েত বা পুরসভার মাধ্যমে ফর্ম জমা দিন"
+        ],
+        "as": [
+          "NFSA ৰেচন কাৰ্ডত আধাৰ সংযোগ নিশ্চিত কৰক",
+          "গাঁও পঞ্চায়ত বা পৌৰসভাৰ জৰিয়তে অৰুণোদয় ফৰ্ম জমা দিয়ক"
+        ],
+        "hi": [
+          "NFSA राशन कार्ड से आधार लिंक सुनिश्चित करें",
+          "ग्राम पंचायत या नगर निकाय द्वारा अरुणोदोई फॉर्म जमा करें"
+        ],
+        "ne": [
+          "रासन कार्डमा आधार लिंक सुनिश्चित गर्नुहोस्",
+          "पञ्चायत वा नगरपालिकाबाट अरुणोदोइ फारम बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "age": 32,
+            "income_band": 1,
+            "has_ration_card": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "male",
+            "is_disabled": false,
+            "age": 32,
+            "income_band": 1,
+            "has_ration_card": true,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "age": 32
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "has_ration_card",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_nijut_moina",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Mukhya Mantrir Nijut Moina Asoni (Girl Student Stipend)",
+        "bn": "মুখ্যমন্ত্রী নিজুত মইনা আঁচনি (আসাম ছাত্রী বৃত্তি)",
+        "as": "মুখ্যমন্ত্ৰী নিযুত মইনা আঁচনি (ছাত্ৰী জলপানি)",
+        "hi": "मुख्यमंत्री निजुत मोइना योजना (असम छात्रा वजीफा)",
+        "ne": "मुख्यमन्त्री निजुत मोइना योजना (आसाम छात्रा भत्ता)"
+      },
+      "benefit": {
+        "en": "Monthly stipend for girl students in Govt/Venture institutions: ₹1,000/mo (HS), ₹1,250/mo (UG), ₹2,500/mo (PG/B.Ed) with no family income limit.",
+        "bn": "আয় সীমা ছাড়াই সরকারি কলেজের ছাত্রীদের মাসে ₹১,০০০ (উচ্চমাধ্যমিক), ₹১,২৫০ (স্নাতক) ও ₹২,৫০০ (স্নাতকোত্তর) বৃত্তি।",
+        "as": "আয়ৰ সীমা নোহোৱাকৈ চৰকাৰী প্ৰতিষ্ঠানৰ ছাত্ৰীক মাহিলী ₹১,০০০ (HS), ₹১,২৫০ (স্নাতক) আৰু ₹২,৫০০ (স্নাতকোত্তৰ) জলপানি।",
+        "hi": "बिना आय सीमा के सरकारी संस्थानों की छात्राओं को ₹1,000/माह (HS), ₹1,250/माह (UG) और ₹2,500/माह (PG) वजीफा।",
+        "ne": "कुनै आय सीमा बिना सरकारी कलेजका छात्रालाई मासिक ₹१,००० (HS), ₹१,२५० (UG) र ₹२,५०० (PG) भत्ता।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "is_student",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "higher_secondary",
+              "graduate",
+              "postgraduate"
+            ]
+          },
+          {
+            "field": "institution_type",
+            "op": "in",
+            "value": [
+              "govt",
+              "govt_aided"
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "marital_status",
+                "op": "==",
+                "value": "unmarried"
+              },
+              {
+                "field": "education_level",
+                "op": "==",
+                "value": "postgraduate"
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "school_id"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "school"
+        ],
+        "portal_url": "https://directorateofhighereducation.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_higher_education",
+      "target_groups": [
+        "students",
+        "adolescent_girls",
+        "women"
+      ],
+      "steps": {
+        "en": [
+          "Collect Nijut Moina admission form from your Govt/Provincialized college or HS school",
+          "Submit with student's Aadhaar & bank passbook for DBT"
+        ],
+        "bn": [
+          "আপনার সরকারি কলেজ বা উচ্চমাধ্যমিক স্কুল থেকে নিজুত মইনা ফর্ম নিন",
+          "আধার ও ব্যাঙ্ক পাসবই সহ জমা দিন"
+        ],
+        "as": [
+          "আপোনাৰ চৰকাৰী বিদ্যালয় বা মহাবিদ্যালয়ৰ পৰা নিযুত মইনা ফৰ্ম লওক",
+          "আধাৰ আৰু ছাত্ৰীৰ বেংক পাছবুক সহ জমা দিয়ক"
+        ],
+        "hi": [
+          "अपने सरकारी स्कूल या कॉलेज से निजुत मोइना फॉर्म लें",
+          "आधार और बैंक पासबुक के साथ जमा करें"
+        ],
+        "ne": [
+          "आफ्नो सरकारी कलेज वा विद्यालयबाट निजुत मोइना फारम लिनुहोस्",
+          "आधार र बैंक पासबुक सहित बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "is_student": true,
+            "education_level": "graduate",
+            "institution_type": "govt",
+            "marital_status": "unmarried"
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "male",
+            "is_student": true,
+            "education_level": "graduate",
+            "institution_type": "govt"
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "is_student": true,
+            "education_level": "higher_secondary"
+          },
+          "expect": "maybe",
+          "missing": [
+            "institution_type",
+            "marital_status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_arundhati_gold",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Arundhati Gold Scheme (₹40,000 Bride Support)",
+        "bn": "অরুন্ধতী স্বর্ণ যোজনা (বিবাহে ₹৪০,০০০ সহায়তা)",
+        "as": "অৰুন্ধতী স্বৰ্ণ যোজনা (₹৪০,০০০ কন্যা সাহায্য)",
+        "hi": "अरुंधति स्वर्ण योजना (असम विवाह सहायता ₹40,000)",
+        "ne": "अरुन्धती स्वर्ण योजना (विवाहमा ₹४०,००० सहायता)"
+      },
+      "benefit": {
+        "en": "₹40,000 financial grant to purchase 1 tola (10g) gold on registered first marriage for brides (18+) with parental income up to ₹5 Lakh.",
+        "bn": "₹৫ লক্ষের কম আয়ের পরিবারের প্রাপ্তবয়স্ক (১৮+) কন্যার প্রথম নিবন্ধিত বিবাহে ₹৪০,০০০ টাকা অনুদান।",
+        "as": "₹৫ লাখৰ তলৰ আয়ৰ পৰিয়ালৰ ১৮+ কইনাৰ পঞ্জীয়নকৃত প্ৰথম বিবাহত ₹৪০,০০০ টকাৰ সোণৰ অনুদান।",
+        "hi": "₹5 लाख से कम आय वाले परिवार की 18+ वयस्क दुल्हन के पंजीकृत प्रथम विवाह पर ₹40,000 अनुदान।",
+        "ne": "₹५ लाखभन्दा कम आय भएका परिवारकी १८+ वर्षकी बेहुलीको पहिलो दर्ता विवाहमा ₹४०,००० अनुदान।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "marital_status",
+            "op": "==",
+            "value": "unmarried"
+          },
+          {
+            "field": "planning_marriage",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "age_proof"
+        },
+        {
+          "id": "income_cert"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://revenueassam.nic.in/arundhati"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://revenueassam.nic.in/arundhati",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_revenue_dept",
+      "target_groups": [
+        "women",
+        "adolescent_girls"
+      ],
+      "steps": {
+        "en": [
+          "Register marriage under Special Marriage Act",
+          "Apply online at revenueassam.nic.in/arundhati and submit physical documents to Marriage Officer"
+        ],
+        "bn": [
+          "স্পেশাল ম্যারেজ অ্যাক্টে বিবাহ নিবন্ধন করুন",
+          "revenueassam.nic.in/arundhati পোর্টালে আবেদন করুন"
+        ],
+        "as": [
+          "বিশেষ বিবাহ আইনৰ অধীনত বিবাহ পঞ্জীয়ন কৰক",
+          "revenueassam.nic.in/arundhati ত অনলাইন আবেদন কৰক"
+        ],
+        "hi": [
+          "विशेष विवाह अधिनियम के तहत विवाह पंजीकृत कराएं",
+          "revenueassam.nic.in/arundhati पर ऑनलाइन आवेदन करें"
+        ],
+        "ne": [
+          "विशेष विवाह ऐन अन्तर्गत विवाह दर्ता गर्नुहोस्",
+          "revenueassam.nic.in/arundhati मा अनलाइन आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "age": 22,
+            "marital_status": "unmarried",
+            "planning_marriage": true,
+            "income_band": 3,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "age": 22,
+            "marital_status": "unmarried",
+            "planning_marriage": true,
+            "income_band": 5,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "age": 22,
+            "marital_status": "unmarried"
+          },
+          "expect": "maybe",
+          "missing": [
+            "planning_marriage",
+            "income_band",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_cmaaa",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "CM's Atmanirbhar Asom Abhiyan (CMAAA ₹2–5 Lakh)",
+        "bn": "মুখ্যমন্ত্রীর আত্মনির্ভর অসম অভিযান (₹২–৫ লক্ষ)",
+        "as": "মুখ্যমন্ত্ৰীৰ আত্মনিৰ্ভৰ অসম অভিযান (CMAAA ₹২–৫ লাখ)",
+        "hi": "मुख्यमंत्री आत्मनिर्भर असम अभियान (₹2–5 लाख)",
+        "ne": "मुख्यमन्त्री आत्मनिर्भर असम अभियान (₹२–५ लाख)"
+      },
+      "benefit": {
+        "en": "₹2 Lakh to ₹5 Lakh financial package (50% government subsidy grant + 50% interest-free loan) for educated youth aged 28–45.",
+        "bn": "২৮–৪৫ বছর বয়সী শিক্ষিত বেকার যুবকদের ব্যবসার জন্য ₹২–৫ লক্ষ (৫০% ভর্তুকি ও ৫০% সুদহীন ঋণ) সহায়তা।",
+        "as": "২৮–৪৫ বছৰীয়া শিক্ষিত নিবনুৱা যুৱক-যুৱতীলৈ ₹২–৫ লাখ (৫০% অনুদান + ৫০% সুতবিহীন ঋণ) পেকেজ।",
+        "hi": "28–45 वर्ष के शिक्षित युवाओं को व्यवसाय शुरू करने हेतु ₹2–5 लाख (50% सब्सिडी + 50% ब्याज-मुक्त ऋण)।",
+        "ne": "२८–४५ वर्षका शिक्षित युवालाई व्यवसायका लागि ₹२–५ लाख (५०% अनुदान + ५०% निब्र्याजी ऋण)।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 28
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 45
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "secondary",
+              "higher_secondary",
+              "graduate",
+              "postgraduate",
+              "technical"
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "is_unemployed",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "is_entrepreneur",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "occupation",
+                "op": "in",
+                "value": [
+                  "unemployed",
+                  "entrepreneur",
+                  "self_employed"
+                ]
+              }
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "employment_exchange_card"
+        },
+        {
+          "id": "marksheet"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "https://cmaaa.assam.gov.in"
+      },
+      "cost": "free_application",
+      "deadline": null,
+      "source_url": "https://cmaaa.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_industries_dept",
+      "target_groups": [
+        "unemployed_youth",
+        "self_help_groups_entrepreneurs"
+      ],
+      "steps": {
+        "en": [
+          "Register with Assam Employment Exchange",
+          "Apply on cmaaa.assam.gov.in with project sector & bank details"
+        ],
+        "bn": [
+          "আসাম এমপ্লয়মেন্ট এক্সচেঞ্জে নাম নথিভুক্ত করুন",
+          "cmaaa.assam.gov.in পোর্টালে আবেদন করুন"
+        ],
+        "as": [
+          "অসম নিয়োগ বিনিময় কেন্দ্ৰত পঞ্জীয়ন কৰক",
+          "cmaaa.assam.gov.in ত অনলাইন আবেদন কৰক"
+        ],
+        "hi": [
+          "असम रोजगार केंद्र में पंजीकरण करें",
+          "cmaaa.assam.gov.in पर ऑनलाइन आवेदन करें"
+        ],
+        "ne": [
+          "असम रोजगार केन्द्रमा दर्ता गर्नुहोस्",
+          "cmaaa.assam.gov.in मा अनलाइन आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "age": 31,
+            "education_level": "graduate",
+            "is_unemployed": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "age": 22,
+            "education_level": "graduate",
+            "is_unemployed": true,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "age": 31,
+            "occupation": "unemployed"
+          },
+          "expect": "maybe",
+          "missing": [
+            "education_level",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_mahila_udyamita",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Mukhyamantri Mahila Udyamita Abhiyan (SHG Seed Fund)",
+        "bn": "মুখ্যমন্ত্রী মহিলা উদ্যমিতা অভিযান (SHG সহায়তা)",
+        "as": "মুখ্যমন্ত্ৰী মহিলা উদ্যমিতা অভিযান (আত্মসহায়ক গোট পুঁজি)",
+        "hi": "मुख्यमंत्री महिला उद्यमिता अभियान (SHG सीड फंड)",
+        "ne": "मुख्यमन्त्री महिला उद्यमिता अभियान (SHG बीज पूँजी)"
+      },
+      "benefit": {
+        "en": "₹10,000 seed capital grant (followed by ₹25,000 bank linkage + ₹12,500 subsidy) for women members of Self-Help Groups.",
+        "bn": "স্বনির্ভর গোষ্ঠীর (SHG) মহিলা সদস্যদের ব্যবসার জন্য ₹১০,০০০ টাকা প্রাথমিক অনুদান ও ₹২৫,০০০ ঋণ সহায়তা।",
+        "as": "আত্মসহায়ক গোটৰ মহিলা সদস্যালৈ ₹১০,০০০ টকা বীজ মূলধন আৰু পৰৱৰ্তী ₹২৫,০০০ ঋণ সাহায্য।",
+        "hi": "स्वयं सहायता समूह (SHG) की महिला सदस्यों को व्यवसाय हेतु ₹10,000 प्रारंभिक अनुदान व ₹25,000 बैंक सहायता।",
+        "ne": "स्वयम् सहायता समूहका महिला सदस्यलाई ₹१०,००० बीउ पूँजी अनुदान।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "is_shg_member",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "shg_membership_proof"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "panchayat"
+        ],
+        "portal_url": "https://asrlm.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_panchayat_rural_dev",
+      "target_groups": [
+        "self_help_groups_entrepreneurs",
+        "women"
+      ],
+      "steps": {
+        "en": [
+          "Ensure SHG & individual Aadhaar-seeded bank accounts are active",
+          "Submit MMUA business plan form via your Block ASRLM / SHG federation"
+        ],
+        "bn": [
+          "SHG ও নিজের আধার-লিঙ্কড ব্যাঙ্ক অ্যাকাউন্ট সক্রিয় রাখুন",
+          "ব্লক ASRLM / SHG ফেডারেশনের মাধ্যমে ফর্ম জমা দিন"
+        ],
+        "as": [
+          "আত্মসহায়ক গোট আৰু নিজৰ বেংক একাউণ্ট সক্ৰিয় ৰাখক",
+          "ব্লক ASRLM বা গোটৰ জৰিয়তে আবেদন জমা দিয়ক"
+        ],
+        "hi": [
+          "SHG और व्यक्तिगत बैंक खाता सक्रिय रखें",
+          "ब्लॉक ASRLM कार्यालय के माध्यम से फॉर्म जमा करें"
+        ],
+        "ne": [
+          "SHG र व्यक्तिगत बैंक खाता सक्रिय राख्नुहोस्",
+          "ब्लक ASRLM कार्यालय मार्फत फारम बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "is_shg_member": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "is_shg_member": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female"
+          },
+          "expect": "maybe",
+          "missing": [
+            "is_shg_member",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_swanirbhar_naari",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Swanirbhar Naari (Assam Indigenous Handloom Weavers)",
+        "bn": "স্বনির্ভর নারী (তাঁত শিল্পী সহায়তা)",
+        "as": "স্বনিৰ্ভৰ নাৰী (অসমীয়া শিপিনী আঁচনি)",
+        "hi": "स्वनिर्भर नारी (असम हथकरघा बुनकर योजना)",
+        "ne": "स्वनिर्भर नारी (आसाम हातबुनाइ बुनकर योजना)"
+      },
+      "benefit": {
+        "en": "Direct government procurement of traditional handloom textiles (Gamosa, Aronai, Dokhona) from weavers without middlemen.",
+        "bn": "তাঁতি মহিলাদের তৈরি ঐতিহ্যবাহী বস্ত্র দালাল ছাড়াই সরাসরি সরকারি মূল্যে ক্রয় ও ব্যাঙ্কে পেমেন্ট।",
+        "as": "দালাল অবিহনে শিপিনীৰ পৰা চৰকাৰে পোনপটীয়াকৈ গামোচা, আৰণাই আদি ক্ৰয় কৰি বেংকত ধন প্ৰদান।",
+        "hi": "बिचौलियों के बिना बुनकर महिलाओं से पारंपरिक वस्त्रों की सीधी सरकारी खरीद और बैंक भुगतान।",
+        "ne": "बिचौलिया बिना बुनकर महिलाबाट परम्परागत कपडाको प्रत्यक्ष सरकारी खरिद।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "any": [
+              {
+                "field": "occupation",
+                "op": "==",
+                "value": "artisan"
+              },
+              {
+                "field": "is_artisan",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "https://swanirbharnaari.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://swanirbharnaari.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_handloom_textiles",
+      "target_groups": [
+        "artisans_weavers",
+        "women"
+      ],
+      "steps": {
+        "en": [
+          "Register on swanirbharnaari.assam.gov.in with loom & bank details",
+          "Deliver woven items at nearest procurement centre"
+        ],
+        "bn": [
+          "swanirbharnaari.assam.gov.in পোর্টালে তাঁত ও ব্যাঙ্কের তথ্য সহ নথিভুক্ত করুন",
+          "নিকটতম সরকারি কেন্দ্রে বস্ত্র জমা দিন"
+        ],
+        "as": [
+          "swanirbharnaari.assam.gov.in ত তাঁতশাল আৰু বেংকৰ তথ্যৰে পঞ্জীয়ন কৰক",
+          "ক্ৰয় কেন্দ্ৰত কাপোৰ জমা দিয়ক"
+        ],
+        "hi": [
+          "swanirbharnaari.assam.gov.in पर करघा और बैंक विवरण के साथ पंजीकरण करें",
+          "खरीद केंद्र पर वस्त्र जमा करें"
+        ],
+        "ne": [
+          "swanirbharnaari.assam.gov.in मा दर्ता गर्नुहोस्",
+          "नजिकको खरिद केन्द्रमा कपडा बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "occupation": "artisan",
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "male",
+            "occupation": "artisan",
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "is_artisan": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_indira_miri_widow",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Indira Miri Universal Widow Pension Scheme",
+        "bn": "ইন্দিরা মিরি সর্বজনীন বিধবা ভাতা (আসাম)",
+        "as": "ইন্দিৰা মিৰি সৰ্বজনীন বিধৱা পেঞ্চন আঁচনি",
+        "hi": "इंदिरा मिरी सार्वभौमिक विधवा पेंशन योजना (असम)",
+        "ne": "इन्दिरा मिरी सार्वभौमिक विधवा पेन्सन योजना"
+      },
+      "benefit": {
+        "en": "Monthly pension (plus ₹25,000 immediate family relief for widows aged up to 45) for widows aged 18–59 in Assam.",
+        "bn": "আসামের ১৮–৫৯ বছর বয়সী বিধবা মহিলাদের মাসিক পেনশন (৪৫ বছরের কম বয়সীদের এককালীন ₹২৫,০০০ তাৎক্ষণিক সাহায্য সহ)।",
+        "as": "১৮–৫৯ বছৰীয়া বিধৱা মহিলাৰ বাবে মাহিলী পেঞ্চন (৪৫ বছৰৰ তলৰ হিতাধিকাৰীক ₹২৫,০০০ তাৎক্ষণিক সাহায্য সহ)।",
+        "hi": "असम की 18–59 वर्ष की विधवा महिलाओं को मासिक पेंशन और 45 तक एकमुश्त ₹25,000 तत्काल सहायता।",
+        "ne": "आसामका १८–५९ वर्षका विधवा महिलालाई मासिक पेन्सन र ₹२५,००० तत्काल राहत।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "marital_status",
+            "op": "==",
+            "value": "widow"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 59
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "field": "has_other_pension",
+            "op": "==",
+            "value": false
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "death_cert_spouse"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "age_proof"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "panchayat",
+          "csc"
+        ],
+        "portal_url": "https://sewasetu.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://sewasetu.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_panchayat_rural_dev",
+      "target_groups": [
+        "widows_single_women",
+        "women"
+      ],
+      "steps": {
+        "en": [
+          "Apply online via Sewa Setu (sewasetu.assam.gov.in) or Gaon Panchayat / BDO office with spouse death certificate"
+        ],
+        "bn": [
+          "সেবা সেতু পোর্টালে (sewasetu.assam.gov.in) বা গ্রাম পঞ্চায়েত / বিডিও অফিসে আবেদন করুন"
+        ],
+        "as": [
+          "সেৱা সেতু (sewasetu.assam.gov.in) বা গাঁও পঞ্চায়ত / বিডিঅ’ কাৰ্যালয়ত আবেদন কৰক"
+        ],
+        "hi": [
+          "सेवा सेतु (sewasetu.assam.gov.in) या ग्राम पंचायत / बीडीओ कार्यालय में आवेदन करें"
+        ],
+        "ne": [
+          "सेवा सेतु (sewasetu.assam.gov.in) वा पञ्चायतमा आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "marital_status": "widow",
+            "age": 38,
+            "income_band": 2,
+            "has_other_pension": false,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "marital_status": "married",
+            "age": 38,
+            "income_band": 2,
+            "has_other_pension": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "gender": "female",
+            "marital_status": "widow"
+          },
+          "expect": "maybe",
+          "missing": [
+            "age",
+            "income_band",
+            "has_other_pension",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_deen_dayal_divyangjan",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Deen Dayal Divyangjan Pension Scheme (Assam)",
+        "bn": "দীন দয়াল দিব্যাঙ্গজন পেনশন যোজনা (আসাম)",
+        "as": "দীন দয়াল দিব্যাংগ পেঞ্চন আঁচনি (অসম)",
+        "hi": "दीन दयाल दिव्यांगजन पेंशन योजना (असम)",
+        "ne": "दीन दयाल दिव्याङ्गजन पेन्सन योजना (आसाम)"
+      },
+      "benefit": {
+        "en": "₹1,000 monthly disability pension for Assam residents with 40% or more certified disability (all ages).",
+        "bn": "আসামের ৪০%+ প্রতিবন্ধী নাগরিকদের (সকল বয়সের) জন্য মাসে ₹১,০০০ টাকা ভাতা সহায়তা।",
+        "as": "অসমৰ ৪০%+ দিব্যাংগ নাগৰিকৰ বাবে (সকলো বয়সৰ) মাহিলী ₹১,০০০ টকা পেঞ্চন।",
+        "hi": "असम के 40%+ प्रमाणित दिव्यांग नागरिकों (सभी आयु) को ₹1,000 मासिक पेंशन।",
+        "ne": "आसामका ४०%+ अपाङ्गता भएका नागरिक (सबै उमेर) लाई मासिक ₹१,००० पेन्सन।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "is_disabled",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "disability_percent_band",
+            "op": "in",
+            "value": [
+              "40_to_60",
+              "60_to_80",
+              "above_80"
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "disability_cert"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://sewasetu.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://socialwelfare.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_social_welfare",
+      "target_groups": [
+        "persons_with_disabilities"
+      ],
+      "steps": {
+        "en": [
+          "Submit UDID / District Medical Board disability certificate & bank passbook at District Social Welfare Office or Sewa Setu"
+        ],
+        "bn": [
+          "UDID বা মেডিকেল বোর্ড শংসাপত্র ও ব্যাঙ্ক পাসবই নিয়ে জেলা সমাজকল্যাণ অফিস বা সেবা সেতুতে জমা দিন"
+        ],
+        "as": [
+          "UDID বা জিলা মেডিকেল বোৰ্ডৰ প্ৰমাণপত্ৰ আৰু বেংক পাছবুক সহ সমাজ কল্যাণ কাৰ্যালয় বা সেৱা সেতুত জমা দিয়ক"
+        ],
+        "hi": [
+          "UDID / मेडिकल बोर्ड प्रमाण पत्र और बैंक पासबुक जिला समाज कल्याण कार्यालय या सेवा सेतु पर जमा करें"
+        ],
+        "ne": [
+          "UDID वा मेडिकल बोर्ड प्रमाणपत्र र बैंक पासबुक सेवा सेतुमा बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "is_disabled": true,
+            "disability_percent_band": "60_to_80",
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_disabled": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_disabled": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "disability_percent_band",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_swahid_kushal_konwar",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Swahid Kushal Konwar Sarbajanin Briddha Pension",
+        "bn": "শহীদ কুশল কোঁয়র সর্বজনীন বৃদ্ধ পেনশন (আসাম)",
+        "as": "শ্বহীদ কুশল কোঁৱৰ সৰ্বজনীন বৃদ্ধ পেঞ্চন আঁচনি",
+        "hi": "शहीद कुशल कोंवर सार्वभौमिक वृद्धावस्था पेंशन (असम)",
+        "ne": "शहीद कुशल कोंवर सार्वभौमिक वृद्धावस्था पेन्सन"
+      },
+      "benefit": {
+        "en": "Monthly old-age pension for Assam senior citizens aged 60+ with household income up to ₹2.5 Lakh who receive no other pension.",
+        "bn": "₹২.৫ লক্ষের কম আয়ের আসামের ৬০+ প্রবীণ নাগরিকদের (অন্য পেনশন না পেলে) মাসিক বার্ধক্য ভাতা।",
+        "as": "₹২.৫ লাখতকৈ কম আয়ৰ ৬০+ বছৰীয়া জ্যেষ্ঠ নাগৰিকলৈ মাহিলী বাৰ্ধক্য পেঞ্চন।",
+        "hi": "₹2.5 लाख से कम आय वाले 60+ वरिष्ठ नागरिकों (जो अन्य पेंशन न पाते हों) को मासिक वृद्धावस्था पेंशन।",
+        "ne": "₹२.५ लाखभन्दा कम आय भएका ६०+ ज्येष्ठ नागरिकलाई मासिक पेन्सन।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 60
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "field": "has_other_pension",
+            "op": "==",
+            "value": false
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "age_proof"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "panchayat",
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://sewasetu.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pnrd.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_panchayat_rural_dev",
+      "target_groups": [
+        "elderly"
+      ],
+      "steps": {
+        "en": [
+          "Submit application with age proof & bank passbook at Gaon Panchayat, ULB, or sewasetu.assam.gov.in"
+        ],
+        "bn": [
+          "বয়সের প্রমাণ ও ব্যাঙ্ক পাসবই নিয়ে গ্রাম পঞ্চায়েত বা সেবা সেতু পোর্টালে আবেদন করুন"
+        ],
+        "as": [
+          "বয়সৰ প্ৰমাণ আৰু বেংক পাছবুক সহ গাঁও পঞ্চায়ত বা সেৱা সেতুত আবেদন কৰক"
+        ],
+        "hi": [
+          "आयु प्रमाण व बैंक पासबुक लेकर ग्राम पंचायत या सेवा सेतु पर आवेदन करें"
+        ],
+        "ne": [
+          "उमेर प्रमाण र बैंक पासबुक सहित पञ्चायत वा सेवा सेतुमा आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "age": 65,
+            "income_band": 2,
+            "has_other_pension": false,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "age": 55,
+            "income_band": 2,
+            "has_other_pension": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "age": 65
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "has_other_pension",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_atal_amrit_abhiyan",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Atal Amrit Abhiyan / Ayushman Asom (₹5L Health Cover)",
+        "bn": "অটল অমৃত অভিযান / আয়ুষ্মান অসম (স্বাস্থ্য বিমা)",
+        "as": "অটল অমৃত অভিযান / আয়ুষ্মান অসম (₹৫ লাখ চিকিৎসা আৱৰণ)",
+        "hi": "अटल अमृत अभियान / आयुष्मान असम (स्वास्थ्य बीमा)",
+        "ne": "अटल अमृत अभियान / आयुष्मान असम (स्वास्थ्य बीमा)"
+      },
+      "benefit": {
+        "en": "Cashless treatment cover up to ₹5 Lakh per family per year for BPL & low/middle-income families (income up to ₹5 Lakh).",
+        "bn": "₹৫ লক্ষের কম আয়ের আসামের পরিবারগুলোর জন্য বছরে ₹৫ লক্ষ টাকা পর্যন্ত নগদহীন চিকিৎসা সহায়তা।",
+        "as": "₹৫ লাখৰ তলৰ আয়ৰ পৰিয়ালৰ বাবে বছৰি ₹৫ লাখ টকালৈকে বিনামূলীয়া চিকিৎসালয় সেৱা।",
+        "hi": "₹5 लाख से कम आय वाले असम परिवारों को सालाना ₹5 लाख तक कैशलेस इलाज।",
+        "ne": "₹५ लाखभन्दा कम आय भएका आसामका परिवारलाई वार्षिक ₹५ लाखसम्म निःशुल्क उपचार।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "income_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "https://aaas-assam.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://aaas-assam.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_health_dept",
+      "target_groups": [
+        "bpl_low_income",
+        "elderly",
+        "women"
+      ],
+      "steps": {
+        "en": [
+          "Check card eligibility at nearest empanelled hospital Arogya Mitra desk or CSC with Ration/Income certificate"
+        ],
+        "bn": [
+          "রেশন কার্ড বা আয়ের শংসাপত্র নিয়ে নিকটতম তালিকাভুক্ত হাসপাতাল বা সিএসসি-তে কার্ড যাচাই করুন"
+        ],
+        "as": [
+          "ৰেচন কাৰ্ড বা আয়ৰ প্ৰমাণপত্ৰ লৈ চিকিৎসালয়ৰ আৰোগ্য মিত্ৰ ডেস্ক বা চিএছচিত পৰীক্ষা কৰক"
+        ],
+        "hi": [
+          "राशन कार्ड या आय प्रमाण लेकर नजदीकी अस्पताल के आरोग्य मित्र डेस्क या सीएससी पर जांचें"
+        ],
+        "ne": [
+          "रासन कार्ड वा आय प्रमाण लिएर नजिकको अस्पताल वा सीएससीमा जाँच्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "income_band": 3
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "income_band": 5
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS"
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_krishi_sa_sajuli",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Mukhya Mantri Krishi Sa Sajuli Yojana (Farm Tools ₹5,000)",
+        "bn": "মুখ্যমন্ত্রী কৃষি সা-সঁজুলি যোজনা (₹৫,০০০)",
+        "as": "মুখ্যমন্ত্ৰী কৃষি সা-সঁজুলি যোজনা (₹৫,০০০ সাহায্য)",
+        "hi": "मुख्यमंत्री कृषि सा-सजुली योजना (असम कृषि उपकरण ₹5,000)",
+        "ne": "मुख्यमन्त्री कृषि सा-सजुली योजना (कृषि औजार ₹५,०००)"
+      },
+      "benefit": {
+        "en": "₹5,000 one-time direct bank grant for small & marginal farmers in Assam to purchase agricultural tools.",
+        "bn": "আসামের ক্ষুদ্র ও প্রান্তিক কৃষকদের চাষের যন্ত্রপাতি কেনার জন্য এককালীন ₹৫,০০০ টাকা অনুদান।",
+        "as": "ক্ষুদ্ৰ আৰু প্ৰান্তীয় কৃষকসকলক খেতিৰ সঁজুলি ক্ৰয়ৰ বাবে ₹৫,০০০ টকা এককালীন অনুদান।",
+        "hi": "असम के छोटे व सीमांत किसानों को कृषि उपकरण खरीदने हेतु ₹5,000 की सीधी सहायता।",
+        "ne": "आसामका साना किसानलाई कृषि औजार किन्न ₹५,००० नगद सहयोग।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "occupation",
+            "op": "in",
+            "value": [
+              "farmer",
+              "tenant_farmer"
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "owns_land",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "is_tenant_farmer",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "any_of": [
+            "land_record",
+            "tenancy_proof"
+          ]
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "krishi_office",
+          "csc"
+        ],
+        "portal_url": "https://diragri.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://diragri.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_agriculture_dept",
+      "target_groups": [
+        "farmers"
+      ],
+      "steps": {
+        "en": [
+          "Submit land/cultivation proof and bank passbook to local Village Level Extension Worker (VLEW) / ADO"
+        ],
+        "bn": [
+          "জমি/চাষের প্রমাণ ও ব্যাঙ্ক পাসবই স্থানীয় কৃষি অফিসে জমা দিন"
+        ],
+        "as": [
+          "মাটি বা খেতিৰ প্ৰমাণ আৰু বেংক পাছবুক স্থানীয় কৃষি বিষয়াৰ ওচৰত জমা দিয়ক"
+        ],
+        "hi": [
+          "भूमि/खेती प्रमाण और बैंक पासबुक स्थानीय कृषि अधिकारी के पास जमा करें"
+        ],
+        "ne": [
+          "जग्गा/खेती प्रमाण र बैंक पासबुक स्थानीय कृषि कार्यालयमा बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "occupation": "farmer",
+            "owns_land": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "occupation": "student",
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "occupation": "farmer"
+          },
+          "expect": "maybe",
+          "missing": [
+            "owns_land",
+            "is_tenant_farmer",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_chah_bagicha_dhan",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Chah Bagicha Dhan Puraskar & Tea Garden Welfare",
+        "bn": "চা বাগিচা ধন পুরস্কার ও শ্রমিক কল্যাণ (আসাম)",
+        "as": "চাহ বাগিচা ধন পুৰস্কাৰ আৰু শ্ৰমিক কল্যাণ",
+        "hi": "चाय बगीचा धन पुरस्कार एवं श्रमिक कल्याण (असम)",
+        "ne": "चिया बगान धन पुरस्कार तथा श्रमिक कल्याण"
+      },
+      "benefit": {
+        "en": "Direct bank cash incentives and special maternity, education & health welfare packages for Assam tea garden workers.",
+        "bn": "আসামের চা-বাগান শ্রমিকদের ব্যাঙ্ক অ্যাকাউন্টে সরাসরি আর্থিক অনুদান ও পরিবার কল্যাণ সহায়তা।",
+        "as": "অসমৰ চাহ বাগিচাৰ শ্ৰমিকসকলৰ বেংক একাউণ্টত পোনপটীয়া নগদ অনুদান আৰু কল্যাণমূলক সাহায্য।",
+        "hi": "असम के चाय बागान श्रमिकों के बैंक खाते में सीधी नकद सहायता एवं परिवार कल्याण लाभ।",
+        "ne": "आसामका चिया बगान श्रमिकको बैंक खातामा प्रत्यक्ष नगद सहायता।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "any": [
+              {
+                "field": "is_tea_garden_worker",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "occupation",
+                "op": "==",
+                "value": "tea_garden_worker"
+              }
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "garden_employment_proof"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "https://ttwd.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://ttwd.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_tea_tribes_welfare",
+      "target_groups": [
+        "tea_garden_workers"
+      ],
+      "steps": {
+        "en": [
+          "Verify your active bank account & garden worker roll with your Tea Estate Welfare Officer / Labour Inspector"
+        ],
+        "bn": [
+          "চা বাগানের কল্যাণ অফিসারের কাছে আপনার ব্যাঙ্ক অ্যাকাউন্ট ও কর্মী তালিকা যাচাই করুন"
+        ],
+        "as": [
+          "আপোনাৰ চাহ বাগিচাৰ কল্যাণ বিষয়াৰ ওচৰত বেংক একাউণ্ট আৰু শ্ৰমিক তথ্য পৰীক্ষা কৰক"
+        ],
+        "hi": [
+          "चाय बागान कल्याण अधिकारी के पास अपना बैंक खाता और श्रमिक पहचान सत्यापित कराएं"
+        ],
+        "ne": [
+          "बगान कल्याण अधिकारी समक्ष आफ्नो बैंक खाता र श्रमिक विवरण प्रमाणित गराउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "is_tea_garden_worker": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_tea_garden_worker": false,
+            "occupation": "student",
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_tea_garden_worker": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_pragyan_bharati",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pragyan Bharati (Free College Admission & Textbook Aid)",
+        "bn": "প্রজ্ঞান ভারতী (বিনামূল্যে কলেজ ভর্তি ও বই সহায়তা)",
+        "as": "প্ৰজ্ঞান ভাৰতী (বিনামূলীয়া নামভৰ্তি আৰু পাঠ্যপুথি সাহায্য)",
+        "hi": "प्रज्ञान भारती योजना (मुफ्त कॉलेज प्रवेश एवं पुस्तक सहायता)",
+        "ne": "प्रज्ञान भारती योजना (निःशुल्क कलेज भर्ना र पुस्तक सहायता)"
+      },
+      "benefit": {
+        "en": "Free admission fee waiver and textbook / mess subsidy for low-income HS, UG, and PG students in Assam govt colleges.",
+        "bn": "₹২ লক্ষ/₹২.৫ লক্ষের কম আয়ের সরকারি কলেজ ছাত্র-ছাত্রীদের সম্পূর্ণ ফি মকুব ও বই-হোস্টেল ভর্তুকি।",
+        "as": "চৰকাৰী মহাবিদ্যালয়ৰ কম আয়ৰ ছাত্ৰ-ছাত্ৰীৰ বাবে বিনামূলীয়া নামভৰ্তি আৰু কিতাপ-হোষ্টেলৰ সাহায্য।",
+        "hi": "सरकारी कॉलेजों के कम आय वाले छात्रों के लिए निःशुल्क प्रवेश व पुस्तक/हॉस्टल सहायता।",
+        "ne": "सरकारी कलेजका कम आय भएका विद्यार्थीका लागि निःशुल्क भर्ना तथा पुस्तक सहायता।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "is_student",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "education_level",
+            "op": "in",
+            "value": [
+              "higher_secondary",
+              "graduate",
+              "postgraduate"
+            ]
+          },
+          {
+            "field": "institution_type",
+            "op": "in",
+            "value": [
+              "govt",
+              "govt_aided"
+            ]
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "school_id"
+        },
+        {
+          "id": "income_cert"
+        },
+        {
+          "id": "marksheet"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "school"
+        ],
+        "portal_url": "https://directorateofhighereducation.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://directorateofhighereducation.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_higher_education",
+      "target_groups": [
+        "students"
+      ],
+      "steps": {
+        "en": [
+          "Select Pragyan Bharati fee waiver during Samarth / college admission and upload Circle Officer income certificate"
+        ],
+        "bn": [
+          "কলেজ ভর্তির সময় ফ্রি অ্যাডমিশন নির্বাচন করে আয়ের শংসাপত্র জমা দিন"
+        ],
+        "as": [
+          "মহাবিদ্যালয়ত নামভৰ্তিৰ সময়ত প্ৰজ্ঞান ভাৰতী বাছনি কৰি আয়ৰ প্ৰমাণপত্ৰ জমা দিয়ক"
+        ],
+        "hi": [
+          "कॉलेज प्रवेश के समय प्रज्ञान भारती शुल्क माफी चुनें और आय प्रमाण अपलोड करें"
+        ],
+        "ne": [
+          "कलेज भर्नाको समयमा प्रज्ञान भारती छनौट गरी आय प्रमाणपत्र पेश गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "is_student": true,
+            "education_level": "graduate",
+            "institution_type": "govt",
+            "income_band": 2
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_student": true,
+            "education_level": "graduate",
+            "institution_type": "private",
+            "income_band": 2
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_student": true,
+            "education_level": "higher_secondary"
+          },
+          "expect": "maybe",
+          "missing": [
+            "institution_type",
+            "income_band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_anundoram_borooah",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Anundoram Borooah Cash Award (ARBAS 75%+ HSLC)",
+        "bn": "আনন্দোরাম বরুয়া মেধা পুরস্কার (HSLC ৭৫%+)",
+        "as": "আনন্দৰাম বৰুৱা বঁটা আঁচনি (ARBAS ৭৫%+ HSLC)",
+        "hi": "आनंदराम बरुआ नकद पुरस्कार योजना (HSLC 75%+)",
+        "ne": "आनन्दराम बरुवा नगद पुरस्कार योजना (HSLC ७५%+)"
+      },
+      "benefit": {
+        "en": "Cash / digital learning reward for students who scored 75%+ (Star Marks) in Assam HSLC Class 10 examination.",
+        "bn": "আসাম দশম শ্রেণির বোর্ড পরীক্ষায় ৭৫%+ (স্টার মার্কস) প্রাপ্ত ছাত্র-ছাত্রীদের জন্য নগদ পুরস্কার।",
+        "as": "অসমৰ হাইস্কুল শিক্ষান্ত (HSLC) পৰীক্ষাত ৭৫%+ নম্বৰ লাভ কৰা ছাত্ৰ-ছাত্ৰীলৈ নগদ বঁটা।",
+        "hi": "असम HSLC (10वीं) परीक्षा में 75%+ अंक पाने वाले विद्यार्थियों को नकद पुरस्कार।",
+        "ne": "आसाम HSLC (कक्षा १०) परीक्षामा ७५%+ अंक ल्याउने विद्यार्थीलाई नगद पुरस्कार।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "is_student",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "education_level",
+            "op": "==",
+            "value": "higher_secondary"
+          },
+          {
+            "field": "percent_marks_band",
+            "op": "==",
+            "value": "above_75"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "marksheet"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "school",
+          "csc"
+        ],
+        "portal_url": "https://arbas.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://arbas.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_secondary_education",
+      "target_groups": [
+        "students"
+      ],
+      "steps": {
+        "en": [
+          "Register online on arbas.assam.gov.in using SEBA HSLC roll number & student bank account"
+        ],
+        "bn": [
+          "SEBA রোল নম্বর ও ব্যাঙ্ক অ্যাকাউন্ট দিয়ে arbas.assam.gov.in পোর্টালে আবেদন করুন"
+        ],
+        "as": [
+          "SEBA ৰোল নম্বৰ আৰু বেংক একাউণ্টেৰে arbas.assam.gov.in ত আবেদন কৰক"
+        ],
+        "hi": [
+          "SEBA रोल नंबर और बैंक खाते के साथ arbas.assam.gov.in पर आवेदन करें"
+        ],
+        "ne": [
+          "SEBA रोल नम्बर र बैंक खाता सहित arbas.assam.gov.in मा आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "is_student": true,
+            "education_level": "higher_secondary",
+            "percent_marks_band": "above_75",
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_student": true,
+            "education_level": "higher_secondary",
+            "percent_marks_band": "50_to_60",
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "is_student": true,
+            "education_level": "higher_secondary"
+          },
+          "expect": "maybe",
+          "missing": [
+            "percent_marks_band",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as_flood_disaster_relief",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Assam Flood & Disaster Relief Assistance (SDRF)",
+        "bn": "আসাম বন্যা ও দুর্যোগ ত্রাণ সহায়তা",
+        "as": "অসম বানপানী আৰু দুৰ্যোগ সাহায্য আঁচনি",
+        "hi": "असम बाढ़ एवं आपदा राहत सहायता",
+        "ne": "आसाम बाढी तथा विपद् राहत सहायता"
+      },
+      "benefit": {
+        "en": "Direct bank compensation for house damage, crop loss, livestock loss, and student textbook replacement in flood-affected districts.",
+        "bn": "বন্যা কবলিত জেলায় বাড়ি ভাঙা, ফসল নষ্ট ও বইয়ের ক্ষতির জন্য সরাসরি ব্যাঙ্ক অ্যাকাউন্টে ত্রাণ ক্ষতিপূরণ।",
+        "as": "বানপীড়িত জিলাত ঘৰ-দুৱাৰ, শস্য আৰু পাঠ্যপুথিৰ ক্ষতিপূৰণৰ বাবে পোনপটীয়া বেংক সাহায্য।",
+        "hi": "बाढ़ प्रभावित जिलों में घर, फसल और किताबों के नुकसान पर सीधे बैंक खाते में राहत राशि।",
+        "ne": "बाढी प्रभावित जिल्लामा घर, बाली र पुस्तक क्षतिको प्रत्यक्ष बैंक राहत रकम।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "disaster_affected",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "residence_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "panchayat"
+        ],
+        "portal_url": "https://asdma.assam.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://asdma.assam.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "assam_disaster_management",
+      "target_groups": [
+        "disaster_flood_affected",
+        "farmers",
+        "housing_seekers"
+      ],
+      "steps": {
+        "en": [
+          "Report house/crop damage to Gaonburha or Revenue Circle Officer for survey entry",
+          "Verify Aadhaar & bank passbook for DBT relief transfer"
+        ],
+        "bn": [
+          "জরিপের জন্য স্থানীয় রেভিনিউ সার্কেল অফিস বা পঞ্চায়েতে ক্ষতির তথ্য জানান",
+          "ব্যাঙ্ক পাসবই যাচাই করান"
+        ],
+        "as": [
+          "গাঁওবুঢ়া বা ৰাজহ চক্ৰ বিষয়াৰ ওচৰত ক্ষতিৰ জৰীপ পঞ্জীয়ন কৰাওক",
+          "বেংক পাছবুক পৰীক্ষা কৰাওক"
+        ],
+        "hi": [
+          "सर्वे के लिए ग्राम प्रधान या राजस्व सर्कल अधिकारी को नुकसान की सूचना दें",
+          "बैंक पासबुक सत्यापित करें"
+        ],
+        "ne": [
+          "क्षति सर्वेक्षणका लागि राजस्व सर्कल कार्यालयमा जानकारी दिनुहोस्",
+          "बैंक पासबुक प्रमाणित गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "state": "AS",
+            "disaster_affected": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "disaster_affected": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "state": "AS",
+            "disaster_affected": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account"
+          ]
+        }
+      ]
+    }
+  ]
+}
