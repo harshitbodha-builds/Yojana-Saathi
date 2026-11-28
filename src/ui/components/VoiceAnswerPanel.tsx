@@ -221,8 +221,8 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
               }
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-45 cursor-pointer ${
                 playingAnswer
-                  ? 'border-[var(--ys-vermilion-border)] bg-[var(--ys-vermilion-soft)] text-[var(--ys-vermilion-ink)]'
-                  : 'border-[var(--ys-sage-border)] bg-[var(--ys-surface)] text-[var(--ys-green-ink)] hover:bg-[var(--ys-paper)]'
+                  ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] shadow-[var(--focus-halo)]'
+                  : 'border-[var(--ghost-border)] bg-[var(--surface-1)] text-[var(--ghost)] hover:bg-[var(--surface-2)]'
               }`}
             >
               {playingAnswer ? (
@@ -256,7 +256,7 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
             }
           }}
           placeholder={t.voice.inputPlaceholder}
-          className="min-h-[48px] min-w-0 flex-1 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+          className="min-h-[48px] min-w-0 flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
         />
         <Button
           variant="secondary"
@@ -277,7 +277,7 @@ export const VoiceAnswerPanel: React.FC<VoiceAnswerPanelProps> = ({
           <button
             type="button"
             onClick={handleMicToggle}
-            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[14px] border border-[#9D261B] bg-[var(--ys-vermilion)] px-5 py-3 text-base font-semibold text-white transition hover:bg-[#AA2D21] cursor-pointer"
+            className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[14px] border border-[var(--ghost-strong)] bg-[var(--ghost-strong)] px-5 py-3 text-base font-semibold text-[var(--on-ghost)] shadow-[var(--ghost-glow)] transition hover:bg-[var(--ghost)] cursor-pointer"
           >
             <Square className="h-4 w-4 animate-pulse stroke-[2]" />
             <span>{t.voice.stopListening}</span>

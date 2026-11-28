@@ -82,12 +82,12 @@ export const FamilyScreen: React.FC<FamilyScreenProps> = ({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Name / Nickname (e.g. Maa, Baba)"
-          className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+          className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
         />
         <select
           value={relation}
           onChange={(e) => setRelation(e.target.value as CitizenProfile['relation'])}
-          className="min-h-[48px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:outline-none"
+          className="min-h-[48px] rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
         >
           {(['self', 'spouse', 'parent', 'child', 'other'] as const).map((rel) => (
             <option key={rel} value={rel}>
@@ -274,7 +274,7 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
             value={newCitizenName}
             onChange={(e) => setNewCitizenName(e.target.value)}
             placeholder="Citizen name / village"
-            className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+            className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
           />
           <Button
             variant="green"
@@ -307,7 +307,7 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleShareWhatsApp}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] bg-[var(--ys-green)] px-4 py-2 text-xs font-semibold text-white shadow-[var(--ys-shadow-flat)] transition hover:bg-[var(--ys-green-hover)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] bg-[var(--ghost)] px-4 py-2 text-xs font-semibold text-[var(--on-ghost)] transition hover:bg-[var(--ghost-strong)]"
             >
               <Share2 className="h-4 w-4" />
               <span>{t.helper.shareWhatsApp}</span>
@@ -357,7 +357,7 @@ export const HelperScreen: React.FC<HelperScreenProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.helper.searchPlaceholder}
-            className="min-h-[48px] w-full rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] pl-10 pr-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:outline-none"
+            className="min-h-[48px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] pl-10 pr-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
           />
         </div>
 

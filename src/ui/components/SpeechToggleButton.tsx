@@ -59,8 +59,8 @@ export const SpeechToggleButton: React.FC<SpeechToggleButtonProps> = ({
         compact ? 'min-h-[40px] min-w-[40px] px-2.5' : 'min-h-[44px] px-3 py-2 text-xs font-semibold'
       } ${
         isPlayingThis
-          ? 'border-[var(--ys-vermilion-border)] bg-[var(--ys-vermilion-soft)] text-[var(--ys-vermilion-ink)] hover:opacity-90'
-          : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-green-ink)] hover:bg-[var(--ys-well)]'
+          ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] shadow-[var(--focus-halo)]'
+          : 'border-[var(--border)] bg-[var(--surface-1)] text-[var(--ghost)] hover:bg-[var(--surface-2)] hover:border-[var(--ghost-border)]'
       } ${className}`}
     >
       {isPlayingThis ? <VolumeX className="h-4 w-4 shrink-0" /> : <Volume2 className="h-4 w-4 shrink-0" />}

@@ -146,7 +146,13 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ lang, schemes, onSaveS
           </div>
 
           {statusMessage && (
-            <div className="rounded-[14px] border border-[var(--ys-sage-border)] bg-[var(--ys-sage)] px-4 py-2 text-xs font-semibold text-[var(--ys-green-ink)]">
+            <div
+              className={`rounded-[14px] border px-4 py-2 text-xs font-semibold ${
+                statusMessage.startsWith('Invalid') || statusMessage.startsWith('Fix')
+                  ? 'border-[var(--danger-border)] bg-[var(--danger-dim)] text-[var(--danger)]'
+                  : 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+              }`}
+            >
               {statusMessage}
             </div>
           )}
@@ -177,7 +183,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ lang, schemes, onSaveS
             onChange={(e) => setJsonDraft(e.target.value)}
             rows={18}
             spellCheck={false}
-            className="w-full rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-paper)] p-4 font-mono text-xs text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+            className="w-full rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)] p-4 font-mono text-xs text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
           />
         </div>
       </div>
@@ -236,8 +242,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 onClick={() => onUpdateSettings({ language: code })}
                 className={`min-h-[44px] rounded-[12px] border px-3 py-2 text-sm font-semibold transition cursor-pointer ${
                   settings.language === code
-                    ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                    : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
+                    ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                    : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
                 {code === 'bn'
@@ -267,8 +273,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 onClick={() => onUpdateSettings({ font_scale: scale })}
                 className={`min-h-[44px] rounded-[12px] border px-3 py-2 text-sm font-semibold transition cursor-pointer ${
                   settings.font_scale === scale
-                    ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                    : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
+                    ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                    : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
                 {t.settings.fontScales[scale]}
@@ -419,17 +425,17 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
       {/* Delete confirmation modal */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ys-backdrop)] p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--backdrop)] p-4">
           <div
             role="dialog"
             aria-modal="true"
             aria-label={t.settings.deleteConfirmTitle}
-            className="w-full max-w-md rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-6 shadow-[var(--ys-shadow-sheet)] space-y-4"
+            className="w-full max-w-md rounded-[20px] border border-[var(--border)] bg-[var(--surface-2)] p-6 space-y-4"
           >
-            <h2 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+            <h2 className="font-serif text-lg font-semibold text-[var(--text)]">
               {t.settings.deleteConfirmTitle}
             </h2>
-            <p className="text-sm text-[var(--ys-muted)]">{t.settings.deleteConfirmBody}</p>
+            <p className="text-sm text-[var(--text-muted)]">{t.settings.deleteConfirmBody}</p>
             <div className="flex gap-3">
               <Button
                 variant="secondary"
@@ -445,7 +451,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   await onDeleteAllData();
                   setConfirmDelete(false);
                 }}
-                className="min-h-[48px] flex-1 rounded-[14px] bg-[var(--ys-vermilion)] px-4 py-2 text-sm font-bold text-white transition hover:opacity-90 cursor-pointer"
+                className="min-h-[48px] flex-1 rounded-[14px] bg-[var(--danger)] px-4 py-2 text-sm font-bold text-[var(--on-danger)] transition hover:opacity-90 cursor-pointer"
               >
                 {t.settings.confirmDeleteBtn}
               </button>

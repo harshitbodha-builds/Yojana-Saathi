@@ -20,11 +20,11 @@ export const Chip: React.FC<ChipProps> = ({
 }) => {
   const activeStyle =
     tone === 'sage'
-      ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)] font-semibold'
-      : 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white font-semibold';
+      ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] font-semibold'
+      : 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] font-semibold';
 
   const inactiveStyle =
-    'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-ink)] hover:border-[var(--ys-green-ink)]/50 hover:bg-[var(--ys-well)] font-medium';
+    'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--ghost-border)] font-medium';
 
   return (
     <button
@@ -44,7 +44,7 @@ export const Chip: React.FC<ChipProps> = ({
       {count !== undefined && (
         <span
           className={`tabular-nums text-xs ${
-            selected && tone === 'green' ? 'text-white/85' : 'text-[var(--ys-muted)]'
+            selected ? 'text-[var(--ghost)] opacity-85' : 'text-[var(--text-muted)]'
           }`}
         >
           {count}

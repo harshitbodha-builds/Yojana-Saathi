@@ -54,7 +54,7 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
-                  <circle cx="19" cy="19" r="2.2" fill="var(--ys-marigold)" />
+                  <circle cx="19" cy="19" r="2.2" fill="var(--ghost)" />
                 </svg>
                 <span>{t.app.name}</span>
               </p>
@@ -78,7 +78,7 @@ export const LanguageScreen: React.FC<LanguageScreenProps> = ({
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
                   speechEnabled
                     ? playback.speaking
-                      ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white hover:bg-[var(--ys-green-hover)]'
+                      ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)] hover:bg-[var(--ghost-strong)]'
                       : 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
                     : 'border-[var(--ys-border)] bg-[var(--ys-well)] text-[var(--ys-muted)]'
                 }`}
@@ -199,7 +199,7 @@ export const ConsentScreen: React.FC<ConsentScreenProps> = ({
                 className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-[14px] border px-4 py-3 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
                   speechEnabled
                     ? playback.speaking
-                      ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
+                      ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
                       : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-green-ink)] hover:bg-[var(--ys-well)]'
                     : 'border-[var(--ys-border)] bg-[var(--ys-well)] text-[var(--ys-muted)]'
                 }`}

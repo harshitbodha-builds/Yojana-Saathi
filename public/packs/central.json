@@ -1,0 +1,2821 @@
+{
+  "packId": "central_welfare_pack_v2",
+  "state": "CENTRAL",
+  "version": "2.0.0",
+  "updatedAt": "2026-11-27",
+  "schemes": [
+    {
+      "id": "central_pm_kisan",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+        "bn": "পিএম-কিষাণ (প্রধানমন্ত্রী কিষাণ সম্মান নিধি)",
+        "as": "পিএম-কিষাণ (প্ৰধানমন্ত্ৰী কিষাণ সন্মান নিধি)",
+        "hi": "पीएम-किसान (प्रधानमंत्री किसान सम्मान निधि)",
+        "ne": "पीएम-किसान (प्रधानमन्त्री किसान सम्मान निधि)"
+      },
+      "benefit": {
+        "en": "₹6,000 per year in 3 equal instalments of ₹2,000 directly into bank account for landholding farmer families.",
+        "bn": "জমি-মালিক কৃষক পরিবারের ব্যাঙ্ক অ্যাকাউন্টে বছরে ₹৬,০০০ (তিন কিস্তিতে ₹২,০০০ করে) সহায়তা।",
+        "as": "মাটি থকা কৃষক পৰিয়ালৰ বেংক একাউণ্টত বছৰি ₹৬,০০০ টকা (তিনিটা কিস্তিত ₹২,০০০কৈ) সাহায্য।",
+        "hi": "भूमिधारक किसान परिवारों के बैंक खाते में हर साल ₹6,000 (तीन किस्तों में ₹2,000) की सीधी सहायता।",
+        "ne": "जग्गाधनी किसान परिवारको बैंक खातामा वार्षिक ₹६,००० (तीन किस्तामा ₹२,००० का दरले) सहयोग।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "occupation",
+            "op": "==",
+            "value": "farmer"
+          },
+          {
+            "field": "owns_land",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "income_band",
+                "op": "in",
+                "value": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "field": "is_tax_payer",
+                "op": "==",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "land_record"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "krishi_office",
+          "csc"
+        ],
+        "portal_url": "https://pmkisan.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmkisan.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_agriculture",
+      "target_groups": [
+        "farmers"
+      ],
+      "steps": {
+        "en": [
+          "Keep Aadhaar, land record (RoR/Patta), and Aadhaar-seeded bank passbook ready",
+          "Apply online at pmkisan.gov.in or through nearest CSC / Krishi office",
+          "Complete e-KYC to start receiving instalments"
+        ],
+        "bn": [
+          "আধার, জমির পর্চা ও আধার-লিঙ্কড ব্যাঙ্ক পাসবই তৈরি রাখুন",
+          "pmkisan.gov.in বা নিকটতম সিএসসি / কৃষি অফিসে আবেদন করুন",
+          "ই-কেওয়াইসি সম্পূর্ণ করে কিস্তি পান"
+        ],
+        "as": [
+          "আধাৰ, মাটিৰ পট্টা আৰু বেংক পাছবুক সাজু ৰাখক",
+          "pmkisan.gov.in বা ওচৰৰ চিএছচি / কৃষি কাৰ্যালয়ত আবেদন কৰক",
+          "e-KYC সম্পূৰ্ণ কৰি কিস্তি লাভ কৰক"
+        ],
+        "hi": [
+          "आधार, भूमि खतौनी और आधार से लिंक बैंक पासबुक तैयार रखें",
+          "pmkisan.gov.in या नजदीकी सीएससी / कृषि कार्यालय से आवेदन करें",
+          "e-KYC पूरा करके किस्त प्राप्त करें"
+        ],
+        "ne": [
+          "आधार, जग्गाको लालपुर्जा र बैंक पासबुक तयार राख्नुहोस्",
+          "pmkisan.gov.in वा नजिकको सीएससी / कृषि कार्यालयमा आवेदन दिनुहोस्",
+          "e-KYC पूरा गरी किस्ता प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "occupation": "farmer",
+            "owns_land": true,
+            "has_bank_account": true,
+            "income_band": 2
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "occupation": "student",
+            "owns_land": false,
+            "has_bank_account": true,
+            "income_band": 2
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "occupation": "farmer"
+          },
+          "expect": "maybe",
+          "missing": [
+            "owns_land",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_ayushman_pmjay",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Ayushman Bharat (PM-JAY & Senior 70+ Health Cover)",
+        "bn": "আয়ুষ্মান ভারত (PM-JAY ও ৭০+ প্রবীণ স্বাস্থ্য বিমা)",
+        "as": "আয়ুষ্মান ভাৰত (PM-JAY আৰু ৭০+ জ্যেষ্ঠ স্বাস্থ্য আৱৰণ)",
+        "hi": "आयुष्मान भारत (PM-JAY और 70+ वरिष्ठ स्वास्थ्य सुरक्षा)",
+        "ne": "आयुष्मान भारत (PM-JAY र ७०+ ज्येष्ठ स्वास्थ्य बीमा)"
+      },
+      "benefit": {
+        "en": "Up to ₹5 Lakh per family per year cashless hospital treatment; also covers all senior citizens aged 70+ regardless of income.",
+        "bn": "পরিবার প্রতি বছরে ₹৫ লক্ষ টাকা পর্যন্ত নগদহীন চিকিৎসা সহায়তা; ৭০+ প্রবীণ নাগরিকদের জন্য আয় নির্বিশেষে প্রযোজ্য।",
+        "as": "পৰিয়াল প্ৰতি বছৰি ₹৫ লাখ টকালৈকে বিনামূলীয়া চিকিৎসা; ৭০+ বছৰ বয়সৰ সকলো জ্যেষ্ঠ নাগৰিকৰ বাবেও উপলব্ধ।",
+        "hi": "प्रति परिवार सालाना ₹5 लाख तक कैशलेस अस्पताल इलाज; 70+ वर्ष के सभी बुजुर्गों के लिए आय सीमा के बिना लागू।",
+        "ne": "प्रति परिवार वार्षिक ₹५ लाखसम्म निःशुल्क अस्पताल उपचार; ७०+ वर्षका सबै ज्येष्ठ नागरिकका लागि लागू।"
+      },
+      "eligibility": {
+        "any": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 70
+          },
+          {
+            "all": [
+              {
+                "field": "income_band",
+                "op": "in",
+                "value": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "field": "has_ration_card",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "age_proof"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "https://beneficiary.nha.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmjay.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "national_health_authority",
+      "target_groups": [
+        "bpl_low_income",
+        "elderly"
+      ],
+      "steps": {
+        "en": [
+          "Check name or 70+ Vaya Vandana eligibility on beneficiary.nha.gov.in",
+          "Complete free Aadhaar e-KYC at CSC or hospital Ayushman Mitra desk",
+          "Download Ayushman Card"
+        ],
+        "bn": [
+          "beneficiary.nha.gov.in পোর্টালে বা সিএসসি কেন্দ্রে যোগ্যতা যাচাই করুন",
+          "আধার ই-কেওয়াইসি সম্পূর্ণ করুন",
+          "আয়ুষ্মান কার্ড ডাউনলোড করুন"
+        ],
+        "as": [
+          "beneficiary.nha.gov.in বা চিএছচিত যোগ্যতা পৰীক্ষা কৰক",
+          "আধাৰ e-KYC সম্পূৰ্ণ কৰক",
+          "আয়ুষ্মান কাৰ্ড ডাউনলোড কৰক"
+        ],
+        "hi": [
+          "beneficiary.nha.gov.in या सीएससी पर पात्रता जांचें",
+          "आधार e-KYC पूरा करें",
+          "आयुष्मान कार्ड डाउनलोड करें"
+        ],
+        "ne": [
+          "beneficiary.nha.gov.in वा सीएससीमा पात्रता जाँच्नुहोस्",
+          "आधार e-KYC पूरा गर्नुहोस्",
+          "आयुष्मान कार्ड डाउनलोड गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 72
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 40,
+            "income_band": 4,
+            "has_ration_card": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "age": 40,
+            "income_band": 1
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_ration_card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_nsap_ignoaps",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Indira Gandhi National Old Age Pension (IGNOAPS)",
+        "bn": "ইন্দিরা গান্ধী জাতীয় বার্ধক্য ভাতা (IGNOAPS)",
+        "as": "ইন্দিৰা গান্ধী ৰাষ্ট্ৰীয় বাৰ্ধক্য পেঞ্চন (IGNOAPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन (IGNOAPS)",
+        "ne": "इन्दिरा गान्धी राष्ट्रिय वृद्धावस्था पेन्सन (IGNOAPS)"
+      },
+      "benefit": {
+        "en": "Monthly central pension (plus state top-up) for BPL citizens aged 60 years and above.",
+        "bn": "৬০ বছর বা তার বেশি বয়সী বিপিএল নাগরিকদের জন্য মাসিক পেনশন সহায়তা।",
+        "as": "৬০ বছৰ বা তাৰ ওপৰৰ বিপিএল নাগৰিকৰ বাবে মাহিলী পেঞ্চন সাহায্য।",
+        "hi": "60 वर्ष या उससे अधिक आयु के बीपीएल नागरिकों के लिए मासिक पेंशन।",
+        "ne": "६० वर्ष वा सोभन्दा माथिका बीपीएल नागरिकका लागि मासिक पेन्सन।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 60
+          },
+          {
+            "field": "income_band",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "field": "has_other_pension",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "age_proof"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "income_cert"
+          ]
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://nsap.nic.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://nsap.nic.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_rural_development",
+      "target_groups": [
+        "elderly",
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep Aadhaar, age proof, BPL/ration proof, and bank passbook",
+          "Submit application at Block Office / Gram Panchayat / Municipality",
+          "Track status on nsap.nic.in"
+        ],
+        "bn": [
+          "আধার, বয়সের প্রমাণ, রেশন কার্ড ও ব্যাঙ্ক পাসবই নিন",
+          "ব্লক অফিস, পঞ্চায়েত বা পুরসভায় জমা দিন",
+          "nsap.nic.in পোর্টালে স্ট্যাটাস দেখুন"
+        ],
+        "as": [
+          "আধাৰ, বয়সৰ প্ৰমাণ, ৰেচন কাৰ্ড আৰু বেংক পাছবুক লওক",
+          "ব্লক কাৰ্যালয় বা পঞ্চায়তত আবেদন জমা দিয়ক",
+          "nsap.nic.in ত স্থিতি চাওক"
+        ],
+        "hi": [
+          "आधार, आयु प्रमाण, बीपीएल/राशन कार्ड और बैंक पासबुक लें",
+          "ब्लॉक कार्यालय या ग्राम पंचायत में आवेदन जमा करें",
+          "nsap.nic.in पर स्थिति देखें"
+        ],
+        "ne": [
+          "आधार, उमेर प्रमाण, रासन कार्ड र बैंक पासबुक लिनुहोस्",
+          "ब्लक वा पञ्चायत कार्यालयमा आवेदन दिनुहोस्",
+          "nsap.nic.in मा स्थिति हेर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 66,
+            "income_band": 1,
+            "has_other_pension": false
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 52,
+            "income_band": 1,
+            "has_other_pension": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "age": 66
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "has_other_pension"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_nsap_ignwps",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Indira Gandhi National Widow Pension (IGNWPS)",
+        "bn": "ইন্দিরা গান্ধী জাতীয় বিধবা ভাতা (IGNWPS)",
+        "as": "ইন্দিৰা গান্ধী ৰাষ্ট্ৰীয় বিধৱা পেঞ্চন (IGNWPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन (IGNWPS)",
+        "ne": "इन्दिरा गान्धी राष्ट्रिय विधवा पेन्सन (IGNWPS)"
+      },
+      "benefit": {
+        "en": "Monthly pension support for BPL widows aged 40 to 79 years.",
+        "bn": "৪০ থেকে ৭৯ বছর বয়সী বিপিএল বিধবা মহিলাদের মাসিক পেনশন সহায়তা।",
+        "as": "৪০ ৰ পৰা ৭৯ বছৰীয়া বিপিএল বিধৱা মহিলাৰ বাবে মাহিলী পেঞ্চন।",
+        "hi": "40 से 79 वर्ष की बीपीएल विधवा महिलाओं के लिए मासिक पेंशन।",
+        "ne": "४० देखि ७९ वर्षका बीपीएल विधवा महिलाका लागि मासिक पेन्सन।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "marital_status",
+            "op": "==",
+            "value": "widow"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 40
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 79
+          },
+          {
+            "field": "income_band",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "field": "has_other_pension",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "death_cert_spouse"
+        },
+        {
+          "id": "age_proof"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "income_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://nsap.nic.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://nsap.nic.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_rural_development",
+      "target_groups": [
+        "widows_single_women",
+        "women",
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Collect spouse death certificate, Aadhaar, age proof, and bank passbook",
+          "Submit free form at Block Office / Gram Panchayat / Municipality"
+        ],
+        "bn": [
+          "স্বামীর মৃত্যু শংসাপত্র, আধার, বয়সের প্রমাণ ও ব্যাঙ্ক পাসবই নিন",
+          "ব্লক অফিস বা গ্রাম পঞ্চায়েতে বিনামূল্যে জমা দিন"
+        ],
+        "as": [
+          "স্বামীৰ মৃত্যুৰ প্ৰমাণপত্ৰ, আধাৰ, বয়সৰ প্ৰমাণ আৰু বেংক পাছবুক লওক",
+          "ব্লক কাৰ্যালয় বা পঞ্চায়তত জমা দিয়ক"
+        ],
+        "hi": [
+          "पति का मृत्यु प्रमाण पत्र, आधार, आयु प्रमाण और बैंक पासबुक लें",
+          "ब्लॉक कार्यालय या ग्राम पंचायत में निःशुल्क जमा करें"
+        ],
+        "ne": [
+          "पतिको मृत्यु प्रमाणपत्र, आधार, उमेर प्रमाण र बैंक पासबुक लिनुहोस्",
+          "ब्लक वा पञ्चायत कार्यालयमा बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "gender": "female",
+            "marital_status": "widow",
+            "age": 48,
+            "income_band": 1,
+            "has_other_pension": false
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "gender": "female",
+            "marital_status": "married",
+            "age": 48,
+            "income_band": 1,
+            "has_other_pension": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "gender": "female",
+            "marital_status": "widow",
+            "age": 48
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "has_other_pension"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_nsap_igndps",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Indira Gandhi National Disability Pension (IGNDPS)",
+        "bn": "ইন্দিরা গান্ধী জাতীয় প্রতিবন্ধী ভাতা (IGNDPS)",
+        "as": "ইন্দিৰা গান্ধী ৰাষ্ট্ৰীয় দিব্যাংগ পেঞ্চন (IGNDPS)",
+        "hi": "इंदिरा गांधी राष्ट्रीय दिव्यांग पेंशन (IGNDPS)",
+        "ne": "इन्दिरा गान्धी राष्ट्रिय अपाङ्गता पेन्सन (IGNDPS)"
+      },
+      "benefit": {
+        "en": "Monthly central disability pension for BPL persons aged 18+ with severe (80%+) or multiple disability.",
+        "bn": "৮০% বা তার বেশি গুরুতর প্রতিবন্ধী বিপিএল নাগরিকদের (১৮+) মাসিক পেনশন সহায়তা।",
+        "as": "৮০%+ গুৰুতৰ দিব্যাংগ বিপিএল নাগৰিকৰ (১৮+) বাবে মাহিলী পেঞ্চন।",
+        "hi": "80% या अधिक गंभीर दिव्यांगता वाले 18+ बीपीएल नागरिकों के लिए मासिक पेंशन।",
+        "ne": "८०%+ गम्भीर अपाङ्गता भएका १८+ बीपीएल नागरिकका लागि मासिक पेन्सन।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "is_disabled",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "disability_percent_band",
+            "op": "==",
+            "value": "above_80"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "income_band",
+            "op": "==",
+            "value": 1
+          },
+          {
+            "field": "has_other_pension",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "disability_cert"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "income_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://nsap.nic.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://nsap.nic.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_rural_development",
+      "target_groups": [
+        "persons_with_disabilities",
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Ensure UDID / Medical Board certificate shows 80%+ disability",
+          "Apply at Block Office / Municipality with BPL & bank proof"
+        ],
+        "bn": [
+          "UDID / মেডিকেল বোর্ড শংসাপত্রে ৮০%+ প্রতিবন্ধকতা নিশ্চিত করুন",
+          "বিপিএল ও ব্যাঙ্ক পাসবই সহ ব্লক অফিসে আবেদন করুন"
+        ],
+        "as": [
+          "UDID / মেডিকেল বোৰ্ডৰ প্ৰমাণপত্ৰত ৮০%+ অক্ষমতা নিশ্চিত কৰক",
+          "ব্লক কাৰ্যালয়ত আবেদন কৰক"
+        ],
+        "hi": [
+          "UDID / मेडिकल बोर्ड प्रमाण पत्र में 80%+ दिव्यांगता सुनिश्चित करें",
+          "ब्लॉक कार्यालय में आवेदन जमा करें"
+        ],
+        "ne": [
+          "UDID / मेडिकल बोर्ड प्रमाणपत्रमा ८०%+ अपाङ्गता सुनिश्चित गर्नुहोस्",
+          "ब्लक कार्यालयमा आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "is_disabled": true,
+            "disability_percent_band": "above_80",
+            "age": 30,
+            "income_band": 1,
+            "has_other_pension": false
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "is_disabled": false,
+            "age": 30,
+            "income_band": 1,
+            "has_other_pension": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "is_disabled": true,
+            "age": 30
+          },
+          "expect": "maybe",
+          "missing": [
+            "disability_percent_band",
+            "income_band",
+            "has_other_pension"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pmay",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pradhan Mantri Awas Yojana (PMAY - Gramin & Urban)",
+        "bn": "প্রধানমন্ত্রী আবাস যোজনা (PMAY - গ্রামীণ ও শহর)",
+        "as": "প্ৰধানমন্ত্ৰী আৱাস যোজনা (PMAY - গ্ৰাম্য আৰু নগৰ)",
+        "hi": "प्रधानमंत्री आवास योजना (PMAY - ग्रामीण एवं शहरी)",
+        "ne": "प्रधानमन्त्री आवास योजना (PMAY - ग्रामीण र शहरी)"
+      },
+      "benefit": {
+        "en": "Financial grant (₹1.20–₹1.30 Lakh+ in rural, up to ₹2.50 Lakh in urban) to build a safe pucca house.",
+        "bn": "কাঁচা বাড়ি বা গৃহহীন পরিবারের পাকা বাড়ি তৈরির জন্য ₹১.২০ লক্ষ বা তার বেশি সরকারি অনুদান।",
+        "as": "কেঁচা ঘৰ থকা বা গৃহহীন পৰিয়ালৰ পকা ঘৰ নিৰ্মাণৰ বাবে ₹১.২০–₹১.৩০ লাখ টকাৰ অনুদান।",
+        "hi": "कच्चे घर या बेघर परिवारों को पक्का घर बनाने के लिए ₹1.20–₹2.50 लाख तक की सहायता।",
+        "ne": "कच्ची घर वा घरबारविहीन परिवारलाई पक्की घर बनाउन ₹१.२०–₹२.५० लाखसम्म अनुदान।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "house_type",
+            "op": "in",
+            "value": [
+              "kutcha",
+              "homeless"
+            ]
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "income_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "panchayat",
+          "block_office",
+          "csc"
+        ],
+        "portal_url": "https://pmayg.nic.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmayg.nic.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_rural_development",
+      "target_groups": [
+        "housing_seekers",
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Register household in Gram Panchayat Awaas+ survey or urban ULB portal",
+          "Verify Aadhaar & bank account",
+          "Receive instalments directly by geo-tagged stage"
+        ],
+        "bn": [
+          "গ্রাম পঞ্চায়েতের আবাস+ তালিকা বা পুরসভায় নাম নথিভুক্ত করুন",
+          "আধার ও ব্যাঙ্ক অ্যাকাউন্ট যাচাই করুন",
+          "ধাপে ধাপে অনুদান পান"
+        ],
+        "as": [
+          "গাঁও পঞ্চায়তৰ আৱাস+ জৰীপ বা পৌৰসভাত নাম পঞ্জীয়ন কৰক",
+          "আধাৰ আৰু বেংক একাউণ্ট পৰীক্ষা কৰক",
+          "পৰ্যায়ক্ৰমে অনুদান লাভ কৰক"
+        ],
+        "hi": [
+          "ग्राम पंचायत आवास+ सर्वे या शहरी निकाय में पंजीकरण कराएं",
+          "आधार और बैंक खाता सत्यापित करें",
+          "चरणबद्ध किस्त प्राप्त करें"
+        ],
+        "ne": [
+          "ग्राम पञ्चायत आवास+ वा नगरपालिकामा दर्ता गर्नुहोस्",
+          "आधार र बैंक खाता प्रमाणित गर्नुहोस्",
+          "चरणबद्ध रूपमा अनुदान लिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "house_type": "kutcha",
+            "income_band": 1,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "house_type": "pucca",
+            "income_band": 1,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "house_type": "homeless"
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pm_ujjwala",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pradhan Mantri Ujjwala Yojana (Ujjwala 2.0 LPG)",
+        "bn": "প্রধানমন্ত্রী উজ্জ্বলা যোজনা (বিনামূল্যে গ্যাস সংযোগ)",
+        "as": "প্ৰধানমন্ত্ৰী উজ্জ্বলা যোজনা (বিনামূলীয়া এলপিজি গেছ)",
+        "hi": "प्रधानमंत्री उज्ज्वला योजना (मुफ्त एलपीजी गैस कनेक्शन)",
+        "ne": "प्रधानमन्त्री उज्ज्वला योजना (निःशुल्क एलपीजी ग्यास)"
+      },
+      "benefit": {
+        "en": "Deposit-free LPG cooking gas connection plus first refill and stove for adult women in poor households.",
+        "bn": "স্বল্প আয়ের পরিবারের প্রাপ্তবয়স্ক মহিলাদের জন্য বিনামূল্যে রান্নার গ্যাস সংযোগ, প্রথম সিলিন্ডার ও চুলা।",
+        "as": "দৰিদ্ৰ পৰিয়ালৰ ১৮+ মহিলাৰ বাবে জমা-মুক্ত বিনামূলীয়া এলপিজি গেছ সংযোগ, প্ৰথম চিলিণ্ডাৰ আৰু ষ্টোভ।",
+        "hi": "गरीब परिवारों की वयस्क महिलाओं को बिना सुरक्षा जमा मुफ्त रसोई गैस कनेक्शन, पहला सिलेंडर व चूल्हा।",
+        "ne": "कम आय भएका परिवारका वयस्क महिलाका लागि निःशुल्क एलपीजी ग्यास जडान, पहिलो सिलिन्डर र चुलो।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2
+            ]
+          },
+          {
+            "field": "has_ration_card",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "ration_card"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "passport_photo"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc"
+        ],
+        "portal_url": "https://www.pmuy.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.pmuy.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_petroleum",
+      "target_groups": [
+        "women",
+        "bpl_low_income",
+        "migrant_workers"
+      ],
+      "steps": {
+        "en": [
+          "Apply online at pmuy.gov.in or visit nearest Indane / HP / BharatGas distributor with KYC",
+          "Submit ration card / family declaration & Aadhaar",
+          "Verify account for LPG subsidy transfer"
+        ],
+        "bn": [
+          "pmuy.gov.in পোর্টালে বা নিকটতম গ্যাস ডিস্ট্রিবিউটর অফিসে কেওয়াইসি জমা দিন",
+          "রেশন কার্ড ও আধার জমা দিন",
+          "ভর্তুকির জন্য ব্যাঙ্ক লিঙ্ক করুন"
+        ],
+        "as": [
+          "pmuy.gov.in বা ওচৰৰ গেছ বিতৰকত KYC জমা দিয়ক",
+          "ৰেচন কাৰ্ড আৰু আধাৰ দাখিল কৰক",
+          "ভৰ্তুকিৰ বাবে বেংক সংযোগ কৰক"
+        ],
+        "hi": [
+          "pmuy.gov.in या नजदीकी गैस एजेंसी पर KYC फॉर्म जमा करें",
+          "राशन कार्ड और आधार संलग्न करें",
+          "सब्सिडी हेतु बैंक खाता लिंक करें"
+        ],
+        "ne": [
+          "pmuy.gov.in वा नजिकको ग्यास वितरकमा KYC बुझाउनुहोस्",
+          "रासन कार्ड र आधार पेश गर्नुहोस्",
+          "बैंक खाता लिंक गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "gender": "female",
+            "age": 28,
+            "income_band": 1,
+            "has_ration_card": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "gender": "male",
+            "age": 28,
+            "income_band": 1,
+            "has_ration_card": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "gender": "female",
+            "age": 28
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "has_ration_card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pmmvy",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+        "bn": "প্রধানমন্ত্রী মাতৃ বন্দনা যোজনা (PMMVY)",
+        "as": "প্ৰধানমন্ত্ৰী মাতৃ বন্দনা যোজনা (PMMVY)",
+        "hi": "प्रधानमंत्री मातृ वंदना योजना (PMMVY)",
+        "ne": "प्रधानमन्त्री मातृ वन्दना योजना (PMMVY)"
+      },
+      "benefit": {
+        "en": "₹5,000 cash incentive (₹6,000 for 2nd girl child) for pregnant and lactating mothers.",
+        "bn": "গর্ভবতী ও প্রসূতি মায়েদের জন্য ₹৫,০০০ (দ্বিতীয় কন্যা সন্তানে ₹৬,০০০) সরাসরি আর্থিক সহায়তা।",
+        "as": "গৰ্ভৱতী আৰু প্ৰসূতি মাতৃৰ বাবে ₹৫,০০০ (দ্বিতীয় কন্যা সন্তানত ₹৬,০০০) নগদ সাহায্য।",
+        "hi": "गर्भवती और धात्री माताओं को ₹5,000 (दूसरी बालिका पर ₹6,000) की नकद सहायता।",
+        "ne": "गर्भवती तथा सुत्केरी आमाहरूलाई ₹५,००० (दोस्रो छोरीमा ₹६,०००) नगद सहायता।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 19
+          },
+          {
+            "any": [
+              {
+                "field": "is_pregnant",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "is_lactating",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "mother_child_protection_card"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "anganwadi",
+          "health_sub_centre"
+        ],
+        "portal_url": "https://pmmvy.wcd.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmmvy.wcd.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_wcd",
+      "target_groups": [
+        "pregnant_lactating_mothers",
+        "women"
+      ],
+      "steps": {
+        "en": [
+          "Register pregnancy early with ASHA or Anganwadi worker",
+          "Get free Mother-Child Protection (MCP) card",
+          "Submit form with Aadhaar-linked bank passbook via Anganwadi or pmmvy.wcd.gov.in"
+        ],
+        "bn": [
+          "আশা কর্মী বা অঙ্গনওয়াড়ি কেন্দ্রে গর্ভাবস্থা নথিভুক্ত করুন",
+          "মাতৃ ও শিশু সুরক্ষা (MCP) কার্ড সংগ্রহ করুন",
+          "আধার-লিঙ্কড ব্যাঙ্ক পাসবই সহ ফর্ম জমা দিন"
+        ],
+        "as": [
+          "আশা বা অংগনৱাড়ী কেন্দ্ৰত গৰ্ভাৱস্থা পঞ্জীয়ন কৰক",
+          "MCP কাৰ্ড লওক",
+          "বেংক পাছবুকৰ সৈতে আবেদন জমা দিয়ক"
+        ],
+        "hi": [
+          "आशा या आंगनवाड़ी केंद्र में गर्भावस्था पंजीकृत कराएं",
+          "मातृ-शिशु सुरक्षा (MCP) कार्ड प्राप्त करें",
+          "आधार-लिंक बैंक पासबुक के साथ फॉर्म जमा करें"
+        ],
+        "ne": [
+          "आशा वा आँगनवाडी केन्द्रमा गर्भावस्था दर्ता गर्नुहोस्",
+          "MCP कार्ड लिनुहोस्",
+          "बैंक पासबुक सहित फारम बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "gender": "female",
+            "age": 24,
+            "is_pregnant": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "gender": "male",
+            "age": 24,
+            "is_pregnant": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "gender": "female",
+            "is_pregnant": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "age"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_janani_suraksha",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Janani Suraksha Yojana (JSY Safe Delivery Aid)",
+        "bn": "জননী সুরক্ষা যোজনা (নিরাপদ প্রসব সহায়তা)",
+        "as": "জননী সুৰক্ষা যোজনা (চিকিৎসালয়ত প্ৰসৱ সাহায্য)",
+        "hi": "जननी सुरक्षा योजना (सुरक्षित प्रसव सहायता)",
+        "ne": "जननी सुरक्षा योजना (सुरक्षित प्रसूति सहायता)"
+      },
+      "benefit": {
+        "en": "Cash assistance (₹600–₹1,400) for safe delivery in government or accredited hospitals.",
+        "bn": "সরকারি বা তালিকাভুক্ত হাসপাতালে প্রসবের জন্য ₹৬০০–₹১,৪০০ টাকা আর্থিক সহায়তা।",
+        "as": "চৰকাৰী বা স্বীকৃত চিকিৎসালয়ত প্ৰসৱৰ বাবে ₹৬০০–₹১,৪০০ টকাৰ নগদ সাহায্য।",
+        "hi": "सरकारी या मान्यता प्राप्त अस्पताल में प्रसव पर ₹600–₹1,400 नकद सहायता।",
+        "ne": "सरकारी वा मान्यता प्राप्त अस्पतालमा सुत्केरी हुँदा ₹६००–₹१,४०० नगद सहायता।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "gender",
+            "op": "==",
+            "value": "female"
+          },
+          {
+            "field": "is_pregnant",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "income_band",
+                "op": "in",
+                "value": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "field": "category",
+                "op": "in",
+                "value": [
+                  "sc",
+                  "st"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "mother_child_protection_card"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "caste_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "health_sub_centre",
+          "anganwadi"
+        ],
+        "portal_url": "https://nhm.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://nhm.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_health",
+      "target_groups": [
+        "pregnant_lactating_mothers",
+        "women",
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Consult local ASHA worker for antenatal checkups and MCP card",
+          "Deliver at Government or JSY-accredited hospital",
+          "Collect DBT payment via hospital JSY desk"
+        ],
+        "bn": [
+          "আশা কর্মীর মাধ্যমে নিয়মিত স্বাস্থ্য পরীক্ষা ও MCP কার্ড করান",
+          "সরকারি বা JSY তালিকাভুক্ত হাসপাতালে প্রসব করান",
+          "হাসপাতাল থেকে DBT সহায়তা পান"
+        ],
+        "as": [
+          "আশা কৰ্মীৰ জৰিয়তে MCP কাৰ্ড আৰু পৰীক্ষা কৰাওক",
+          "চৰকাৰী চিকিৎসালয়ত প্ৰসৱ কৰাওক",
+          "DBT যোগে ধন লাভ কৰক"
+        ],
+        "hi": [
+          "आशा कार्यकर्ता से MCP कार्ड और प्रसव पूर्व जांच कराएं",
+          "सरकारी या JSY अस्पताल में प्रसव कराएं",
+          "अस्पताल से DBT सहायता प्राप्त करें"
+        ],
+        "ne": [
+          "आशा कार्यकर्ताबाट MCP कार्ड र जाँच गराउनुहोस्",
+          "सरकारी वा JSY अस्पतालमा सुत्केरी गराउनुहोस्",
+          "DBT मार्फत रकम प्राप्त गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "gender": "female",
+            "is_pregnant": true,
+            "income_band": 1
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "gender": "male",
+            "is_pregnant": false,
+            "income_band": 1
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "gender": "female",
+            "is_pregnant": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "income_band",
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_sukanya_samriddhi",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Sukanya Samriddhi Yojana (Girl Child Savings)",
+        "bn": "সুকন্যা সমৃদ্ধি যোজনা (কন্যা সন্তান সঞ্চয়)",
+        "as": "সুকন্যা সমৃদ্ধি যোজনা (কন্যা সন্তান সঞ্চয়)",
+        "hi": "सुकन्या समृद्धि योजना (बालिका बचत योजना)",
+        "ne": "सुकन्या समृद्धि योजना (छोरी बचत योजना)"
+      },
+      "benefit": {
+        "en": "Government-backed high-interest (~8.2%) tax-free savings account for girl child below 10 years, for education and future.",
+        "bn": "১০ বছরের কম বয়সী কন্যা সন্তানের শিক্ষা ও ভবিষ্যতের জন্য উচ্চ সুদের (প্রায় ৮.২%) সরকারি সঞ্চয় প্রকল্প।",
+        "as": "১০ বছৰৰ তলৰ কন্যা সন্তানৰ শিক্ষা আৰু ভৱিষ্যতৰ বাবে উচ্চ সুতৰ (~৮.২%) চৰকাৰী সঞ্চয় আঁচনি।",
+        "hi": "10 वर्ष से कम आयु की बालिका की शिक्षा व भविष्य के लिए उच्च ब्याज (~8.2%) कर-मुक्त सरकारी बचत खाता।",
+        "ne": "१० वर्ष मुनिकी छोरीको शिक्षा र भविष्यका लागि उच्च ब्याज (~८.२%) सरकारी बचत खाता।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_children_under_18",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "has_girl_child",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "girl_child_age",
+            "op": "<",
+            "value": 10
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "birth_cert"
+        },
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "passport_photo"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "post_office",
+          "bank"
+        ],
+        "portal_url": "https://www.indiapost.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.nsiindia.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_finance",
+      "target_groups": [
+        "children_infants"
+      ],
+      "steps": {
+        "en": [
+          "Take daughter's birth certificate and parent's Aadhaar/PAN",
+          "Visit nearest Post Office or public sector bank",
+          "Open Sukanya account starting from ₹250"
+        ],
+        "bn": [
+          "মেয়ের জন্ম শংসাপত্র ও অভিভাবকের আধার নিন",
+          "নিকটতম পোস্ট অফিস বা ব্যাঙ্কে যান",
+          "মাত্র ₹২৫০ টাকা দিয়ে অ্যাকাউন্ট খুলুন"
+        ],
+        "as": [
+          "কন্যাৰ জন্মৰ প্ৰমাণপত্ৰ আৰু অভিভাৱকৰ আধাৰ লওক",
+          "ডাকঘৰ বা বেংকলৈ যাওক",
+          "₹২৫০ টকাৰে একাউণ্ট খোলক"
+        ],
+        "hi": [
+          "बेटी का जन्म प्रमाण पत्र और माता-पिता का आधार लें",
+          "नजदीकी डाकघर या बैंक जाएं",
+          "₹250 से सुकन्या खाता खोलें"
+        ],
+        "ne": [
+          "छोरीको जन्म दर्ता र अभिभावकको आधार लिनुहोस्",
+          "नजिकको हुलाक वा बैंक जानुहोस्",
+          "₹२५० बाट खाता खोल्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "has_children_under_18": true,
+            "has_girl_child": true,
+            "girl_child_age": 6
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "has_children_under_18": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "has_children_under_18": true,
+            "has_girl_child": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "girl_child_age"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pm_vishwakarma",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "PM Vishwakarma (Traditional Artisans & Craftspeople)",
+        "bn": "পিএম বিশ্বকর্মা (কারিগর ও হস্তশিল্পী সহায়তা)",
+        "as": "পিএম বিশ্বকৰ্মা (শিল্পী আৰু কাৰিকৰ আঁচনি)",
+        "hi": "पीएम विश्वकर्मा योजना (पारंपरिक कारीगर एवं शिल्पकार)",
+        "ne": "पीएम विश्वकर्मा योजना (परम्परागत कालिगढ तथा शिल्पकार)"
+      },
+      "benefit": {
+        "en": "Free skill training with ₹500/day stipend, ₹15,000 toolkit e-voucher, and collateral-free loan up to ₹3 Lakh at 5% interest.",
+        "bn": "দৈনিক ₹৫০০ ভাতা সহ প্রশিক্ষণ, ₹১৫,০০০ টুলকিট ভাউচার ও ৫% সুদে ₹৩ লক্ষ পর্যন্ত জামিন-মুক্ত ঋণ।",
+        "as": "দৈনিক ₹৫০০ বৃত্তি সহ প্ৰশিক্ষণ, ₹১৫,০০০ সঁজুলি ভাউচাৰ আৰু ৫% সুতত ₹৩ লাখলৈকে ঋণ।",
+        "hi": "₹500/दिन वजीफे के साथ प्रशिक्षण, ₹15,000 टूलकिट वाउचर और 5% ब्याज पर ₹3 लाख तक बिना गारंटी ऋण।",
+        "ne": "दैनिक ₹५०० भत्ता सहित तालिम, ₹१५,००० औजार भाउचर र ५% ब्याजमा ₹३ लाखसम्म बिना धितो ऋण।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "occupation",
+                "op": "==",
+                "value": "artisan"
+              },
+              {
+                "field": "is_artisan",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "ration_card",
+            "residence_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "panchayat"
+        ],
+        "portal_url": "https://pmvishwakarma.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmvishwakarma.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_msme",
+      "target_groups": [
+        "artisans_weavers",
+        "unorganised_workers"
+      ],
+      "steps": {
+        "en": [
+          "Visit nearest CSC with Aadhaar-linked mobile and bank passbook",
+          "Complete biometric registration under your traditional craft trade",
+          "Get Gram Panchayat/ULB verification for PM Vishwakarma ID & toolkit"
+        ],
+        "bn": [
+          "আধার-লিঙ্কড মোবাইল ও ব্যাঙ্ক পাসবই নিয়ে নিকটতম সিএসসি কেন্দ্রে যান",
+          "আপনার কারিগরি পেশা নথিভুক্ত করুন",
+          "পঞ্চায়েত/পুরসভার যাচাই শেষে আইডি ও টুলকিট পান"
+        ],
+        "as": [
+          "আধাৰ-লিংকড মোবাইল আৰু বেংক পাছবুক লৈ চিএছচিত যাওক",
+          "শিল্পী বৃত্তিত পঞ্জীয়ন কৰক",
+          "পঞ্চায়ত অনুমোদনৰ পিছত টুলকিট লাভ কৰক"
+        ],
+        "hi": [
+          "आधार-लिंक मोबाइल और बैंक पासबुक लेकर सीएससी जाएं",
+          "अपने पारंपरिक शिल्प व्यापार में पंजीकरण करें",
+          "सत्यापन के बाद विश्वकर्मा आईडी और टूलकिट पाएं"
+        ],
+        "ne": [
+          "आधार र बैंक पासबुक लिएर सीएससी जानुहोस्",
+          "आफ्नो परम्परागत पेशामा दर्ता गर्नुहोस्",
+          "प्रमाणित भएपछि टूलकिट र ऋण सुविधा लिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 32,
+            "occupation": "artisan",
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 32,
+            "occupation": "student",
+            "is_artisan": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "occupation": "artisan"
+          },
+          "expect": "maybe",
+          "missing": [
+            "age",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pm_svanidhi",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "PM SVANidhi (Street Vendor Working Capital Loan)",
+        "bn": "পিএম স্বনিধি (হকার ও পথ-ব্যবসায়ী ঋণ)",
+        "as": "পিএম স্বনিধি (পথ ব্যৱসায়ী ঋণ আঁচনি)",
+        "hi": "पीएम स्वनिधि (स्ट्रीट वेंडर कार्यशील पूंजी ऋण)",
+        "ne": "पीएम स्वनिधि (सडक व्यापारी कार्यशील पूँजी ऋण)"
+      },
+      "benefit": {
+        "en": "Collateral-free working capital loan (₹10,000, ₹20,000, ₹50,000) with 7% interest subsidy & digital cashback.",
+        "bn": "হকারদের জন্য ৭% সুদ ভর্তুকি সহ ₹১০,০০০ থেকে ₹৫০,০০০ টাকা পর্যন্ত জামিন-মুক্ত ব্যবসায়িক ঋণ।",
+        "as": "পথ ব্যৱসায়ীৰ বাবে ৭% সুতৰ ৰেহাই সহ ₹১০,০০০ ৰ পৰা ₹৫০,০০০ টকালৈকে বিনাবন্ধকী ঋণ।",
+        "hi": "फेरीवालों को 7% ब्याज सब्सिडी व डिजिटल कैशबैक के साथ ₹10,000 से ₹50,000 तक बिना गारंटी ऋण।",
+        "ne": "सडक व्यापारीलाई ७% ब्याज अनुदान सहित ₹१०,००० देखि ₹५०,००० सम्म बिना धितो ऋण।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "occupation",
+                "op": "==",
+                "value": "street_vendor"
+              },
+              {
+                "field": "is_street_vendor",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "vending_cert"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bank"
+        ],
+        "portal_url": "https://pmsvanidhi.mohua.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmsvanidhi.mohua.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_housing_urban",
+      "target_groups": [
+        "street_vendors",
+        "unorganised_workers"
+      ],
+      "steps": {
+        "en": [
+          "Get Certificate of Vending or Letter of Recommendation from Municipality/ULB",
+          "Apply at pmsvanidhi.mohua.gov.in or CSC",
+          "Select your bank branch for loan disbursal"
+        ],
+        "bn": [
+          "পুরসভা থেকে ভেন্ডিং সার্টিফিকেট বা সুপারিশ পত্র নিন",
+          "pmsvanidhi.mohua.gov.in বা সিএসসি-তে আবেদন করুন",
+          "ব্যাঙ্ক থেকে ঋণ সংগ্রহ করুন"
+        ],
+        "as": [
+          "পৌৰসভাৰ পৰা ভেণ্ডিং প্ৰমাণপত্ৰ বা পৰামৰ্শ পত্ৰ লওক",
+          "pmsvanidhi.mohua.gov.in বা চিএছচিত আবেদন কৰক",
+          "বেংকৰ পৰা ঋণ গ্ৰহণ কৰক"
+        ],
+        "hi": [
+          "नगर पालिका से वेंडिंग सर्टिफिकेट या सिफारिश पत्र लें",
+          "pmsvanidhi.mohua.gov.in या सीएससी पर आवेदन करें",
+          "बैंक शाखा से ऋण प्राप्त करें"
+        ],
+        "ne": [
+          "नगरपालिकाबाट भेन्डिङ प्रमाणपत्र लिनुहोस्",
+          "pmsvanidhi.mohua.gov.in वा सीएससीमा आवेदन दिनुहोस्",
+          "बैंक शाखाबाट ऋण लिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 35,
+            "occupation": "street_vendor",
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 35,
+            "occupation": "student",
+            "is_street_vendor": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "occupation": "street_vendor"
+          },
+          "expect": "maybe",
+          "missing": [
+            "age",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_eshram",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "e-Shram Card (Unorganised Workers Social Security)",
+        "bn": "ই-শ্রম কার্ড (অসংগঠিত শ্রমিক সুরক্ষা)",
+        "as": "ই-শ্ৰম কাৰ্ড (অসংগঠিত শ্ৰমিক সুৰক্ষা)",
+        "hi": "ई-श्रम कार्ड (असंगठित कामगार सुरक्षा)",
+        "ne": "ई-श्रम कार्ड (असंगठित श्रमिक सुरक्षा)"
+      },
+      "benefit": {
+        "en": "Universal UAN card for unorganised workers with ₹2 Lakh accidental insurance cover and priority welfare delivery.",
+        "bn": "অসংগঠিত শ্রমিকদের জন্য ₹২ লক্ষ দুর্ঘটনা বিমা সহ সর্বজনীন UAN কার্ড।",
+        "as": "অসংগঠিত শ্ৰমিকৰ বাবে ₹২ লাখ দুৰ্ঘটনা বীমা সহ সৰ্বজনীন UAN কাৰ্ড।",
+        "hi": "असंगठित श्रमिकों के लिए ₹2 लाख दुर्घटना बीमा के साथ यूनिवर्सल UAN कार्ड।",
+        "ne": "असंगठित श्रमिकका लागि ₹२ लाख दुर्घटना बीमा सहितको युनिभर्सल UAN कार्ड।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 16
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 59
+          },
+          {
+            "any": [
+              {
+                "field": "is_unorganised_worker",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "occupation",
+                "op": "in",
+                "value": [
+                  "labourer",
+                  "construction_worker",
+                  "domestic_worker",
+                  "street_vendor",
+                  "gig_worker",
+                  "tea_garden_worker",
+                  "fisher",
+                  "artisan",
+                  "tenant_farmer"
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "income_band",
+                "op": "in",
+                "value": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "field": "is_tax_payer",
+                "op": "==",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "labour_office"
+        ],
+        "portal_url": "https://eshram.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://eshram.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_labour",
+      "target_groups": [
+        "unorganised_workers",
+        "migrant_workers",
+        "tea_garden_workers",
+        "artisans_weavers",
+        "street_vendors"
+      ],
+      "steps": {
+        "en": [
+          "Register free at eshram.gov.in or CSC with Aadhaar-linked mobile & bank passbook",
+          "Download Universal Account Number (UAN) e-Shram card"
+        ],
+        "bn": [
+          "আধার-লিঙ্কড মোবাইল ও ব্যাঙ্ক পাসবই নিয়ে eshram.gov.in বা সিএসসি-তে বিনামূল্যে নথিভুক্ত করুন",
+          "ই-শ্রম কার্ড ডাউনলোড করুন"
+        ],
+        "as": [
+          "আধাৰ-লিংকড মোবাইল আৰু বেংক পাছবুক লৈ eshram.gov.in বা চিএছচিত বিনামূলীয়াকৈ পঞ্জীয়ন কৰক",
+          "ই-শ্ৰম কাৰ্ড ডাউনলোড কৰক"
+        ],
+        "hi": [
+          "आधार-लिंक मोबाइल और बैंक पासबुक के साथ eshram.gov.in या सीएससी पर निःशुल्क पंजीकरण करें",
+          "ई-श्रम कार्ड डाउनलोड करें"
+        ],
+        "ne": [
+          "आधार र बैंक पासबुक सहित eshram.gov.in वा सीएससीमा निःशुल्क दर्ता गर्नुहोस्",
+          "ई-श्रम कार्ड डाउनलोड गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 34,
+            "occupation": "labourer",
+            "income_band": 1
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 65,
+            "occupation": "labourer",
+            "income_band": 1
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "occupation": "construction_worker"
+          },
+          "expect": "maybe",
+          "missing": [
+            "age",
+            "income_band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pmjdy",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pradhan Mantri Jan-Dhan Yojana (Zero-Balance Bank Account)",
+        "bn": "প্রধানমন্ত্রী জন-ধন যোজনা (জিরো-ব্যালেন্স ব্যাঙ্ক অ্যাকাউন্ট)",
+        "as": "প্ৰধানমন্ত্ৰী জন-ধন যোজনা (শূন্য-বেলেন্স বেংক একাউণ্ট)",
+        "hi": "प्रधानमंत्री जन-धन योजना (जीरो-बैलेंस बैंक खाता)",
+        "ne": "प्रधानमन्त्री जन-धन योजना (शून्य-ब्यालेन्स बैंक खाता)"
+      },
+      "benefit": {
+        "en": "Zero-balance savings account with RuPay debit card, ₹2 Lakh accidental insurance, and direct DBT benefit access.",
+        "bn": "কোনো ন্যূনতম ব্যালেন্স ছাড়াই ব্যাঙ্ক অ্যাকাউন্ট, ₹২ লক্ষ দুর্ঘটনা বিমা ও সরকারি ভাতা পাওয়ার সুবিধা।",
+        "as": "ন্যূনতম জমা নোহোৱাকৈ বেংক একাউণ্ট, ₹২ লাখ দুৰ্ঘটনা বীমা আৰু চৰকাৰী সাহায্য লাভৰ সুবিধা।",
+        "hi": "बिना न्यूनतम बैलेंस वाला बैंक खाता, ₹2 लाख दुर्घटना बीमा और सीधी सरकारी सहायता की सुविधा।",
+        "ne": "कुनै न्यूनतम मौज्दात नचाहिने बैंक खाता, ₹२ लाख दुर्घटना बीमा र सरकारी सहायता सुविधा।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 10
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "passport_photo"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "bank",
+          "post_office",
+          "csc"
+        ],
+        "portal_url": "https://pmjdy.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://pmjdy.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_finance",
+      "target_groups": [
+        "bpl_low_income",
+        "women",
+        "unorganised_workers"
+      ],
+      "steps": {
+        "en": [
+          "Visit any nearby nationalised bank, Bank Mitra / CSP, or Post Office with Aadhaar",
+          "Open a zero-balance Jan Dhan account & request NPCI Aadhaar DBT seeding"
+        ],
+        "bn": [
+          "আধার ও ছবি নিয়ে নিকটতম ব্যাঙ্ক, ব্যাঙ্ক মিত্র বা পোস্ট অফিসে যান",
+          "জিরো-ব্যালেন্স জন-ধন অ্যাকাউন্ট খুলে আধার DBT লিঙ্ক করুন"
+        ],
+        "as": [
+          "আধাৰ আৰু ফটো লৈ ওচৰৰ বেংক বা ডাকঘৰত যাওক",
+          "জন-ধন একাউণ্ট খুলি আধাৰ DBT সংযোগ কৰক"
+        ],
+        "hi": [
+          "आधार और फोटो लेकर नजदीकी बैंक, बैंक मित्र या डाकघर जाएं",
+          "जीरो-बैलेंस जन-धन खाता खोलकर आधार DBT लिंक करवाएं"
+        ],
+        "ne": [
+          "आधार र फोटो लिएर नजिकको बैंक वा हुलाक जानुहोस्",
+          "जन-धन खाता खोली आधार DBT लिंक गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 25,
+            "has_bank_account": false
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 25,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "age": 25
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pmjjby_pmsby",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "PM Suraksha Bima & Jeevan Jyoti Bima (Jan Suraksha)",
+        "bn": "পিএম সুরক্ষা বিমা ও জীবন জ্যোতি বিমা",
+        "as": "পিএম সুৰক্ষা বীমা আৰু জীৱন জ্যোতি বীমা",
+        "hi": "पीएम सुरक्षा बीमा एवं जीवन ज्योति बीमा",
+        "ne": "पीएम सुरक्षा बीमा तथा जीवन ज्योति बीमा"
+      },
+      "benefit": {
+        "en": "₹2 Lakh accidental insurance (₹20/year under PMSBY) and ₹2 Lakh life cover (₹436/year under PMJJBY up to age 50).",
+        "bn": "মাত্র ₹২০/বছরে ₹২ লক্ষ দুর্ঘটনা বিমা (PMSBY) এবং ₹৪৩৬/বছরে ₹২ লক্ষ জীবন বিমা (PMJJBY)।",
+        "as": "মাত্ৰ ₹২০/বছৰত ₹২ লাখ দুৰ্ঘটনা বীমা (PMSBY) আৰু ₹৪৩৬/বছৰত ₹২ লাখ জীৱন বীমা।",
+        "hi": "₹20/वर्ष में ₹2 लाख दुर्घटना बीमा (PMSBY) और ₹436/वर्ष में ₹2 लाख जीवन बीमा (PMJJBY)।",
+        "ne": "वार्षिक ₹२० मा ₹२ लाख दुर्घटना बीमा र ₹४३६ मा ₹२ लाख जीवन बीमा।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 70
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "bank",
+          "post_office"
+        ],
+        "portal_url": "https://jansuraksha.gov.in"
+      },
+      "cost": "nominal_annual_premium",
+      "deadline": null,
+      "source_url": "https://jansuraksha.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_finance",
+      "target_groups": [
+        "bpl_low_income",
+        "unorganised_workers",
+        "farmers"
+      ],
+      "steps": {
+        "en": [
+          "Visit your bank branch or use bank mobile app / Bank Mitra",
+          "Submit PMSBY / PMJJBY consent form with nominee details"
+        ],
+        "bn": [
+          "আপনার ব্যাঙ্ক শাখা বা ব্যাঙ্ক মিত্রের কাছে যান",
+          "নমিনির তথ্য সহ PMSBY / PMJJBY সম্মতি ফর্ম জমা দিন"
+        ],
+        "as": [
+          "আপোনাৰ বেংক শাখা বা বেংক মিত্ৰৰ ওচৰত যাওক",
+          "নমিনীৰ তথ্য সহ PMSBY / PMJJBY ফৰ্ম জমা দিয়ক"
+        ],
+        "hi": [
+          "अपनी बैंक शाखा या बैंक मित्र के पास जाएं",
+          "नॉमिनी विवरण के साथ PMSBY / PMJJBY सहमति फॉर्म जमा करें"
+        ],
+        "ne": [
+          "आफ्नो बैंक शाखामा जानुहोस्",
+          "नोमिनी विवरण सहित PMSBY / PMJJBY फारम बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 38,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 15,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "age": 38
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_atal_pension",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Atal Pension Yojana (APY Guaranteed Pension)",
+        "bn": "অটল পেনশন যোজনা (নিশ্চিত মাসিক পেনশন)",
+        "as": "অটল পেঞ্চন যোজনা (নিশ্চিত মাহিলী পেঞ্চন)",
+        "hi": "अटल पेंशन योजना (गारंटीकृत मासिक पेंशन)",
+        "ne": "अटल पेन्सन योजना (सुनिश्चित मासिक पेन्सन)"
+      },
+      "benefit": {
+        "en": "Guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60 for citizens aged 18–40 who do not pay income tax.",
+        "bn": "১৮–৪০ বছর বয়সী আয়কর-বহির্ভূত নাগরিকদের ৬০ বছর পর প্রতি মাসে ₹১,০০০ থেকে ₹৫,০০০ নিশ্চিত পেনশন।",
+        "as": "১৮–৪০ বছৰীয়া নাগৰিকৰ ৬০ বছৰৰ পিছত মাহে ₹১,০০০–₹৫,০০০ নিশ্চিত পেঞ্চন।",
+        "hi": "18–40 वर्ष के गैर-आयकरदाता नागरिकों को 60 वर्ष के बाद ₹1,000 से ₹5,000 मासिक गारंटीकृत पेंशन।",
+        "ne": "१८–४० वर्षका कर नतिर्ने नागरिकलाई ६० वर्षपछि मासिक ₹१,०००–₹५,००० पेन्सन।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "age",
+            "op": "<=",
+            "value": 40
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "income_band",
+                "op": "in",
+                "value": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "field": "is_tax_payer",
+                "op": "==",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "bank",
+          "post_office"
+        ],
+        "portal_url": "https://www.npscra.nsdl.co.in"
+      },
+      "cost": "contribution_based",
+      "deadline": null,
+      "source_url": "https://www.npscra.nsdl.co.in/scheme-details.php",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "pfrda",
+      "target_groups": [
+        "unorganised_workers",
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Visit your savings bank branch or Post Office",
+          "Choose desired monthly pension slab (₹1,000–₹5,000) & activate auto-debit"
+        ],
+        "bn": [
+          "আপনার ব্যাঙ্ক শাখা বা পোস্ট অফিসে যান",
+          "পছন্দমতো পেনশন স্তর (₹১,০০০–₹৫,০০০) বেছে নিয়ে অটো-ডেবিট চালু করুন"
+        ],
+        "as": [
+          "আপোনাৰ বেংক শাখা বা ডাকঘৰত যাওক",
+          "পছন্দৰ পেঞ্চন স্তৰ বাছনি কৰি অট’-ডেবিট আৰম্ভ কৰক"
+        ],
+        "hi": [
+          "अपनी बैंक शाखा या डाकघर जाएं",
+          "पेंशन विकल्प (₹1,000–₹5,000) चुनकर ऑटो-डेबिट शुरू करें"
+        ],
+        "ne": [
+          "आफ्नो बैंक शाखा वा हुलाक जानुहोस्",
+          "मासिक पेन्सन छनौट गरी अटो-डेबिट सुरु गर्नुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 28,
+            "has_bank_account": true,
+            "income_band": 2
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 48,
+            "has_bank_account": true,
+            "income_band": 2
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "age": 28
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account",
+            "income_band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pm_mudra",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pradhan Mantri MUDRA Yojana (Micro-Business Loan)",
+        "bn": "প্রধানমন্ত্রী মুদ্রা যোজনা (ক্ষুদ্র ব্যবসার ঋণ)",
+        "as": "প্ৰধানমন্ত্ৰী মুদ্ৰা যোজনা (ক্ষুদ্ৰ ব্যৱসায় ঋণ)",
+        "hi": "प्रधानमंत्री मुद्रा योजना (छोटा व्यवसाय ऋण)",
+        "ne": "प्रधानमन्त्री मुद्रा योजना (साना व्यवसाय ऋण)"
+      },
+      "benefit": {
+        "en": "Collateral-free business loans (Shishu up to ₹50,000, Kishore up to ₹5L, Tarun up to ₹10–20L) for small businesses and vendors.",
+        "bn": "ছোট ব্যবসা ও উদ্যোগীদের জন্য জামিন-মুক্ত ঋণ (শিশু ₹৫০ হাজার, কিশোর ₹৫ লক্ষ, তরুণ ₹১০–২০ লক্ষ)।",
+        "as": "ক্ষুদ্ৰ ব্যৱসায়ৰ বাবে বিনাবন্ধকী ঋণ (শিশু ₹৫০ হাজাৰ, কিশোৰ ₹৫ লাখ, তৰুণ ₹১০–২০ লাখ)।",
+        "hi": "छोटे व्यवसायों के लिए बिना गारंटी ऋण (शिशु ₹50 हजार, किशोर ₹5 लाख, तरुण ₹10–20 लाख)।",
+        "ne": "साना व्यवसायका लागि बिना धितो ऋण (शिशु ₹५० हजार, किशोर ₹५ लाख, तरुण ₹१०–२० लाख)।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "is_entrepreneur",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "occupation",
+                "op": "in",
+                "value": [
+                  "entrepreneur",
+                  "self_employed",
+                  "street_vendor",
+                  "artisan"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "residence_cert"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "bank",
+          "csc"
+        ],
+        "portal_url": "https://www.jansamarth.in"
+      },
+      "cost": "free_application",
+      "deadline": null,
+      "source_url": "https://www.mudra.org.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_finance",
+      "target_groups": [
+        "self_help_groups_entrepreneurs",
+        "street_vendors",
+        "artisans_weavers"
+      ],
+      "steps": {
+        "en": [
+          "Prepare simple business cost estimate",
+          "Apply via jansamarth.in or visit nearest bank / MFI branch"
+        ],
+        "bn": [
+          "ব্যবসার সহজ প্রকল্প খরচ তৈরি করুন",
+          "jansamarth.in বা নিকটতম ব্যাঙ্ক শাখায় আবেদন করুন"
+        ],
+        "as": [
+          "ব্যৱসায়ৰ সহজ খৰচৰ পৰিকল্পনা তৈয়াৰ কৰক",
+          "jansamarth.in বা বেংক শাখাত আবেদন কৰক"
+        ],
+        "hi": [
+          "व्यवसाय लागत विवरण तैयार करें",
+          "jansamarth.in या नजदीकी बैंक शाखा में आवेदन करें"
+        ],
+        "ne": [
+          "व्यवसाय लागत विवरण तयार गर्नुहोस्",
+          "jansamarth.in वा बैंक शाखामा आवेदन दिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 30,
+            "occupation": "entrepreneur",
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 30,
+            "occupation": "student",
+            "is_entrepreneur": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "occupation": "self_employed"
+          },
+          "expect": "maybe",
+          "missing": [
+            "age",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_stand_up_india",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Stand Up India (SC/ST & Women Enterprise Loan)",
+        "bn": "স্ট্যান্ড আপ ইন্ডিয়া (মহিলা ও SC/ST উদ্যোগ ঋণ)",
+        "as": "ষ্টেণ্ড আপ ইণ্ডিয়া (মহিলা আৰু SC/ST উদ্যোগ ঋণ)",
+        "hi": "स्टैंड अप इंडिया (महिला और SC/ST उद्यम ऋण)",
+        "ne": "स्ट्यान्ड अप इन्डिया (महिला र SC/ST उद्यम ऋण)"
+      },
+      "benefit": {
+        "en": "Bank loans between ₹10 Lakh and ₹1 Crore for new enterprises started by Women or SC/ST entrepreneurs.",
+        "bn": "মহিলা বা SC/ST নতুন উদ্যোক্তাদের জন্য ₹১০ লক্ষ থেকে ₹১ কোটি টাকা পর্যন্ত ব্যাঙ্ক ঋণ।",
+        "as": "মহিলা বা SC/ST নতুন উদ্যোগীৰ বাবে ₹১০ লাখৰ পৰা ₹১ কোটি টকালৈকে বেংক ঋণ।",
+        "hi": "महिला या SC/ST नए उद्यमियों के लिए ₹10 लाख से ₹1 करोड़ तक का बैंक ऋण।",
+        "ne": "महिला वा SC/ST नयाँ उद्यमीका लागि ₹१० लाखदेखि ₹१ करोडसम्म बैंक ऋण।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 18
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "field": "gender",
+                "op": "==",
+                "value": "female"
+              },
+              {
+                "field": "category",
+                "op": "in",
+                "value": [
+                  "sc",
+                  "st"
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "is_entrepreneur",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "occupation",
+                "op": "in",
+                "value": [
+                  "entrepreneur",
+                  "self_employed"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "any_of": [
+            "caste_cert",
+            "residence_cert"
+          ]
+        }
+      ],
+      "where": {
+        "office_type": [
+          "bank"
+        ],
+        "portal_url": "https://www.standupmitra.in"
+      },
+      "cost": "free_application",
+      "deadline": null,
+      "source_url": "https://www.standupmitra.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_finance",
+      "target_groups": [
+        "self_help_groups_entrepreneurs",
+        "women",
+        "sc",
+        "st"
+      ],
+      "steps": {
+        "en": [
+          "Register greenfield project on standupmitra.in or Lead District Manager office",
+          "Submit project report & KYC at scheduled bank branch"
+        ],
+        "bn": [
+          "standupmitra.in পোর্টালে নতুন প্রকল্প নথিভুক্ত করুন",
+          "প্রজেক্ট রিপোর্ট সহ নিকটতম রাষ্ট্রায়ত্ত ব্যাঙ্কে জমা দিন"
+        ],
+        "as": [
+          "standupmitra.in ত নতুন প্ৰকল্প পঞ্জীয়ন কৰক",
+          "প্ৰকল্পৰ প্ৰতিবেদন সহ বেংকত আবেদন কৰক"
+        ],
+        "hi": [
+          "standupmitra.in पर नए उद्यम के लिए पंजीकरण करें",
+          "प्रोजेक्ट रिपोर्ट के साथ बैंक शाखा में जमा करें"
+        ],
+        "ne": [
+          "standupmitra.in मा नयाँ उद्यम दर्ता गर्नुहोस्",
+          "प्रोजेक्ट रिपोर्ट सहित बैंक शाखामा बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "age": 32,
+            "gender": "female",
+            "is_entrepreneur": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "age": 32,
+            "gender": "male",
+            "category": "general",
+            "is_entrepreneur": true,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "age": 32,
+            "gender": "female",
+            "is_entrepreneur": true
+          },
+          "expect": "maybe",
+          "missing": [
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_pm_fasal_bima",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY Crop Insurance)",
+        "bn": "প্রধানমন্ত্রী ফসল বিমা যোজনা (PMFBY)",
+        "as": "প্ৰধানমন্ত্ৰী ফচল বীমা যোজনা (PMFBY)",
+        "hi": "प्रधानमंत्री फसल बीमा योजना (PMFBY)",
+        "ne": "प्रधानमन्त्री फसल बीमा योजना (PMFBY)"
+      },
+      "benefit": {
+        "en": "Low-premium crop insurance protecting landowners and tenant farmers against flood, drought, hailstorm, and pest crop loss.",
+        "bn": "প্রাকৃতিক দুর্যোগ বা রোগপোকায় ফসল নষ্ট হলে জমি-মালিক ও ভাগচাষিদের জন্য বিমা ক্ষতিপূরণ।",
+        "as": "বানপানী, খৰাং বা কীট-পতংগৰ ফলত শস্য নষ্ট হ’লে কৃষক আৰু ভাগচাষীৰ বাবে শস্য বীমা।",
+        "hi": "बाढ़, सूखा या कीट से फसल नुकसान पर भूमिधारक व बटाईदार किसानों के लिए फसल बीमा सुरक्षा।",
+        "ne": "बाढी, खडेरी वा किराबाट बाली नष्ट हुँदा किसान तथा अधियाँ किसानका लागि बाली बीमा।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "occupation",
+            "op": "in",
+            "value": [
+              "farmer",
+              "tenant_farmer"
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "owns_land",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "is_tenant_farmer",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "any_of": [
+            "land_record",
+            "tenancy_proof"
+          ]
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "krishi_office",
+          "bank"
+        ],
+        "portal_url": "https://pmfby.gov.in"
+      },
+      "cost": "subsidised_premium",
+      "deadline": null,
+      "source_url": "https://pmfby.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_agriculture",
+      "target_groups": [
+        "farmers"
+      ],
+      "steps": {
+        "en": [
+          "Visit CSC, Krishi office, or bank before seasonal crop cut-off date",
+          "Submit land/tenancy record and sowing details"
+        ],
+        "bn": [
+          "ফসল মরসুমের শেষ তারিখের আগে সিএসসি, কৃষি অফিস বা ব্যাঙ্কে যান",
+          "জমি বা বর্গাদার নথি জমা দিন"
+        ],
+        "as": [
+          "শস্য বীমাৰ শেষ তাৰিখৰ আগতে চিএছচি, কৃষি কাৰ্যালয় বা বেংকত যাওক",
+          "মাটি বা ভাগচাষৰ নথি জমা দিয়ক"
+        ],
+        "hi": [
+          "फसल सीजन की अंतिम तिथि से पहले सीएससी, कृषि कार्यालय या बैंक जाएं",
+          "भूमि या बटाई प्रमाण जमा करें"
+        ],
+        "ne": [
+          "बाली सिजनको अन्तिम मितिअघि सीएससी, कृषि कार्यालय वा बैंक जानुहोस्",
+          "जग्गा वा अधियाँ प्रमाण बुझाउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "occupation": "farmer",
+            "owns_land": true,
+            "has_bank_account": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "occupation": "student",
+            "owns_land": false,
+            "has_bank_account": true
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "occupation": "farmer"
+          },
+          "expect": "maybe",
+          "missing": [
+            "owns_land",
+            "is_tenant_farmer",
+            "has_bank_account"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_onorc",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "One Nation One Ration Card (ONORC / NFSA Portability)",
+        "bn": "ওয়ান নেশন ওয়ান রেশন কার্ড (রেশন পোর্টেবিলিটি)",
+        "as": "ৱান নেচন ৱান ৰেচন কাৰ্ড (ৰেচন পৰ্টেবিলিটি)",
+        "hi": "वन नेशन वन राशन कार्ड (राशन पोर्टेबिलिटी)",
+        "ne": "वन नेशन वन रासन कार्ड (रासन पोर्टेबिलिटी)"
+      },
+      "benefit": {
+        "en": "Collect subsidised/free NFSA food grains from any Fair Price Shop across India — ideal for migrant workers.",
+        "bn": "দেশের যেকোনো প্রান্তের রেশন দোকান থেকে ভর্তুকিযুক্ত খাদ্যশস্য তোলার সুবিধা (পরিযায়ী শ্রমিকদের জন্য বিশেষ উপযোগী)।",
+        "as": "দেশৰ যিকোনো ৰেচন দোকানৰ পৰা ৰেচন সামগ্ৰী সংগ্ৰহৰ সুবিধা (প্ৰব্ৰজনকাৰী শ্ৰমিকৰ বাবে বিশেষ উপযোগী)।",
+        "hi": "देश की किसी भी सरकारी राशन दुकान से सस्ता/मुफ्त अनाज लेने की सुविधा (प्रवासी श्रमिकों के लिए विशेष)।",
+        "ne": "देशको जुनसुकै रासन पसलबाट सहुलियत खाद्यान्न लिने सुविधा।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_ration_card",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "ration_card"
+        },
+        {
+          "id": "aadhaar"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "block_office"
+        ],
+        "portal_url": "https://nfsa.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://nfsa.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_consumer_affairs",
+      "target_groups": [
+        "bpl_low_income",
+        "migrant_workers"
+      ],
+      "steps": {
+        "en": [
+          "Ensure Aadhaar is seeded with your NFSA Ration Card",
+          "Visit any ePoS-enabled Fair Price Shop with Aadhaar biometric verification"
+        ],
+        "bn": [
+          "রেশন কার্ডের সাথে আধার লিঙ্ক নিশ্চিত করুন",
+          "যেকোনো ই-পস (ePoS) রেশন দোকানে বায়োমেট্রিক দিয়ে রেশন তুলুন"
+        ],
+        "as": [
+          "ৰেচন কাৰ্ডৰ সৈতে আধাৰ লিংক নিশ্চিত কৰক",
+          "যিকোনো ePoS ৰেচন দোকানৰ পৰা আধাৰ বায়োমেট্ৰিকেৰে ৰেচন লওক"
+        ],
+        "hi": [
+          "राशन कार्ड से आधार सीडिंग सुनिश्चित करें",
+          "किसी भी ePoS राशन दुकान पर बायोमेट्रिक सत्यापन से राशन लें"
+        ],
+        "ne": [
+          "रासन कार्डमा आधार लिंक सुनिश्चित गर्नुहोस्",
+          "कुनै पनि ePoS रासन पसलबाट रासन लिनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "has_ration_card": true
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "has_ration_card": false
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {},
+          "expect": "maybe",
+          "missing": [
+            "has_ration_card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "central_nsp_scholarship",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "2.0.0",
+      "name": {
+        "en": "National Scholarship Portal (NSP Pre/Post-Matric & Merit)",
+        "bn": "জাতীয় বৃত্তি পোর্টাল (NSP কেন্দ্রীয় ছাত্রবৃত্তি)",
+        "as": "ৰাষ্ট্ৰীয় বৃত্তি প’ৰ্টেল (NSP কেন্দ্ৰীয় ছাত্ৰ বৃত্তি)",
+        "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP प्री/पोस्ट-मैट्रिक छात्रवृत्ति)",
+        "ne": "राष्ट्रिय छात्रवृत्ति पोर्टल (NSP छात्रवृत्ति)"
+      },
+      "benefit": {
+        "en": "Central Pre-Matric, Post-Matric & Merit scholarships for SC, ST, OBC, Minority, and Disabled students.",
+        "bn": "SC, ST, OBC, সংখ্যালঘু ও প্রতিবন্ধী ছাত্র-ছাত্রীদের জন্য কেন্দ্রীয় প্রি-ম্যাট্রিক, পোস্ট-ম্যাট্রিক ও মেধা বৃত্তি।",
+        "as": "SC, ST, OBC, সংখ্যালঘু আৰু দিব্যাংগ ছাত্ৰ-ছাত্ৰীৰ বাবে কেন্দ্ৰীয় বৃত্তি।",
+        "hi": "SC, ST, OBC, अल्पसंख्यक एवं दिव्यांग छात्रों के लिए केंद्रीय छात्रवृत्ति।",
+        "ne": "SC, ST, OBC, अल्पसंख्यक र अपाङ्गता भएका विद्यार्थीहरूका लागि केन्द्रीय छात्रवृत्ति।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "is_student",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "income_band",
+            "op": "in",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "category",
+                "op": "in",
+                "value": [
+                  "sc",
+                  "st",
+                  "obc"
+                ]
+              },
+              {
+                "field": "is_minority_community",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "is_disabled",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "school_id"
+        },
+        {
+          "id": "marksheet"
+        },
+        {
+          "id": "income_cert"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "school"
+        ],
+        "portal_url": "https://scholarships.gov.in"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://scholarships.gov.in",
+      "last_verified": "2026-11-27",
+      "verified_by": "official_portal_review",
+      "owner": "ministry_of_electronics_it",
+      "target_groups": [
+        "students",
+        "sc",
+        "st",
+        "obc",
+        "minorities",
+        "persons_with_disabilities"
+      ],
+      "steps": {
+        "en": [
+          "Complete One Time Registration (OTR) on scholarships.gov.in",
+          "Upload income, marksheet, and bonafide certificate",
+          "Verify via your school/college nodal officer"
+        ],
+        "bn": [
+          "scholarships.gov.in পোর্টালে OTR নিবন্ধন করুন",
+          "আয়, মার্কশিট ও বোনাফাইড শংসাপত্র আপলোড করুন",
+          "স্কুল/কলেজ থেকে যাচাই করান"
+        ],
+        "as": [
+          "scholarships.gov.in ত OTR পঞ্জীয়ন কৰক",
+          "আয়, মাৰ্কশ্বীট আৰু বোনাফাইড আপলোড কৰক",
+          "বিদ্যালয়/মহাবিদ্যালয়ৰ পৰা অনুমোদন কৰাওক"
+        ],
+        "hi": [
+          "scholarships.gov.in पर OTR पंजीकरण करें",
+          "आय, मार्कशीट और बोनाफाइड अपलोड करें",
+          "संस्थान से सत्यापन कराएं"
+        ],
+        "ne": [
+          "scholarships.gov.in मा OTR दर्ता गर्नुहोस्",
+          "आय, मार्कसिट र बोनाफाइड अपलोड गर्नुहोस्",
+          "विद्यालय/कलेजबाट प्रमाणित गराउनुहोस्"
+        ]
+      },
+      "tests": [
+        {
+          "profile": {
+            "is_student": true,
+            "income_band": 2,
+            "category": "sc"
+          },
+          "expect": "eligible"
+        },
+        {
+          "profile": {
+            "is_student": false,
+            "income_band": 2,
+            "category": "sc"
+          },
+          "expect": "not_eligible"
+        },
+        {
+          "profile": {
+            "is_student": true,
+            "income_band": 2
+          },
+          "expect": "maybe",
+          "missing": [
+            "category",
+            "is_minority_community",
+            "is_disabled"
+          ]
+        }
+      ]
+    }
+  ]
+}

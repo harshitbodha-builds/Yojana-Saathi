@@ -51,8 +51,8 @@ export const DocChecklistItem: React.FC<DocChecklistItemProps> = ({
     <div
       className={`overflow-hidden rounded-[16px] border transition ${
         isChecked
-          ? 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)]/45'
-          : 'border-[var(--ys-border)] bg-[var(--ys-surface)]'
+          ? 'border-[var(--ghost-border)] bg-[var(--ghost-dim)]'
+          : 'border-[var(--border)] bg-[var(--surface-1)]'
       }`}
     >
       <div className="flex items-start gap-3.5 p-4">
@@ -68,8 +68,8 @@ export const DocChecklistItem: React.FC<DocChecklistItemProps> = ({
           <span
             className={`relative flex h-7 w-7 items-center justify-center rounded-[8px] border-2 transition ${
               isChecked
-                ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white shadow-[var(--ys-shadow-flat)]'
-                : 'border-[var(--ys-muted)]/60 bg-[var(--ys-paper)] hover:border-[var(--ys-green)]'
+                ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                : 'border-[var(--border)] bg-transparent hover:border-[var(--ghost)]'
             } ${stampAnimating ? 'ys-stamp-tick' : ''}`}
           >
             {isChecked && <Check className="h-4 w-4 stroke-[2.75]" aria-hidden="true" />}
@@ -82,14 +82,14 @@ export const DocChecklistItem: React.FC<DocChecklistItemProps> = ({
             <button
               type="button"
               onClick={handleToggle}
-              className="text-left font-serif text-base sm:text-[17px] font-semibold text-[var(--ys-ink)] leading-snug cursor-pointer"
+              className="text-left font-serif text-base sm:text-[17px] font-semibold text-[var(--text)] leading-snug cursor-pointer"
             >
               {title}
             </button>
 
             {isChecked && (
               <span
-                className={`inline-flex items-center gap-1 rounded-[var(--ys-radius-sm)] border-2 border-[var(--ys-green-ink)]/50 bg-[var(--ys-surface)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--ys-green-ink)] -rotate-2 ${
+                className={`inline-flex items-center gap-1 rounded-[var(--ys-radius-sm)] border border-[var(--ghost-border)] bg-[var(--surface-1)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--ghost)] -rotate-2 ${
                   stampAnimating ? 'ys-stamp-tick' : ''
                 }`}
               >
@@ -99,7 +99,7 @@ export const DocChecklistItem: React.FC<DocChecklistItemProps> = ({
             )}
           </div>
 
-          <p className="text-sm text-[var(--ys-muted)] leading-snug">
+          <p className="text-sm text-[var(--text-muted)] leading-snug">
             {explanation}
           </p>
 

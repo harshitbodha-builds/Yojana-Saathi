@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-11-28T20:43:39.140Z",
+  "sourcesChecked": [
+    "bundled_seed"
+  ],
+  "added": [],
+  "closed": [],
+  "reactivated": [],
+  "packs": {
+    "CENTRAL": {
+      "version": "2.0.0",
+      "total": 21,
+      "active": 21,
+      "closed": 0
+    },
+    "WB": {
+      "version": "2.0.0",
+      "total": 20,
+      "active": 20,
+      "closed": 0
+    },
+    "AS": {
+      "version": "2.0.0",
+      "total": 15,
+      "active": 15,
+      "closed": 0
+    }
+  }
+}

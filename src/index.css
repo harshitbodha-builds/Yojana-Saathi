@@ -3,7 +3,7 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: dark;
 
     /* Typography */
     --font-serif: "Fraunces", "Noto Sans Bengali", "Noto Sans Devanagari", Georgia, serif;
@@ -19,37 +19,65 @@
     --ys-text-2xl: 1.75rem;    /* 28px */
     --ys-text-3xl: 2.25rem;    /* 36px */
 
-    /* Civic Craft Light Palette (Warm Paper) */
-    --ys-paper: #faf6ee;
-    --ys-surface: #fffdf8;
-    --ys-well: #f2ece0;
-    --ys-sage: #dce8df;
-    --ys-sage-border: #b8cebe;
-    --ys-border: #dfd7c8;
-    --ys-ink: #1b2420;
-    --ys-muted: #5b6a62;
+    /* Rock Black & Ghost Green Palette */
+    --bg: #0A0C0B;
+    --surface-1: #111513;
+    --surface-2: #181E1B;
+    --border: #26302B;
+    --ghost: #B8F2D0;
+    --ghost-strong: #8FE8B4;
+    --ghost-dim: rgba(184, 242, 208, 0.12);
+    --text: #E8F1EC;
+    --text-muted: #8A9A92;
+    --warning: #F2C14E;
+    --danger: #FF6B5E;
 
-    /* Green: --ys-green for solid fills with white text; --ys-green-ink for readable text/icons */
-    --ys-green: #0f4c3a;
-    --ys-green-hover: #0a382a;
-    --ys-green-soft: #dce8df;
-    --ys-green-ink: #0f4c3a;
+    /* Derived Semantic & Interaction Tokens (WCAG AA) */
+    --on-ghost: var(--bg);
+    --on-warning: var(--bg);
+    --on-danger: var(--bg);
+    --ghost-border: rgba(184, 242, 208, 0.30);
+    --warning-dim: rgba(242, 193, 78, 0.12);
+    --warning-border: rgba(242, 193, 78, 0.34);
+    --danger-dim: rgba(255, 107, 94, 0.12);
+    --danger-border: rgba(255, 107, 94, 0.34);
+    --backdrop: rgba(10, 12, 11, 0.78);
+    --focus-halo: 0 0 0 3px var(--ghost-dim);
+    --ghost-glow: 0 0 0 3px var(--ghost-dim), 0 0 24px var(--ghost-dim);
+    --orb-radial-light: radial-gradient(circle, rgba(184, 242, 208, 0.08) 0%, rgba(184, 242, 208, 0.03) 45%, transparent 70%);
+    --print-bg: #FFFFFF;
+    --print-ink: #0A0C0B;
 
-    --ys-marigold: #e8a317;
-    --ys-marigold-hover: #d3900d;
-    --ys-marigold-soft: #fdf3dc;
-    --ys-marigold-border: #e5c372;
-    --ys-marigold-ink: #1b2420;
-    --ys-amber-ink: #6c4604;
+    /* Semantic Aliases mapped strictly to Rock Black & Ghost Green */
+    --ys-paper: var(--bg);
+    --ys-surface: var(--surface-1);
+    --ys-well: var(--surface-2);
+    --ys-sage: var(--ghost-dim);
+    --ys-sage-border: var(--ghost-border);
+    --ys-border: var(--border);
+    --ys-ink: var(--text);
+    --ys-muted: var(--text-muted);
 
-    --ys-vermilion: #c8392b;
-    --ys-vermilion-soft: #fceae8;
-    --ys-vermilion-border: #e6b3ad;
-    --ys-vermilion-ink: #8e2218;
+    --ys-green: var(--ghost);
+    --ys-green-hover: var(--ghost-strong);
+    --ys-green-soft: var(--ghost-dim);
+    --ys-green-ink: var(--ghost);
 
-    --ys-kantha-color: rgba(15, 76, 58, 0.34);
-    --ys-perf-color: rgba(15, 76, 58, 0.25);
-    --ys-backdrop: rgba(27, 36, 32, 0.48);
+    --ys-marigold: var(--warning);
+    --ys-marigold-hover: var(--warning);
+    --ys-marigold-soft: var(--warning-dim);
+    --ys-marigold-border: var(--warning-border);
+    --ys-marigold-ink: var(--on-warning);
+    --ys-amber-ink: var(--warning);
+
+    --ys-vermilion: var(--danger);
+    --ys-vermilion-soft: var(--danger-dim);
+    --ys-vermilion-border: var(--danger-border);
+    --ys-vermilion-ink: var(--danger);
+
+    --ys-kantha-color: var(--border);
+    --ys-perf-color: var(--border);
+    --ys-backdrop: var(--backdrop);
 
     /* 4px Spacing Scale */
     --ys-space-1: 4px;
@@ -69,10 +97,10 @@
     --ys-radius-ticket: 20px;
     --ys-radius-pill: 9999px;
 
-    /* Shadows (flat, tactile paper) */
-    --ys-shadow-flat: 0 1px 2px rgba(27, 36, 32, 0.05);
-    --ys-shadow-card: 0 2px 8px rgba(27, 36, 32, 0.05), 0 1px 2px rgba(27, 36, 32, 0.04);
-    --ys-shadow-sheet: 0 -8px 28px rgba(27, 36, 32, 0.14);
+    /* Depth via surface steps & 1px borders, not heavy drop shadows */
+    --ys-shadow-flat: none;
+    --ys-shadow-card: none;
+    --ys-shadow-sheet: none;
 
     /* Touch & Layout */
     --ys-tap-min: 48px;
@@ -80,47 +108,38 @@
     font-family: var(--font-sans);
   }
 
-  /* Warm Deep Forest Dark Mode (never pure #000000) */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ys-paper: #101915;
-      --ys-surface: #16231d;
-      --ys-well: #1d2d25;
-      --ys-sage: #1e3529;
-      --ys-sage-border: #335845;
-      --ys-border: #2c3f35;
-      --ys-ink: #f3efe4;
-      --ys-muted: #b0beb5;
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ghost-dim) var(--border);
+  }
 
-      --ys-green: #166850;
-      --ys-green-hover: #1d7b5f;
-      --ys-green-soft: #1e3529;
-      --ys-green-ink: #7ad8a8;
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
 
-      --ys-marigold: #e8a317;
-      --ys-marigold-hover: #f2b12c;
-      --ys-marigold-soft: #2e2511;
-      --ys-marigold-border: #6d521b;
-      --ys-marigold-ink: #1b2420;
-      --ys-amber-ink: #f4cf75;
+  *::-webkit-scrollbar-track {
+    background: var(--border);
+  }
 
-      --ys-vermilion: #e0584a;
-      --ys-vermilion-soft: #311b19;
-      --ys-vermilion-border: #6f352e;
-      --ys-vermilion-ink: #f5a69d;
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--ghost-dim);
+    border-radius: var(--ys-radius-pill);
+  }
 
-      --ys-kantha-color: rgba(122, 216, 168, 0.34);
-      --ys-perf-color: rgba(122, 216, 168, 0.28);
-      --ys-backdrop: rgba(6, 12, 9, 0.72);
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ghost-border);
+  }
 
-      --ys-shadow-flat: 0 1px 2px rgba(4, 9, 7, 0.35);
-      --ys-shadow-card: 0 4px 12px rgba(4, 9, 7, 0.42);
-      --ys-shadow-sheet: 0 -8px 28px rgba(4, 9, 7, 0.58);
-    }
+  ::selection {
+    background-color: var(--ghost-dim);
+    color: var(--ghost);
   }
 
   html {
     overflow-x: clip;
+    background-color: var(--bg);
+    color: var(--text);
   }
 
   html.scale-normal {
@@ -135,11 +154,12 @@
     font-size: 20px;
   }
 
-  /* Bengali & Assamese optical readability boost (~10% larger with airy leading) */
+  /* Bengali & Assamese optical readability boost (~10% larger with airy leading, never <400 weight) */
   html:lang(bn) body,
   html:lang(as) body {
     font-size: 1.0625rem;
     line-height: 1.68;
+    font-weight: 400;
   }
 
   html:lang(bn) .font-serif,
@@ -149,8 +169,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--ys-paper);
-    color: var(--ys-ink);
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -163,14 +183,38 @@
 
   button:focus-visible,
   a:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible,
   summary:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2.5px solid var(--ys-marigold);
+  [role="button"]:focus-visible,
+  [role="checkbox"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible,
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline: 2px solid var(--ghost);
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px rgba(15, 76, 58, 0.22);
+    box-shadow: var(--focus-halo);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--ghost);
+    box-shadow: var(--focus-halo);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ghost);
+    outline-offset: 1px;
+    border-color: var(--ghost);
+    box-shadow: var(--focus-halo);
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--surface-2);
+    color: var(--text);
   }
 }
 
@@ -182,8 +226,8 @@
   z-index: 100;
   padding: 12px 18px;
   border-radius: 0 0 var(--ys-radius-control) 0;
-  background-color: var(--ys-marigold);
-  color: var(--ys-marigold-ink);
+  background-color: var(--ghost);
+  color: var(--on-ghost);
   font-weight: 700;
   font-size: 0.9375rem;
 }
@@ -193,10 +237,10 @@
   top: 0;
 }
 
-/* Warm paper texture with 3% subtle SVG grain (100% offline, zero network calls) */
+/* Subtle matte canvas texture (100% offline, zero network calls) */
 .ys-paper-bg {
   position: relative;
-  background-color: var(--ys-paper);
+  background-color: var(--bg);
 }
 
 .ys-paper-bg::before {
@@ -205,7 +249,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.03;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -216,31 +260,35 @@
 
 /* Kantha-stitch dashed divider */
 .ys-kantha-line {
-  height: 2px;
+  height: 1px;
   width: 100%;
   background-image: repeating-linear-gradient(
     to right,
-    var(--ys-kantha-color) 0,
-    var(--ys-kantha-color) 8px,
+    var(--border) 0,
+    var(--border) 8px,
     transparent 8px,
     transparent 14px
   );
 }
 
-/* Subtle Assamese gamosa woven border strip */
+.ys-orb-radial-light {
+  background: var(--orb-radial-light);
+}
+
+/* Subtle woven accent border strip */
 .ys-gamosa-strip {
-  height: 4px;
+  height: 3px;
   width: 100%;
   background-image: repeating-linear-gradient(
     to right,
-    var(--ys-vermilion) 0,
-    var(--ys-vermilion) 14px,
-    var(--ys-paper) 14px,
-    var(--ys-paper) 20px,
-    var(--ys-vermilion) 20px,
-    var(--ys-vermilion) 24px,
-    var(--ys-paper) 24px,
-    var(--ys-paper) 34px
+    var(--ghost-border) 0,
+    var(--ghost-border) 14px,
+    var(--bg) 14px,
+    var(--bg) 20px,
+    var(--border) 20px,
+    var(--border) 24px,
+    var(--bg) 24px,
+    var(--bg) 34px
   );
 }
 
@@ -323,7 +371,7 @@
 
 .ys-ticket-perf {
   position: relative;
-  border-top: 1.5px dashed var(--ys-perf-color);
+  border-top: 1px dashed var(--ys-perf-color);
 }
 
 .ys-ticket-perf::before,
@@ -334,8 +382,8 @@
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background-color: var(--ys-paper);
-  border: 1px solid var(--ys-border);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
 }
 
 .ys-ticket-perf::before {
@@ -365,19 +413,62 @@
   animation: ysStampTick 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Harmonize Leaflet map tiles & popups with dark paper theme */
-@media (prefers-color-scheme: dark) {
-  .leaflet-container {
-    background-color: #16231d;
+@keyframes ysSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
   }
-  .leaflet-tile-pane {
-    filter: brightness(0.84) contrast(1.06) saturate(0.88);
+  100% {
+    background-position: -200% 0;
   }
-  .leaflet-popup-content-wrapper,
-  .leaflet-popup-tip {
-    background-color: var(--ys-surface);
-    color: var(--ys-ink);
-  }
+}
+
+.ys-skeleton-shimmer {
+  background-color: var(--surface-2);
+  background-image: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface-1) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: ysSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
+/* Harmonize Leaflet map tiles & popups with Rock Black surface theme */
+.leaflet-container {
+  background-color: var(--surface-1);
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.78) contrast(1.08) saturate(0.75);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--surface-1) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--surface-2) !important;
+  color: var(--ghost) !important;
+}
+
+.leaflet-control-attribution {
+  background-color: var(--surface-1) !important;
+  color: var(--text-muted) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--ghost) !important;
 }
 
 .print-only {
@@ -399,8 +490,8 @@
     display: none !important;
   }
   body {
-    background: #ffffff !important;
-    color: #000000 !important;
+    background: var(--print-bg) !important;
+    color: var(--print-ink) !important;
   }
 }
 

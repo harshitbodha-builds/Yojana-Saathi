@@ -523,7 +523,7 @@ export default function App() {
       </a>
       {/* Top App Bar: Logo left, EN/বাংলা/অসমীয়া switcher center-right, Works offline pill */}
       {showChrome && (
-        <header className="no-print sticky top-0 z-30 border-b border-[var(--ys-border)] bg-[var(--ys-paper)]/95 backdrop-blur-md">
+        <header className="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface-1)]">
           <div className="mx-auto flex h-[54px] md:h-[60px] max-w-6xl items-center justify-between gap-1.5 md:gap-6 px-2.5 sm:px-4">
             {/* Left: Single-stroke craft emblem + Fraunces wordmark */}
             <button
@@ -556,9 +556,9 @@ export default function App() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="19" cy="19" r="2.2" fill="#E8A317" />
+                <circle cx="19" cy="19" r="2.2" fill="var(--ghost)" />
               </svg>
-              <span className="font-serif text-[13px] sm:text-lg font-semibold tracking-tight text-[var(--ys-green-ink)] truncate max-w-[92px] min-[400px]:max-w-[135px] sm:max-w-none">
+              <span className="font-serif text-[13px] sm:text-lg font-semibold tracking-tight text-[var(--text)] truncate max-w-[92px] min-[400px]:max-w-[135px] sm:max-w-none">
                 {t.app.name}
               </span>
             </button>
@@ -575,7 +575,7 @@ export default function App() {
                     onClick={() => setScreen(item.id)}
                     className={`whitespace-nowrap shrink-0 py-1.5 transition-colors hover:text-[var(--ys-ink)] cursor-pointer ${
                       active
-                        ? 'text-[var(--ys-green-ink)] font-semibold underline decoration-[var(--ys-marigold)] decoration-2 underline-offset-8'
+                        ? 'text-[var(--ghost)] font-semibold underline decoration-[var(--ghost)] decoration-2 underline-offset-8'
                         : ''
                     }`}
                   >
@@ -590,7 +590,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label="Language switcher"
-                className="inline-flex items-center rounded-[12px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-0.5 shadow-[var(--ys-shadow-flat)]"
+                className="inline-flex items-center rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] p-0.5"
               >
                 {topLangOptions.map((opt) => {
                   const isCurrent = settings.language === opt.code;
@@ -602,8 +602,8 @@ export default function App() {
                       aria-pressed={isCurrent}
                       className={`min-h-[32px] sm:min-h-[36px] rounded-[9px] px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap shrink-0 cursor-pointer ${
                         isCurrent
-                          ? 'bg-[var(--ys-green)] text-white'
-                          : 'text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
+                          ? 'bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-1)]'
                       }`}
                     >
                       {opt.label}
@@ -612,20 +612,20 @@ export default function App() {
                 })}
               </div>
 
-              {/* Works offline status pill (green online, amber offline) */}
+              {/* Works offline status pill (ghost green online, warning offline) */}
               <span
                 role="status"
                 aria-live="polite"
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2 sm:px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shrink-0 ${
                   isOnline
-                    ? 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)]/80 text-[var(--ys-green-ink)]'
-                    : 'border-[var(--ys-marigold-border)] bg-[var(--ys-marigold-soft)] text-[var(--ys-amber-ink)]'
+                    ? 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                    : 'border-[var(--warning-border)] bg-[var(--warning-dim)] text-[var(--warning)]'
                 }`}
               >
                 <span
                   aria-hidden="true"
                   className={`h-2 w-2 rounded-full shrink-0 ${
-                    isOnline ? 'bg-[#16A34A]' : 'bg-[#E8A317]'
+                    isOnline ? 'bg-[var(--ghost)]' : 'bg-[var(--warning)]'
                   }`}
                 />
                 <span className="hidden min-[400px]:inline">
@@ -663,8 +663,8 @@ export default function App() {
                   aria-label={t.voice.askBtn}
                   className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[12px] border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
                     voiceModalOpen
-                      ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                      : 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)] hover:opacity-90'
+                      ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                      : 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)] hover:opacity-90'
                   }`}
                 >
                   <Mic className="h-4 w-4 stroke-[1.75]" />
@@ -684,9 +684,9 @@ export default function App() {
                   className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-[12px] border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
                     settings.speech_enabled
                       ? playback.speaking
-                        ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                        : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-green-ink)] hover:bg-[var(--ys-well)]'
-                      : 'border-[var(--ys-border)] bg-[var(--ys-well)] text-[var(--ys-muted)]'
+                        ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--ghost)] hover:border-[var(--ghost-border)]'
+                      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)]'
                   }`}
                 >
                   {settings.speech_enabled ? (
@@ -701,8 +701,8 @@ export default function App() {
                   aria-label={t.nav.settings}
                   className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center gap-1.5 rounded-[12px] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${
                     screen === 'settings'
-                      ? 'bg-[var(--ys-green)] text-white'
-                      : 'border border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
+                      ? 'bg-[var(--ghost)] text-[var(--on-ghost)]'
+                      : 'border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--ghost-border)]'
                   }`}
                 >
                   <Settings className="h-4 w-4 stroke-[1.75]" />
@@ -1029,7 +1029,7 @@ export default function App() {
             packSource={packSource}
             onUpdateSettings={updateSettingsState}
             onRefreshPacks={async () => {
-              const res = await loadAllPacksWithOfflineCache(true);
+              const res = await loadAllPacksWithOfflineCache(true, true);
               setSchemes(res.schemes);
               setPackSource(res.source);
             }}
@@ -1042,11 +1042,11 @@ export default function App() {
 
       {/* Quiet civic disclaimer footer with thin Assamese gamosa border strip */}
       {showChrome && (
-        <footer className="no-print bg-[var(--ys-surface)] border-t border-[var(--ys-border)]">
+        <footer className="no-print bg-[var(--surface-1)] border-t border-[var(--border)]">
           <div className="ys-gamosa-strip" aria-hidden="true" />
-          <div className="mx-auto flex flex-col sm:flex-row max-w-6xl sm:items-center justify-between gap-3 px-4 py-4 text-xs text-[var(--ys-muted)]">
+          <div className="mx-auto flex flex-col sm:flex-row max-w-6xl sm:items-center justify-between gap-3 px-4 py-4 text-xs text-[var(--text-muted)]">
             <span className="inline-flex items-start sm:items-center gap-2">
-              <Shield className="h-3.5 w-3.5 mt-0.5 sm:mt-0 shrink-0 text-[var(--ys-green-ink)] stroke-[1.75]" />
+              <Shield className="h-3.5 w-3.5 mt-0.5 sm:mt-0 shrink-0 text-[var(--ghost)] stroke-[1.75]" />
               <span>{t.app.disclaimer}</span>
             </span>
             <div className="flex items-center gap-4">
@@ -1054,7 +1054,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setScreen('helper')}
-                  className="hover:text-[var(--ys-ink)] cursor-pointer"
+                  className="hover:text-[var(--text)] cursor-pointer"
                 >
                   {t.nav.helper}
                 </button>
@@ -1062,7 +1062,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setScreen('settings')}
-                className="hover:text-[var(--ys-ink)] cursor-pointer"
+                className="hover:text-[var(--text)] cursor-pointer"
               >
                 {t.nav.settings}
               </button>
@@ -1074,14 +1074,14 @@ export default function App() {
       {/* Mobile Help & Support Drawer (keeps all existing routes 1 tap away) */}
       {showChrome && helpSheetOpen && (
         <div
-          className="no-print md:hidden fixed inset-0 z-40 flex items-end bg-[var(--ys-backdrop)] backdrop-blur-[2px]"
+          className="no-print md:hidden fixed inset-0 z-40 flex items-end bg-[var(--backdrop)]"
           onClick={() => setHelpSheetOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label={t.nav.help}
-            className="w-full rounded-t-[20px] border-t border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 pt-3 pb-20 shadow-[var(--ys-shadow-sheet)] ys-fade-up"
+            className="w-full rounded-t-[20px] border-t border-[var(--border)] bg-[var(--surface-2)] px-4 pt-3 pb-20 ys-fade-up"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--ys-border)]" aria-hidden="true" />
@@ -1202,7 +1202,7 @@ export default function App() {
       {showChrome && (
         <nav
           aria-label="Primary mobile navigation"
-          className="no-print md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--ys-border)] bg-[var(--ys-surface)]/95 backdrop-blur-md pb-safe shadow-[var(--ys-shadow-sheet)]"
+          className="no-print md:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border)] bg-[var(--surface-1)] pb-safe"
         >
           <div className="grid grid-cols-4 items-center min-h-[60px]">
             <button
@@ -1214,16 +1214,16 @@ export default function App() {
               aria-current={screen === 'home' && !helpSheetOpen ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
                 screen === 'home' && !helpSheetOpen
-                  ? 'text-[var(--ys-green-ink)]'
-                  : 'text-[var(--ys-muted)]'
+                  ? 'text-[var(--ghost)]'
+                  : 'text-[var(--text-muted)]'
               }`}
             >
               {screen === 'home' && !helpSheetOpen && (
-                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ys-green-ink)]" aria-hidden="true" />
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
               )}
               <span
                 className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
-                  screen === 'home' && !helpSheetOpen ? 'bg-[var(--ys-sage)]' : ''
+                  screen === 'home' && !helpSheetOpen ? 'bg-[var(--ghost-dim)]' : ''
                 }`}
               >
                 <Home className="h-[19px] w-[19px] stroke-[1.85]" />
@@ -1242,16 +1242,16 @@ export default function App() {
               aria-current={isSchemesActive && !helpSheetOpen ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
                 isSchemesActive && !helpSheetOpen
-                  ? 'text-[var(--ys-green-ink)]'
-                  : 'text-[var(--ys-muted)]'
+                  ? 'text-[var(--ghost)]'
+                  : 'text-[var(--text-muted)]'
               }`}
             >
               {isSchemesActive && !helpSheetOpen && (
-                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ys-green-ink)]" aria-hidden="true" />
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
               )}
               <span
                 className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
-                  isSchemesActive && !helpSheetOpen ? 'bg-[var(--ys-sage)]' : ''
+                  isSchemesActive && !helpSheetOpen ? 'bg-[var(--ghost-dim)]' : ''
                 }`}
               >
                 <FileText className="h-[19px] w-[19px] stroke-[1.85]" />
@@ -1270,16 +1270,16 @@ export default function App() {
               aria-current={screen === 'doc_gap' && !helpSheetOpen ? 'page' : undefined}
               className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
                 screen === 'doc_gap' && !helpSheetOpen
-                  ? 'text-[var(--ys-green-ink)]'
-                  : 'text-[var(--ys-muted)]'
+                  ? 'text-[var(--ghost)]'
+                  : 'text-[var(--text-muted)]'
               }`}
             >
               {screen === 'doc_gap' && !helpSheetOpen && (
-                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ys-green-ink)]" aria-hidden="true" />
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
               )}
               <span
                 className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
-                  screen === 'doc_gap' && !helpSheetOpen ? 'bg-[var(--ys-sage)]' : ''
+                  screen === 'doc_gap' && !helpSheetOpen ? 'bg-[var(--ghost-dim)]' : ''
                 }`}
               >
                 <FileCheck2 className="h-[19px] w-[19px] stroke-[1.85]" />
@@ -1294,15 +1294,15 @@ export default function App() {
               onClick={() => setHelpSheetOpen((prev) => !prev)}
               aria-expanded={helpSheetOpen}
               className={`relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 transition cursor-pointer ${
-                isHelpRouteActive ? 'text-[var(--ys-green-ink)]' : 'text-[var(--ys-muted)]'
+                isHelpRouteActive ? 'text-[var(--ghost)]' : 'text-[var(--text-muted)]'
               }`}
             >
               {isHelpRouteActive && (
-                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ys-green-ink)]" aria-hidden="true" />
+                <span className="absolute top-0 inset-x-4 h-[2.5px] rounded-b bg-[var(--ghost)]" aria-hidden="true" />
               )}
               <span
                 className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
-                  isHelpRouteActive ? 'bg-[var(--ys-sage)]' : ''
+                  isHelpRouteActive ? 'bg-[var(--ghost-dim)]' : ''
                 }`}
               >
                 <LifeBuoy className="h-[19px] w-[19px] stroke-[1.85]" />
@@ -1316,8 +1316,8 @@ export default function App() {
       )}
       {/* Global Built-in Voice Q&A Modal */}
       {voiceModalOpen && (
-        <div className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--ys-backdrop)] p-0 sm:p-4 backdrop-blur-xs">
-          <div className="w-full max-w-2xl rounded-t-[20px] sm:rounded-[20px] bg-[var(--ys-surface)] shadow-[var(--ys-shadow-sheet)] overflow-hidden">
+        <div className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--backdrop)] p-0 sm:p-4">
+          <div className="w-full max-w-2xl rounded-t-[20px] sm:rounded-[20px] border border-[var(--border)] bg-[var(--surface-2)] overflow-hidden">
             <VoiceAnswerPanel
               lang={settings.language}
               slowSpeech={settings.slow_speech}

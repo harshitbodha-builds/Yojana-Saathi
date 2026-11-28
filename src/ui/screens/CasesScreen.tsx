@@ -132,8 +132,8 @@ export const CasesScreen: React.FC<CasesScreenProps> = ({
                       }
                       className={`min-h-[38px] rounded-[12px] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                         c.stage === st
-                          ? 'bg-[var(--ys-green)] text-white'
-                          : 'bg-[var(--ys-well)] text-[var(--ys-ink)] hover:bg-[var(--ys-sage)]'
+                          ? 'bg-[var(--ghost)] text-[var(--on-ghost)]'
+                          : 'bg-[var(--surface-2)] text-[var(--text)] hover:bg-[var(--ghost-dim)]'
                       }`}
                     >
                       {t.cases.stages[st]}
@@ -157,7 +157,7 @@ export const CasesScreen: React.FC<CasesScreenProps> = ({
                         })
                       }
                       placeholder="e.g. WB-2026-00412"
-                      className="min-h-[44px] w-full rounded-[12px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-3 py-1.5 text-sm font-mono text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm font-mono text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -174,7 +174,7 @@ export const CasesScreen: React.FC<CasesScreenProps> = ({
                           updated_at: new Date().toISOString(),
                         })
                       }
-                      className="min-h-[44px] w-full rounded-[12px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-3 py-1.5 text-sm text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+                      className="min-h-[44px] w-full rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -219,7 +219,7 @@ export const CasesScreen: React.FC<CasesScreenProps> = ({
                 </span>
                 <CheckCircle2
                   className={`h-5 w-5 shrink-0 ${
-                    rem.completed ? 'text-[var(--ys-green-ink)]' : 'text-[var(--ys-muted)]/50'
+                    rem.completed ? 'text-[var(--ghost)]' : 'text-[var(--text-muted)]'
                   }`}
                 />
               </button>
@@ -240,7 +240,7 @@ export const CasesScreen: React.FC<CasesScreenProps> = ({
         <select
           value={selectedRejectionId}
           onChange={(e) => setSelectedRejectionId(e.target.value)}
-          className="min-h-[48px] w-full rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+          className="min-h-[48px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
         >
           <option value="">{t.cases.rejectionPlaceholder}</option>
           {REJECTION_GUIDES.map((g) => (

@@ -82,6 +82,11 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       }
     });
 
+    const styles = getComputedStyle(document.documentElement);
+    const ghostColor = styles.getPropertyValue('--ghost').trim();
+    const bgColor = styles.getPropertyValue('--bg').trim();
+    const warningColor = styles.getPropertyValue('--warning').trim();
+
     const markers: L.LatLngExpression[] = [];
     for (const item of filteredOffices) {
       const o = item.office;
@@ -89,8 +94,8 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       markers.push(latlng);
       L.circleMarker(latlng, {
         radius: 8,
-        color: '#0A3528',
-        fillColor: '#0F4C3A',
+        color: bgColor,
+        fillColor: ghostColor,
         fillOpacity: 0.92,
         weight: 2,
       })
@@ -101,8 +106,8 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
     if (userCoords) {
       L.circleMarker([userCoords.lat, userCoords.lng], {
         radius: 9,
-        color: '#693D09',
-        fillColor: '#E8A317',
+        color: bgColor,
+        fillColor: warningColor,
         fillOpacity: 0.92,
         weight: 2,
       })
@@ -154,16 +159,16 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       {gpsStatus && <p className="text-xs font-semibold text-[var(--ys-green-ink)]">{gpsStatus}</p>}
 
       {/* State filter buttons */}
-      <div className="flex flex-wrap items-center gap-1.5 rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-well)] p-1.5 w-fit max-w-full">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)] p-1.5 w-fit max-w-full">
         {(['ALL', 'WB', 'AS'] as const).map((st) => (
           <button
             key={st}
             type="button"
             onClick={() => setStateFilter(st)}
-            className={`min-h-[40px] rounded-[12px] px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+            className={`min-h-[40px] rounded-[12px] border px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
               stateFilter === st
-                ? 'bg-[var(--ys-surface)] text-[var(--ys-ink)] shadow-[var(--ys-shadow-flat)]'
-                : 'text-[var(--ys-muted)] hover:text-[var(--ys-ink)]'
+                ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
             }`}
           >
             {st === 'ALL' ? t.offices.allStates : st === 'WB' ? t.stateSelect.wb : t.stateSelect.as}
@@ -172,7 +177,7 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        {/* Leaflet OpenStreetMap container or Civic Craft offline placeholder */}
+        {/* Leaflet OpenStreetMap container or offline placeholder */}
         <div className="lg:col-span-6">
           {lowBandwidth || (typeof navigator !== 'undefined' && !navigator.onLine) ? (
             <EmptyState
@@ -183,7 +188,7 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
           ) : (
             <div
               ref={mapRef}
-              className="h-80 lg:h-[460px] w-full rounded-[20px] border border-[var(--ys-border)] shadow-[var(--ys-shadow-card)] z-10 overflow-hidden"
+              className="h-80 lg:h-[460px] w-full rounded-[20px] border border-[var(--border)] z-10 overflow-hidden"
             />
           )}
         </div>
@@ -196,31 +201,31 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
             filteredOffices.map(({ office, distanceKm }) => (
               <div
                 key={office.id}
-                className="rounded-[18px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 shadow-[var(--ys-shadow-flat)] space-y-3"
+                className="rounded-[18px] border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[var(--ys-muted)]">
+                    <div className="text-xs font-medium text-[var(--text-muted)]">
                       {office.state} · {office.district} · {office.type.replace(/_/g, ' ')}
                     </div>
-                    <h2 className="mt-0.5 font-serif text-lg font-semibold text-[var(--ys-ink)] leading-snug">
+                    <h2 className="mt-0.5 font-serif text-lg font-semibold text-[var(--text)] leading-snug">
                       {officeTitle(office)}
                     </h2>
                   </div>
                   {distanceKm !== null && (
-                    <span className="text-xs font-bold text-[var(--ys-green-ink)] tabular-nums whitespace-nowrap shrink-0">
+                    <span className="text-xs font-bold text-[var(--ghost)] tabular-nums whitespace-nowrap shrink-0">
                       {distanceKm.toFixed(1)} {t.offices.distanceAway}
                     </span>
                   )}
                 </div>
 
-                <div className="space-y-1.5 text-xs sm:text-sm text-[var(--ys-muted)]">
+                <div className="space-y-1.5 text-xs sm:text-sm text-[var(--text-muted)]">
                   <p className="flex items-start gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-[var(--ys-green-ink)] mt-0.5" />
+                    <MapPin className="h-4 w-4 shrink-0 text-[var(--ghost)] mt-0.5" />
                     <span>{office.address}</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 shrink-0 text-[var(--ys-green-ink)]" />
+                    <Clock className="h-4 w-4 shrink-0 text-[var(--ghost)]" />
                     <span>{office.timings}</span>
                   </p>
                 </div>
@@ -229,7 +234,7 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
                   {office.phone && (
                     <a
                       href={`tel:${office.phone}`}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] bg-[var(--ys-green)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--ys-green-hover)]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border border-[var(--ghost)] bg-[var(--ghost)] px-4 py-2 text-xs font-semibold text-[var(--on-ghost)] transition hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)] focus-visible:shadow-[var(--focus-halo)]"
                     >
                       <Phone className="h-4 w-4 shrink-0" />
                       <span>{t.offices.callBtn}</span>
@@ -239,9 +244,9 @@ export const WhereToGoScreen: React.FC<WhereToGoScreenProps> = ({
                     href={`https://www.openstreetmap.org/?mlat=${office.lat}&mlon=${office.lng}#map=15/${office.lat}/${office.lng}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-xs font-semibold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] border border-[var(--ghost)] bg-transparent px-4 py-2 text-xs font-semibold text-[var(--ghost)] transition hover:bg-[var(--ghost-dim)] focus-visible:shadow-[var(--focus-halo)]"
                   >
-                    <ExternalLink className="h-4 w-4 shrink-0 text-[var(--ys-green-ink)]" />
+                    <ExternalLink className="h-4 w-4 shrink-0" />
                     <span>{t.offices.mapBtn}</span>
                   </a>
                 </div>

@@ -27,7 +27,7 @@ export const KanthaProgress: React.FC<KanthaProgressProps> = ({
         </div>
       )}
 
-      {/* Kantha-stitch progress track: filled = done, marigold = current, dashed = upcoming */}
+      {/* Kantha-stitch progress track: filled = done, ghost = current, dashed = upcoming */}
       <div
         role="progressbar"
         aria-valuemin={0}
@@ -45,10 +45,10 @@ export const KanthaProgress: React.FC<KanthaProgressProps> = ({
               aria-hidden="true"
               className={`h-2.5 flex-1 rounded-full transition-all duration-200 ${
                 isDone
-                  ? 'bg-[var(--ys-green)]'
+                  ? 'bg-[var(--ghost-strong)]'
                   : isActive
-                    ? 'bg-[var(--ys-marigold)] shadow-[0_0_0_2px_rgba(232,163,23,0.22)]'
-                    : 'border border-dashed border-[var(--ys-green-ink)]/35 bg-[var(--ys-well)]'
+                    ? 'bg-[var(--ghost)] shadow-[var(--focus-halo)]'
+                    : 'border border-dashed border-[var(--border)] bg-[var(--surface-2)]'
               }`}
             />
           );

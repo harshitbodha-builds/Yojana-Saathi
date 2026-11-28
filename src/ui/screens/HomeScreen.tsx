@@ -70,37 +70,63 @@ const FEATURED_SCHEME_IDS_AS = [
   'central_pm_kisan',
 ];
 
-function StepIllustration({ step }: { step: 1 | 2 | 3 }) {
+const HEADLINE_ACCENT_WORD: Record<LanguageCode, string> = {
+  en: 'schemes',
+  bn: 'প্রকল্প',
+  as: 'আঁচনি',
+  hi: 'योजनाएं',
+  ne: 'योजना',
+};
+
+function renderHeroHeadline(title: string, lang: LanguageCode): React.ReactNode {
+  const keyword = HEADLINE_ACCENT_WORD[lang];
+  const idx = keyword ? title.indexOf(keyword) : -1;
+  if (idx === -1) return title;
+  return (
+    <>
+      {title.slice(0, idx)}
+      <span className="text-[var(--ghost)]">{title.slice(idx, idx + keyword.length)}</span>
+      {title.slice(idx + keyword.length)}
+    </>
+  );
+}
+
+function StepIllustration({ step, highlighted }: { step: 1 | 2 | 3; highlighted: boolean }) {
+  const circleFill = highlighted ? 'var(--ghost-dim)' : 'var(--bg)';
+  const circleStroke = highlighted ? 'var(--ghost)' : 'var(--border)';
+  const strokeColor = highlighted ? 'var(--ghost)' : 'var(--text-muted)';
+  const accentFill = highlighted ? 'var(--ghost-dim)' : 'var(--surface-2)';
+
   if (step === 1) {
     return (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-14 w-14">
-        <circle cx="32" cy="32" r="28" fill="var(--ys-paper)" stroke="var(--ys-border)" strokeWidth="1.5" />
-        <rect x="26" y="16" width="12" height="20" rx="6" stroke="var(--ys-green-ink)" strokeWidth="1.75" />
-        <path d="M20 30C20 36.6 25.4 42 32 42C38.6 42 44 36.6 44 30" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinecap="round" />
-        <path d="M32 42V49M25 49H39" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinecap="round" />
-        <path d="M14 25C12.5 28 12.5 32 14 35M50 25C51.5 28 51.5 32 50 35" stroke="var(--ys-marigold)" strokeWidth="1.75" strokeLinecap="round" />
+        <circle cx="32" cy="32" r="28" fill={circleFill} stroke={circleStroke} strokeWidth="1.5" />
+        <rect x="26" y="16" width="12" height="20" rx="6" stroke={strokeColor} strokeWidth="1.75" />
+        <path d="M20 30C20 36.6 25.4 42 32 42C38.6 42 44 36.6 44 30" stroke={strokeColor} strokeWidth="1.75" strokeLinecap="round" />
+        <path d="M32 42V49M25 49H39" stroke={strokeColor} strokeWidth="1.75" strokeLinecap="round" />
+        <path d="M14 25C12.5 28 12.5 32 14 35M50 25C51.5 28 51.5 32 50 35" stroke={strokeColor} strokeWidth="1.75" strokeLinecap="round" />
       </svg>
     );
   }
   if (step === 2) {
     return (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-14 w-14">
-        <circle cx="32" cy="32" r="28" fill="var(--ys-paper)" stroke="var(--ys-border)" strokeWidth="1.5" />
-        <rect x="17" y="18" width="30" height="28" rx="4" stroke="var(--ys-green-ink)" strokeWidth="1.75" />
-        <path d="M17 28H47" stroke="var(--ys-green-ink)" strokeWidth="1.5" strokeDasharray="3 3" />
-        <path d="M24 36L29.5 41L40 31.5" stroke="var(--ys-green-ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="43" cy="23" r="2.2" fill="var(--ys-marigold)" />
+        <circle cx="32" cy="32" r="28" fill={circleFill} stroke={circleStroke} strokeWidth="1.5" />
+        <rect x="17" y="18" width="30" height="28" rx="4" stroke={strokeColor} strokeWidth="1.75" />
+        <path d="M17 28H47" stroke={strokeColor} strokeWidth="1.5" strokeDasharray="3 3" />
+        <path d="M24 36L29.5 41L40 31.5" stroke={strokeColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="43" cy="23" r="2.2" fill={strokeColor} />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-14 w-14">
-      <circle cx="32" cy="32" r="28" fill="var(--ys-paper)" stroke="var(--ys-border)" strokeWidth="1.5" />
-      <path d="M21 16H36L43 23V47C43 48.1 42.1 49 41 49H21C19.9 49 19 48.1 19 47V18C19 16.9 19.9 16 21 16Z" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinejoin="round" />
-      <path d="M36 16V23H43" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinejoin="round" />
-      <path d="M25 30H37M25 36H34" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinecap="round" />
-      <circle cx="38" cy="41" r="5" fill="var(--ys-marigold-soft)" stroke="var(--ys-marigold)" strokeWidth="1.75" />
-      <path d="M36.2 41L37.5 42.3L40 39.8" stroke="var(--ys-green-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="32" cy="32" r="28" fill={circleFill} stroke={circleStroke} strokeWidth="1.5" />
+      <path d="M21 16H36L43 23V47C43 48.1 42.1 49 41 49H21C19.9 49 19 48.1 19 47V18C19 16.9 19.9 16 21 16Z" stroke={strokeColor} strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M36 16V23H43" stroke={strokeColor} strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M25 30H37M25 36H34" stroke={strokeColor} strokeWidth="1.75" strokeLinecap="round" />
+      <circle cx="38" cy="41" r="5" fill={accentFill} stroke={strokeColor} strokeWidth="1.75" />
+      <path d="M36.2 41L37.5 42.3L40 39.8" stroke={strokeColor} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -341,7 +367,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* Left: Editorial headline, bilingual subtext, guided action */}
         <div className="lg:col-span-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold tracking-wide text-[var(--ys-green-ink)]">
+            <span className="text-xs font-semibold tracking-wide text-[var(--ghost)]">
               {helperMode
                 ? `${t.home.activeProfile}: ${activeProfile.name_or_nickname}`
                 : `${t.home.trustRegion} · ${t.app.name}`}
@@ -355,11 +381,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             />
           </div>
 
-          <h1 className="font-serif text-[1.85rem] sm:text-[2.6rem] font-semibold tracking-tight text-[var(--ys-ink)] leading-[1.15] max-w-2xl">
-            {t.home.editorialTitle}
+          <h1 className="font-serif text-[1.85rem] sm:text-[2.6rem] font-semibold tracking-tight text-[var(--text)] leading-[1.15] max-w-2xl">
+            {renderHeroHeadline(t.home.editorialTitle, lang)}
           </h1>
 
-          <p className="text-base sm:text-lg text-[var(--ys-muted)] leading-relaxed max-w-xl">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-xl">
             {t.home.editorialBilingualSub}
           </p>
 
@@ -378,7 +404,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 variant="ghost"
                 size="md"
                 onClick={onReviewAnswers}
-                leftIcon={<Pencil className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />}
+                leftIcon={<Pencil className="h-4 w-4 stroke-[1.75] text-[var(--ghost)]" />}
               >
                 {t.home.reviewAnswers}
               </Button>
@@ -392,15 +418,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className="flex min-h-[56px] flex-col justify-between rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-3.5 py-2.5 text-left transition hover:border-[var(--ys-green-ink)]/45 hover:bg-[var(--ys-well)]/60 active:scale-[0.98] cursor-pointer"
+                className="flex min-h-[56px] flex-col justify-between rounded-[14px] border border-[var(--border)] bg-[var(--surface-1)] px-3.5 py-2.5 text-left transition hover:border-[var(--ghost-border)] hover:bg-[var(--surface-2)] active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-1.5">
                   {item.icon}
-                  <span className="text-xs font-semibold text-[var(--ys-muted)] tabular-nums truncate max-w-[78px]">
+                  <span className="text-xs font-semibold text-[var(--text-muted)] tabular-nums truncate max-w-[78px]">
                     {item.metric}
                   </span>
                 </div>
-                <span className="mt-1.5 text-xs font-semibold text-[var(--ys-ink)] truncate">
+                <span className="mt-1.5 text-xs font-semibold text-[var(--text)] truncate">
                   {item.label}
                 </span>
               </button>
@@ -410,13 +436,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         {/* Right: Hero MicOrb + Live Speech Bubble & Editable Chips */}
         <div className="lg:col-span-5">
-          <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-6 sm:p-7 shadow-[var(--ys-shadow-card)] flex flex-col items-center">
+          <div className="relative overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface-1)] p-6 sm:p-7 flex flex-col items-center">
             <MicOrb
               listening={listening}
               onPress={handleMicPress}
               label={t.home.tapAndSpeak}
               secondaryLabel={t.home.tapAndSpeakLocal}
               listeningLabel={t.home.listening}
+              ambientLight
             />
 
             <VoiceTranscriptBubble
@@ -469,7 +496,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     value={spokenText}
                     onChange={(e) => setSpokenText(e.target.value)}
                     placeholder={t.home.quickSpeakPlaceholder}
-                    className="min-h-[48px] w-full rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+                    className="min-h-[48px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
                   />
                   <Button
                     variant="primary"
@@ -490,56 +517,77 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       {/* Quiet Trust Strip */}
       <section
         aria-label="Trust promises"
-        className="rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-surface)]/85 px-4 py-3.5 shadow-[var(--ys-shadow-flat)]"
+        className="rounded-[16px] border border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5"
       >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm font-medium text-[var(--ys-ink)]">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm font-medium text-[var(--text)]">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ghost)]" />
             <span>{t.home.trustOffline}</span>
           </div>
           <div className="flex items-center gap-2">
-            <IndianRupee className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <IndianRupee className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ghost)]" />
             <span>{t.home.trustFree}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Smartphone className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <Smartphone className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ghost)]" />
             <span>{t.home.trustPrivacy}</span>
           </div>
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <MapPin className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ghost)]" />
             <span>{t.home.trustRegion}</span>
           </div>
         </div>
       </section>
 
-      {/* How It Works: 3-Step Horizontal Path with Kantha Dashed Line */}
+      {/* How It Works: 3-Step Horizontal Path with Dashed Line */}
       <motion.section {...revealMotion} className="space-y-6">
         <SectionHeader title={t.home.howItWorksTitle} />
 
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
-          {/* Connecting horizontal Kantha dashed line behind step illustrations on desktop */}
+          {/* Connecting horizontal dashed line in --border behind step illustrations on desktop */}
           <div
             aria-hidden="true"
             className="hidden md:block absolute top-[48px] left-[16%] right-[16%] ys-kantha-line z-0"
           />
 
           {[
-            { step: 1 as const, title: t.home.howStep1Title, desc: t.home.howStep1Desc },
-            { step: 2 as const, title: t.home.howStep2Title, desc: t.home.howStep2Desc },
-            { step: 3 as const, title: t.home.howStep3Title, desc: t.home.howStep3Desc },
+            {
+              step: 1 as const,
+              title: t.home.howStep1Title,
+              desc: t.home.howStep1Desc,
+              highlighted: true,
+            },
+            {
+              step: 2 as const,
+              title: t.home.howStep2Title,
+              desc: t.home.howStep2Desc,
+              highlighted: hasSavedAnswers || Object.keys(detectedFields).length > 0,
+            },
+            {
+              step: 3 as const,
+              title: t.home.howStep3Title,
+              desc: t.home.howStep3Desc,
+              highlighted: hasSavedAnswers && (eligibleCount > 0 || maybeCount > 0 || caseCount > 0),
+            },
           ].map((item) => (
             <div
               key={item.step}
-              className="relative z-10 flex flex-row md:flex-col items-start gap-4 md:gap-3 rounded-[18px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 shadow-[var(--ys-shadow-flat)]"
+              className={`relative z-10 flex flex-row md:flex-col items-start gap-4 md:gap-3 rounded-[18px] border bg-[var(--surface-1)] p-5 ${
+                item.highlighted ? 'border-[var(--ghost-border)]' : 'border-[var(--border)]'
+              }`}
             >
               <div className="shrink-0">
-                <StepIllustration step={item.step} />
+                <StepIllustration step={item.step} highlighted={item.highlighted} />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+                <h3
+                  className={`font-serif text-lg font-semibold ${
+                    item.highlighted ? 'text-[var(--ghost)]' : 'text-[var(--text)]'
+                  }`}
+                >
                   {item.title}
                 </h3>
-                <p className="text-sm text-[var(--ys-muted)] leading-relaxed">
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   {item.desc}
                 </p>
               </div>

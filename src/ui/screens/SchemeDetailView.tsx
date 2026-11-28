@@ -31,7 +31,7 @@ import {
   copyTextToClipboard,
   getDocName,
 } from '../../utils/helpers';
-import { getMatchStrength, getOneLineBenefit } from '../../utils/schemeDisplay';
+import { getMatchStrength, getOneLineBenefit, getUrgentDeadlineDays } from '../../utils/schemeDisplay';
 import { Button } from '../components/Button';
 import { DocChecklistItem } from '../components/DocChecklistItem';
 import { ScamWarningBanner } from '../components/ScamWarningBanner';
@@ -105,27 +105,32 @@ function downloadSingleSchemeChecklistPNG(
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // Warm paper background
-  ctx.fillStyle = '#FAF6EE';
+  const styles = getComputedStyle(document.documentElement);
+  const token = (varName: string) => styles.getPropertyValue(varName).trim();
+
+  // Rock Black background
+  ctx.fillStyle = token('--bg');
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Gamosa accent strip top
-  ctx.fillStyle = '#C8392B';
-  ctx.fillRect(0, 0, canvas.width, 8);
+  // Top Ghost Green accent strip
+  ctx.fillStyle = token('--ghost');
+  ctx.fillRect(0, 0, canvas.width, 6);
 
-  // Ink green header band
-  ctx.fillStyle = '#0F4C3A';
-  ctx.fillRect(0, 8, canvas.width, 108);
+  // Elevated header band
+  ctx.fillStyle = token('--surface-1');
+  ctx.fillRect(0, 6, canvas.width, 110);
+  ctx.fillStyle = token('--border');
+  ctx.fillRect(0, 115, canvas.width, 1);
 
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = token('--text');
   ctx.font = 'bold 28px Georgia, serif';
   ctx.fillText(name.slice(0, 56), 36, 56);
   ctx.font = '18px sans-serif';
-  ctx.fillStyle = '#DCE8DF';
+  ctx.fillStyle = token('--ghost');
   ctx.fillText(`${t.app.name} · ${benefit}`.slice(0, 74), 36, 92);
 
   let y = 160;
-  ctx.fillStyle = '#1B2420';
+  ctx.fillStyle = token('--text');
   ctx.font = 'bold 20px Georgia, serif';
   ctx.fillText(`2. ${t.results.part2Title}`, 36, y);
   y += 34;
@@ -134,33 +139,36 @@ function downloadSingleSchemeChecklistPNG(
   for (const req of docs) {
     const ids = 'id' in req ? [req.id] : req.any_of;
     const ready = ids.some((id) => heldDocIds.has(id));
-    ctx.fillStyle = ready ? '#0F4C3A' : '#5B6A62';
+    ctx.fillStyle = ready ? token('--ghost') : token('--text-muted');
     ctx.fillText(`${ready ? '[✓]' : '[ ]'} ${formatDocReq(req, lang)} — ${t.results.docCopyNote}`, 44, y);
     y += 38;
   }
 
   if (office) {
     y += 18;
-    ctx.fillStyle = '#1B2420';
+    ctx.fillStyle = token('--text');
     ctx.font = 'bold 20px Georgia, serif';
     ctx.fillText(`3. ${t.results.part3Title}`, 36, y);
     y += 32;
     ctx.font = '17px sans-serif';
-    ctx.fillStyle = '#1B2420';
+    ctx.fillStyle = token('--text');
     ctx.fillText(getOfficeLocalizedName(office, lang), 44, y);
     y += 28;
-    ctx.fillStyle = '#5B6A62';
+    ctx.fillStyle = token('--text-muted');
     ctx.fillText(`${office.address} · ${office.timings}`, 44, y);
     y += 28;
     if (office.phone) {
+      ctx.fillStyle = token('--ghost');
       ctx.fillText(`${t.results.callOffice}: ${office.phone}`, 44, y);
     }
   }
 
   y = canvas.height - 46;
-  ctx.fillStyle = '#FDF3DC';
+  ctx.fillStyle = token('--surface-2');
   ctx.fillRect(36, y - 26, canvas.width - 72, 42);
-  ctx.fillStyle = '#6C4604';
+  ctx.strokeStyle = token('--warning-border');
+  ctx.strokeRect(36, y - 26, canvas.width - 72, 42);
+  ctx.fillStyle = token('--warning');
   ctx.font = 'bold 15px sans-serif';
   ctx.fillText(t.app.scamWarning, 50, y);
 
@@ -222,6 +230,15 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
         : scheme.state === 'AS'
           ? `${t.results.deptState} · ${t.stateSelect.as}`
           : t.results.deptState;
+
+  const urgentDays = getUrgentDeadlineDays(scheme.deadline);
+  const urgentDeadlineLabel =
+    urgentDays !== null
+      ? urgentDays <= 14
+        ? `${urgentDays} ${t.results.daysLeft}`
+        : t.results.deadlineUrgent
+      : null;
+  const urgentDeadlineCritical = urgentDays !== null && urgentDays < 3;
 
   const bestOffice = useMemo(
     () => pickBestOffice(evaluation, activeProfile),
@@ -308,8 +325,8 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
                   <span
                     className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border ${
                       isHeld
-                        ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                        : 'border-[var(--ys-muted)] bg-[var(--ys-surface)]'
+                        ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                        : 'border-[var(--border)] bg-transparent'
                     }`}
                   >
                     {isHeld && <Check className="h-3 w-3 stroke-[2.5]" />}
@@ -406,21 +423,35 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
         </div>
 
         {/* Scheme Story Header Card */}
-        <header className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] overflow-hidden shadow-[var(--ys-shadow-card)]">
+        <header className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-1)] overflow-hidden">
           <div className="ys-gamosa-strip" aria-hidden="true" />
           <div className="p-5 sm:p-7 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[var(--ys-muted)]">
+              <span className="text-xs font-semibold text-[var(--text-muted)]">
                 {deptLabel} <span aria-hidden="true">·</span> {t.results.costFree}
               </span>
-              <StatusBadge tone={strengthTone} label={strengthLabel} />
+              <div className="flex flex-wrap items-center gap-1.5">
+                {urgentDeadlineLabel && (
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-[var(--ys-radius-sm)] border px-2 py-0.5 text-[11px] font-bold ${
+                      urgentDeadlineCritical
+                        ? 'border-[var(--danger-border)] bg-[var(--danger-dim)] text-[var(--danger)]'
+                        : 'border-[var(--warning-border)] bg-[var(--warning-dim)] text-[var(--warning)]'
+                    }`}
+                  >
+                    <Clock className="h-3 w-3 shrink-0 stroke-[2]" aria-hidden="true" />
+                    <span>{urgentDeadlineLabel}</span>
+                  </span>
+                )}
+                <StatusBadge tone={strengthTone} label={strengthLabel} />
+              </div>
             </div>
 
-            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ys-ink)] text-balance leading-snug">
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--text)] text-balance leading-snug">
               {name}
             </h1>
 
-            <p className="text-base sm:text-lg font-bold text-[var(--ys-green-ink)]">
+            <p className="text-base sm:text-lg font-bold text-[var(--ghost)]">
               {oneLineBenefit}
             </p>
           </div>
@@ -537,13 +568,13 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
         </section>
 
         {/* PART 3: Where to go */}
-        <section className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 sm:p-7 shadow-[var(--ys-shadow-flat)] space-y-4">
+        <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-2)] p-5 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ys-sage)] font-serif text-sm font-bold text-[var(--ys-green-ink)]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ghost-dim)] font-serif text-sm font-bold text-[var(--ghost)]">
                 3
               </span>
-              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[var(--ys-ink)]">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[var(--text)]">
                 {t.results.part3Title}
               </h2>
             </div>
@@ -551,49 +582,49 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
             <button
               type="button"
               onClick={onOpenOffices}
-              className="text-xs sm:text-sm font-semibold text-[var(--ys-green-ink)] hover:underline cursor-pointer"
+              className="text-xs sm:text-sm font-semibold text-[var(--ghost)] hover:underline cursor-pointer"
             >
               {t.results.seeAllOffices}
             </button>
           </div>
 
           {bestOffice && (
-            <div className="overflow-hidden rounded-[18px] border border-[var(--ys-border)] bg-[var(--ys-paper)]">
+            <div className="overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface-2)]">
               {/* Theme-matched Offline Map Placeholder Illustration */}
-              <div className="relative h-40 sm:h-44 w-full overflow-hidden border-b border-[var(--ys-border)] bg-[var(--ys-well)]">
+              <div className="relative h-40 sm:h-44 w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-1)]">
                 <svg
                   viewBox="0 0 600 180"
                   preserveAspectRatio="xMidYMid slice"
                   aria-hidden="true"
                   className="h-full w-full"
                 >
-                  {/* Soft sage parks & land blocks */}
-                  <rect width="600" height="180" fill="var(--ys-well)" />
-                  <path d="M0 30 Q140 55 240 20 T480 45 L600 25 L600 0 L0 0 Z" fill="var(--ys-sage)" opacity="0.85" />
-                  <rect x="45" y="65" width="110" height="75" rx="14" fill="var(--ys-sage)" opacity="0.7" />
-                  <rect x="415" y="75" width="140" height="70" rx="14" fill="var(--ys-sage)" opacity="0.65" />
+                  {/* Dark matte land blocks */}
+                  <rect width="600" height="180" fill="var(--surface-1)" />
+                  <path d="M0 30 Q140 55 240 20 T480 45 L600 25 L600 0 L0 0 Z" fill="var(--ghost-dim)" opacity="0.85" />
+                  <rect x="45" y="65" width="110" height="75" rx="14" fill="var(--ghost-dim)" opacity="0.7" />
+                  <rect x="415" y="75" width="140" height="70" rx="14" fill="var(--ghost-dim)" opacity="0.65" />
                   {/* Roads */}
-                  <path d="M-20 115 C140 100 260 120 410 85 S540 90 620 75" stroke="var(--ys-surface)" strokeWidth="14" fill="none" />
-                  <path d="M-20 115 C140 100 260 120 410 85 S540 90 620 75" stroke="var(--ys-border)" strokeWidth="2" strokeDasharray="6 6" fill="none" />
-                  <path d="M235 -10 L275 190" stroke="var(--ys-surface)" strokeWidth="10" fill="none" />
-                  <path d="M350 -10 L325 190" stroke="var(--ys-surface)" strokeWidth="8" fill="none" />
+                  <path d="M-20 115 C140 100 260 120 410 85 S540 90 620 75" stroke="var(--bg)" strokeWidth="14" fill="none" />
+                  <path d="M-20 115 C140 100 260 120 410 85 S540 90 620 75" stroke="var(--border)" strokeWidth="2" strokeDasharray="6 6" fill="none" />
+                  <path d="M235 -10 L275 190" stroke="var(--bg)" strokeWidth="10" fill="none" />
+                  <path d="M350 -10 L325 190" stroke="var(--bg)" strokeWidth="8" fill="none" />
                   {/* Location pin */}
-                  <circle cx="295" cy="96" r="24" fill="var(--ys-marigold)" opacity="0.24" />
+                  <circle cx="295" cy="96" r="24" fill="var(--ghost-dim)" />
                   <path
                     d="M295 56 C283 56 273 65.5 273 77.5 C273 93 295 112 295 112 C295 112 317 93 317 77.5 C317 65.5 307 56 295 56 Z"
-                    fill="var(--ys-green)"
+                    fill="var(--ghost)"
                   />
-                  <circle cx="295" cy="77" r="7" fill="var(--ys-paper)" />
+                  <circle cx="295" cy="77" r="7" fill="var(--bg)" />
                 </svg>
 
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--ys-border)] bg-[var(--ys-surface)]/95 px-2.5 py-1 text-xs font-semibold text-[var(--ys-ink)] shadow-[var(--ys-shadow-flat)]">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--ys-green-ink)] stroke-[2]" />
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--border)] bg-[var(--surface-1)] px-2.5 py-1 text-xs font-semibold text-[var(--text)]">
+                  <MapPin className="h-3.5 w-3.5 text-[var(--ghost)] stroke-[2]" />
                   <span>
                     {bestOffice.district}, {bestOffice.state}
                   </span>
                 </div>
 
-                <div className="absolute bottom-2.5 right-3 rounded-[8px] border border-[var(--ys-border)] bg-[var(--ys-surface)]/90 px-2.5 py-1 text-[11px] font-medium text-[var(--ys-muted)]">
+                <div className="absolute bottom-2.5 right-3 rounded-[8px] border border-[var(--border)] bg-[var(--surface-1)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
                   {t.results.offlineMapCaption}
                 </div>
               </div>
@@ -601,12 +632,12 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
               {/* Office Info + Directions & Call Actions */}
               <div className="p-4 sm:p-5 space-y-4">
                 <div className="space-y-1.5">
-                  <h3 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+                  <h3 className="font-serif text-lg font-semibold text-[var(--text)]">
                     {getOfficeLocalizedName(bestOffice, lang)}
                   </h3>
-                  <p className="text-sm text-[var(--ys-muted)]">{bestOffice.address}</p>
-                  <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ys-ink)] pt-0.5">
-                    <Clock className="h-4 w-4 text-[var(--ys-green-ink)] stroke-[1.85]" aria-hidden="true" />
+                  <p className="text-sm text-[var(--text-muted)]">{bestOffice.address}</p>
+                  <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--text)] pt-0.5">
+                    <Clock className="h-4 w-4 text-[var(--ghost)] stroke-[1.85]" aria-hidden="true" />
                     <span>{bestOffice.timings}</span>
                   </p>
                 </div>
@@ -617,7 +648,7 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
                       href={directionsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--ys-radius-control)] border border-[var(--ys-green)] bg-[var(--ys-green)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--ys-green-hover)]"
+                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--ys-radius-control)] border border-[var(--ghost)] bg-[var(--ghost)] px-4 py-2.5 text-sm font-semibold text-[var(--on-ghost)] transition hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)] focus-visible:shadow-[var(--focus-halo)]"
                     >
                       <Navigation className="h-4 w-4 stroke-[2]" />
                       <span>{t.results.getDirections}</span>
@@ -626,7 +657,7 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
                   {bestOffice.phone && (
                     <a
                       href={`tel:${bestOffice.phone}`}
-                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--ys-radius-control)] border border-[var(--ys-green-ink)] bg-[var(--ys-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--ys-green-ink)] transition hover:bg-[var(--ys-sage)]"
+                      className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--ys-radius-control)] border border-[var(--ghost)] bg-transparent px-4 py-2.5 text-sm font-semibold text-[var(--ghost)] transition hover:bg-[var(--ghost-dim)] focus-visible:shadow-[var(--focus-halo)]"
                     >
                       <Phone className="h-4 w-4 stroke-[2]" />
                       <span>
@@ -641,7 +672,7 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
         </section>
 
         {/* Sticky Bottom Bar: Save for later (works offline) + Share on WhatsApp */}
-        <div className="sticky bottom-[64px] md:bottom-0 z-20 -mx-4 px-4 py-3 bg-[var(--ys-paper)]/95 backdrop-blur-xs border-t border-[var(--ys-border)] shadow-[var(--ys-shadow-sheet)]">
+        <div className="sticky bottom-[64px] md:bottom-0 z-20 -mx-4 px-4 py-3 bg-[var(--surface-1)] border-t border-[var(--border)]">
           <div className="mx-auto flex max-w-3xl flex-col sm:flex-row gap-2.5">
             <Button
               variant="secondary"
@@ -649,13 +680,13 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
               onClick={() => onSaveCase(evaluation)}
               leftIcon={
                 isSaved ? (
-                  <BookmarkCheck className="h-5 w-5 stroke-[2] text-[var(--ys-green-ink)]" />
+                  <BookmarkCheck className="h-5 w-5 stroke-[2] text-[var(--ghost)]" />
                 ) : (
                   <BookmarkPlus className="h-5 w-5 stroke-[2]" />
                 )
               }
               className={`sm:flex-1 ${
-                isSaved ? 'bg-[var(--ys-sage)] border-[var(--ys-sage-border)]' : ''
+                isSaved ? 'bg-[var(--ghost-dim)] border-[var(--ghost-border)]' : ''
               }`}
             >
               {isSaved ? t.results.savedForLater : t.results.saveForLater}
@@ -665,7 +696,7 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[52px] sm:flex-1 items-center justify-center gap-2 rounded-[var(--ys-radius-control)] border border-[#D4910F] bg-[var(--ys-marigold)] px-5 py-3 text-base font-semibold text-[var(--ys-marigold-ink)] shadow-[var(--ys-shadow-flat)] transition hover:bg-[var(--ys-marigold-hover)] active:scale-[0.99]"
+              className="inline-flex min-h-[52px] sm:flex-1 items-center justify-center gap-2 rounded-[var(--ys-radius-control)] border border-[var(--ghost)] bg-[var(--ghost)] px-5 py-3 text-base font-semibold text-[var(--on-ghost)] transition hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)] active:scale-[0.99]"
             >
               <Share2 className="h-5 w-5 stroke-[2]" />
               <span>{t.results.shareWhatsApp}</span>
@@ -680,13 +711,13 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowPrintCard(false);
           }}
-          className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--ys-backdrop)] p-0 sm:p-4 backdrop-blur-xs"
+          className="no-print fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[var(--backdrop)] p-0 sm:p-4"
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label={t.results.checklistCardTitle}
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[20px] sm:rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-paper)] p-4 sm:p-6 shadow-[var(--ys-shadow-sheet)] space-y-4"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[20px] sm:rounded-[20px] border border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-6 space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">

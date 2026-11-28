@@ -170,7 +170,7 @@ export const StateSelectScreen: React.FC<{
           <select
             value={(profile.district as string) ?? ''}
             onChange={(e) => onUpdate({ district: e.target.value })}
-            className="min-h-[48px] w-full rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-base text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+            className="min-h-[48px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-base text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
           >
             <option value="">—</option>
             {districts.map((d) => (
@@ -213,7 +213,7 @@ export const StateSelectScreen: React.FC<{
                     onClick={() => onUpdate({ home_state: st })}
                     className={`min-h-[44px] rounded-[12px] border px-3 py-2 text-sm font-semibold transition cursor-pointer ${
                       profile.home_state === st
-                        ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
+                        ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
                         : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
                     }`}
                   >
@@ -402,22 +402,22 @@ export const GroupRouterScreen: React.FC<{
                   >
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] ${
-                        active ? 'bg-[var(--ys-green)] text-white' : 'bg-[var(--ys-well)] text-[var(--ys-ink)]'
+                        active ? 'bg-[var(--ghost)] text-[var(--on-ghost)]' : 'bg-[var(--surface-2)] text-[var(--text)]'
                       }`}
                     >
                       {groupIcon(group.id)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold leading-snug">{label}</div>
-                      <div className="mt-0.5 text-xs text-[var(--ys-muted)] tabular-nums">
+                      <div className="mt-0.5 text-xs text-[var(--text-muted)] tabular-nums">
                         {stat.total} {t.groupRouter.schemesCount}
                       </div>
                     </div>
                     <div
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[8px] border ${
                         active
-                          ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                          : 'border-[var(--ys-border)] bg-[var(--ys-surface)] text-transparent'
+                          ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                          : 'border-[var(--border)] bg-[var(--surface-1)] text-transparent'
                       }`}
                       aria-hidden="true"
                     >
@@ -666,6 +666,20 @@ export const InterviewScreen: React.FC<{
     }
   };
 
+  const handleToggleChoice = (val: unknown) => {
+    if (effectiveValue === val) {
+      setDraftChoice(undefined);
+      setDetectedFields((prev) => {
+        const next = { ...prev };
+        delete next[fieldId];
+        return next;
+      });
+    } else {
+      setDraftChoice(val);
+      setDetectedFields((prev) => ({ ...prev, [fieldId]: val }));
+    }
+  };
+
   const handleChipEdit = (editedId: string, newValue: unknown) => {
     setDetectedFields((prev) => ({ ...prev, [editedId]: newValue }));
     if (editedId === fieldId) {
@@ -729,48 +743,25 @@ export const InterviewScreen: React.FC<{
           {questionLabel}
         </h1>
 
-        {/* Voice Trigger + Live Speech Bubble + Editable Chips */}
-        <div className="space-y-3">
-          <button
-            type="button"
-            onClick={handleVoiceAnswer}
-            disabled={processingVoice}
-            className={`flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-[14px] border px-4 py-3 text-sm font-semibold transition disabled:opacity-50 cursor-pointer ${
-              listening
-                ? 'border-[#9D261B] bg-[var(--ys-vermilion)] text-white'
-                : 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)]/70 text-[var(--ys-green-ink)] hover:bg-[var(--ys-sage)]'
-            }`}
-          >
-            {listening ? (
-              <Square className="h-4 w-4 animate-pulse stroke-[2]" />
-            ) : (
-              <Mic className="h-5 w-5 stroke-[1.85]" />
-            )}
-            <span>
-              {processingVoice
-                ? t.voice.processingVoice
-                : listening
-                  ? t.voice.stopListening
-                  : t.interview.tapMic}
-            </span>
-          </button>
-
-          <VoiceTranscriptBubble
-            lang={lang}
-            state={voiceState}
-            transcript={liveTranscript}
-            errorMessage={asrError}
-            detectedFields={detectedFields}
-            onEditField={handleChipEdit}
-            onRemoveField={(removedId) =>
-              setDetectedFields((prev) => {
-                const next = { ...prev };
-                delete next[removedId];
-                return next;
-              })
+        {/* Live Speech Bubble + Editable Chips */}
+        <VoiceTranscriptBubble
+          lang={lang}
+          state={voiceState}
+          transcript={liveTranscript}
+          errorMessage={asrError}
+          detectedFields={detectedFields}
+          onEditField={handleChipEdit}
+          onRemoveField={(removedId) => {
+            setDetectedFields((prev) => {
+              const next = { ...prev };
+              delete next[removedId];
+              return next;
+            });
+            if (removedId === fieldId && !isNumber) {
+              setDraftChoice(undefined);
             }
-          />
-        </div>
+          }}
+        />
 
         {/* Input Controls */}
         {isBoolean && (
@@ -779,20 +770,17 @@ export const InterviewScreen: React.FC<{
               { val: true, label: t.interview.yes },
               { val: false, label: t.interview.no },
             ].map((opt) => {
-              const selected = draftChoice === opt.val;
+              const selected = effectiveValue === opt.val;
               return (
                 <button
                   key={String(opt.val)}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => {
-                    setDraftChoice(opt.val);
-                    setDetectedFields((prev) => ({ ...prev, [fieldId]: opt.val }));
-                  }}
+                  onClick={() => handleToggleChoice(opt.val)}
                   className={`flex min-h-[68px] items-center justify-center gap-2 rounded-[16px] border text-lg font-semibold transition active:scale-[0.98] cursor-pointer ${
                     selected
-                      ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                      : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-ink)] hover:bg-[var(--ys-sage)]/45'
+                      ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:bg-[var(--ghost-dim)]'
                   }`}
                 >
                   {selected && <Check className="h-5 w-5 stroke-[2.25]" />}
@@ -804,55 +792,83 @@ export const InterviewScreen: React.FC<{
         )}
 
         {isNumber && (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                const v = String(Math.max(0, (Number(numberVal) || 0) - 5));
-                setNumberVal(v);
-              }}
-              className="min-h-[56px] min-w-[48px] sm:min-w-[54px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
-            >
-              -5
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const v = String(Math.max(0, (Number(numberVal) || 0) - 1));
-                setNumberVal(v);
-              }}
-              className="min-h-[56px] min-w-[44px] sm:min-w-[50px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
-            >
-              -1
-            </button>
-            <input
-              type="number"
-              min={0}
-              max={maxNum}
-              value={numberVal}
-              onChange={(e) => setNumberVal(e.target.value)}
-              className="min-h-[56px] min-w-0 flex-1 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-3 text-center text-2xl font-bold text-[var(--ys-ink)] tabular-nums focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                const v = String(Math.min(maxNum, (Number(numberVal) || 0) + 1));
-                setNumberVal(v);
-              }}
-              className="min-h-[56px] min-w-[44px] sm:min-w-[50px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
-            >
-              +1
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const v = String(Math.min(maxNum, (Number(numberVal) || 0) + 5));
-                setNumberVal(v);
-              }}
-              className="min-h-[56px] min-w-[48px] sm:min-w-[54px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
-            >
-              +5
-            </button>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const v = String(Math.max(0, (Number(numberVal) || 0) - 5));
+                  setNumberVal(v);
+                }}
+                className="min-h-[56px] min-w-[48px] sm:min-w-[54px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
+              >
+                -5
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const v = String(Math.max(0, (Number(numberVal) || 0) - 1));
+                  setNumberVal(v);
+                }}
+                className="min-h-[56px] min-w-[44px] sm:min-w-[50px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
+              >
+                -1
+              </button>
+              <input
+                type="number"
+                min={0}
+                max={maxNum}
+                value={numberVal}
+                onChange={(e) => setNumberVal(e.target.value)}
+                className="min-h-[56px] min-w-0 flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3 text-center text-2xl font-bold text-[var(--text)] tabular-nums focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const v = String(Math.min(maxNum, (Number(numberVal) || 0) + 1));
+                  setNumberVal(v);
+                }}
+                className="min-h-[56px] min-w-[44px] sm:min-w-[50px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
+              >
+                +1
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const v = String(Math.min(maxNum, (Number(numberVal) || 0) + 5));
+                  setNumberVal(v);
+                }}
+                className="min-h-[56px] min-w-[48px] sm:min-w-[54px] rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] text-base font-bold text-[var(--ys-ink)] transition hover:bg-[var(--ys-well)] cursor-pointer"
+              >
+                +5
+              </button>
+            </div>
+
+            {hasValidSelection && (
+              <button
+                type="button"
+                onClick={handleVoiceAnswer}
+                disabled={processingVoice}
+                className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] border px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 cursor-pointer ${
+                  listening
+                    ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)] shadow-[var(--ghost-glow)]'
+                    : 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)] hover:border-[var(--ghost)]'
+                }`}
+              >
+                {listening ? (
+                  <Square className="h-4 w-4 animate-pulse stroke-[2]" />
+                ) : (
+                  <Mic className="h-4 w-4 stroke-[1.85]" />
+                )}
+                <span>
+                  {processingVoice
+                    ? t.voice.processingVoice
+                    : listening
+                      ? t.voice.stopListening
+                      : t.interview.tapMic}
+                </span>
+              </button>
+            )}
           </div>
         )}
 
@@ -861,16 +877,13 @@ export const InterviewScreen: React.FC<{
             {enumValues.map((val) => {
               const key = String(val);
               const optLabel = fieldText?.options?.[key] ?? key.replace(/_/g, ' ');
-              const active = draftChoice === val;
+              const active = effectiveValue === val;
               return (
                 <button
                   key={key}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => {
-                    setDraftChoice(val);
-                    setDetectedFields((prev) => ({ ...prev, [fieldId]: val }));
-                  }}
+                  onClick={() => handleToggleChoice(val)}
                   className={`flex min-h-[56px] items-center justify-between gap-2 rounded-[14px] border px-4 py-3 text-left text-base font-semibold transition active:scale-[0.98] cursor-pointer ${
                     active
                       ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
@@ -885,21 +898,34 @@ export const InterviewScreen: React.FC<{
           </div>
         )}
 
-        {/* Bottom Thumb Zone: One Big Marigold Primary Action + Quiet Secondary Links */}
+        {/* Bottom Thumb Zone: One Big Primary Action + Quiet Secondary Links */}
         <div className="pt-3 border-t border-dashed border-[var(--ys-green-ink)]/25 space-y-3">
           <Button
             variant="primary"
             size="lg"
             fullWidth
+            disabled={!hasValidSelection && processingVoice}
             onClick={() => void handlePrimaryCommit()}
-            leftIcon={!hasValidSelection ? <Mic className="h-5 w-5 stroke-[2]" /> : undefined}
+            leftIcon={
+              !hasValidSelection ? (
+                listening ? (
+                  <Square className="h-4 w-4 animate-pulse stroke-[2]" />
+                ) : (
+                  <Mic className="h-5 w-5 stroke-[2]" />
+                )
+              ) : undefined
+            }
             rightIcon={hasValidSelection ? <ArrowRight className="h-5 w-5 stroke-[2]" /> : undefined}
           >
             {hasValidSelection
               ? remainingCount <= 1
                 ? t.interview.finish
                 : t.interview.next
-              : t.interview.tapMic}
+              : processingVoice
+                ? t.voice.processingVoice
+                : listening
+                  ? t.voice.stopListening
+                  : t.interview.tapMic}
           </Button>
 
           <div className="flex flex-wrap items-center justify-between gap-2">

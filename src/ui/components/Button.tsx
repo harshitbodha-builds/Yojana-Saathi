@@ -13,15 +13,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--ys-marigold)] text-[var(--ys-marigold-ink)] border border-[#C9890C] hover:bg-[var(--ys-marigold-hover)] shadow-[var(--ys-shadow-flat)]',
+    'bg-[var(--ghost)] text-[var(--on-ghost)] border border-[var(--ghost)] hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)] focus-visible:shadow-[var(--focus-halo)]',
   secondary:
-    'bg-[var(--ys-surface)] text-[var(--ys-green-ink)] border border-[var(--ys-green-ink)] hover:bg-[var(--ys-sage)] shadow-[var(--ys-shadow-flat)]',
+    'bg-transparent text-[var(--ghost)] border border-[var(--ghost)] hover:bg-[var(--ghost-dim)] focus-visible:shadow-[var(--focus-halo)]',
   green:
-    'bg-[var(--ys-green)] text-white border border-[var(--ys-green-hover)] hover:bg-[var(--ys-green-hover)] shadow-[var(--ys-shadow-flat)]',
+    'bg-[var(--ghost)] text-[var(--on-ghost)] border border-[var(--ghost)] hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)] focus-visible:shadow-[var(--focus-halo)]',
   ghost:
-    'bg-transparent text-[var(--ys-ink)] border border-transparent hover:bg-[var(--ys-well)]',
+    'bg-transparent text-[var(--text-muted)] border border-transparent hover:text-[var(--text)] hover:bg-[var(--surface-2)] focus-visible:shadow-[var(--focus-halo)]',
   danger:
-    'bg-[var(--ys-vermilion-soft)] text-[var(--ys-vermilion-ink)] border border-[var(--ys-vermilion-border)] hover:opacity-90',
+    'bg-[var(--danger-dim)] text-[var(--danger)] border border-[var(--danger-border)] hover:opacity-90 focus-visible:shadow-[var(--focus-halo)]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

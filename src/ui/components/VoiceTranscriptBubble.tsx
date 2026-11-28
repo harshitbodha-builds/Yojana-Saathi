@@ -160,7 +160,7 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
       {!isOnline && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-[14px] border border-[var(--ys-sage-border)] bg-[var(--ys-sage)]/65 px-3.5 py-2.5 text-xs sm:text-sm text-[var(--ys-green-ink)]"
+          className="flex items-start gap-2.5 rounded-[14px] border border-[var(--warning-border)] bg-[var(--warning-dim)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--warning)]"
         >
           <WifiOff className="h-4 w-4 mt-0.5 shrink-0 stroke-[1.85]" />
           <span>
@@ -170,14 +170,14 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
       )}
 
       {showBubble && (
-        <div className="relative rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-4 sm:p-5 shadow-[var(--ys-shadow-card)] space-y-3.5 ys-fade-up">
+        <div className="relative rounded-[20px] border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 space-y-3.5 ys-fade-up">
           {/* Status header row inside speech bubble */}
           <div className="flex items-center justify-between gap-2 text-xs font-semibold">
             {state === 'listening' && (
-              <span className="inline-flex items-center gap-2 text-[var(--ys-vermilion-ink)]">
+              <span className="inline-flex items-center gap-2 text-[var(--ghost)]">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--ys-vermilion)] opacity-65" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--ys-vermilion)]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--ghost)] opacity-65" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--ghost)]" />
                 </span>
                 <Mic className="h-3.5 w-3.5 stroke-[2]" />
                 <span>{listeningText ?? t.home.listening}</span>
@@ -185,28 +185,28 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
             )}
 
             {state === 'processing' && (
-              <span className="inline-flex items-center gap-2 text-[var(--ys-green-ink)]">
+              <span className="inline-flex items-center gap-2 text-[var(--ghost)]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin stroke-[2]" />
                 <span>{processingText ?? t.voice.processingVoice}</span>
               </span>
             )}
 
             {state === 'error' && (
-              <span className="inline-flex items-center gap-2 text-[var(--ys-vermilion-ink)]">
+              <span className="inline-flex items-center gap-2 text-[var(--danger)]">
                 <AlertCircle className="h-4 w-4 shrink-0 stroke-[2]" />
                 <span>{errorMessage || t.interview.sayAgain}</span>
               </span>
             )}
 
             {state === 'idle' && transcript && (
-              <span className="text-[var(--ys-muted)]">{t.interview.confirmHeard}</span>
+              <span className="text-[var(--text-muted)]">{t.interview.confirmHeard}</span>
             )}
           </div>
 
           {/* Large readable speech bubble text */}
           {(transcript || state === 'listening') && (
-            <div className="rounded-[16px] border border-dashed border-[var(--ys-green-ink)]/30 bg-[var(--ys-paper)] px-4 py-3.5">
-              <p className="font-serif text-lg sm:text-xl leading-relaxed text-[var(--ys-ink)]">
+            <div className="rounded-[16px] border border-dashed border-[var(--ghost-border)] bg-[var(--bg)] px-4 py-3.5">
+              <p className="font-serif text-lg sm:text-xl leading-relaxed text-[var(--text)]">
                 {transcript ? `“${transcript}”` : '…'}
               </p>
             </div>
@@ -214,7 +214,7 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
 
           {/* Friendly error box when no transcript */}
           {state === 'error' && !transcript && errorMessage && (
-            <div className="rounded-[14px] border border-[var(--ys-marigold-border)] bg-[var(--ys-marigold-soft)] px-4 py-3 text-sm text-[var(--ys-amber-ink)]">
+            <div className="rounded-[14px] border border-[var(--danger-border)] bg-[var(--danger-dim)] px-4 py-3 text-sm text-[var(--danger)]">
               {errorMessage}
             </div>
           )}
@@ -239,8 +239,8 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
                       aria-expanded={isEditing}
                       className={`inline-flex min-h-[42px] items-center gap-2 rounded-[14px] border px-3 py-1.5 text-sm transition cursor-pointer ${
                         isEditing
-                          ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
-                          : 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)]/75 text-[var(--ys-ink)] hover:bg-[var(--ys-sage)]'
+                          ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                          : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--ghost-border)]'
                       }`}
                     >
                       <span className="font-medium opacity-85">{label}:</span>
@@ -309,7 +309,7 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
                           type="text"
                           value={draftText}
                           onChange={(e) => setDraftText(e.target.value)}
-                          className="min-h-[44px] flex-1 rounded-[12px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-3 text-sm text-[var(--ys-ink)] focus:border-[var(--ys-green)] focus:outline-none"
+                          className="min-h-[44px] flex-1 rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-3 text-sm text-[var(--text)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -319,7 +319,7 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
                             }
                             setEditingFieldId(null);
                           }}
-                          className="min-h-[44px] rounded-[12px] bg-[var(--ys-green)] px-4 text-sm font-semibold text-white"
+                          className="min-h-[44px] rounded-[12px] bg-[var(--ghost)] px-4 text-sm font-semibold text-[var(--on-ghost)]"
                         >
                           <Check className="h-4 w-4" />
                         </button>
@@ -384,7 +384,7 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
                         type="number"
                         value={draftNumber}
                         onChange={(e) => setDraftNumber(e.target.value)}
-                        className="min-h-[44px] flex-1 rounded-[12px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-3 text-center text-base font-bold tabular-nums focus:border-[var(--ys-green)] focus:outline-none"
+                        className="min-h-[44px] flex-1 rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-3 text-center text-base font-bold text-[var(--text)] tabular-nums focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
                       />
                       <button
                         type="button"
@@ -402,7 +402,7 @@ export const VoiceTranscriptBubble: React.FC<VoiceTranscriptBubbleProps> = ({
                           if (!Number.isNaN(num)) onEditField(editingFieldId, num);
                           setEditingFieldId(null);
                         }}
-                        className="min-h-[44px] rounded-[12px] bg-[var(--ys-green)] px-4 text-sm font-semibold text-white"
+                        className="min-h-[44px] rounded-[12px] bg-[var(--ghost)] px-4 text-sm font-semibold text-[var(--on-ghost)]"
                       >
                         <Check className="h-4 w-4" />
                       </button>

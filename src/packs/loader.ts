@@ -28,14 +28,35 @@ export function getBundledPacks(): SchemePack[] {
   return [BUNDLED_PACKS.CENTRAL, BUNDLED_PACKS.WB, BUNDLED_PACKS.AS];
 }
 
-export async function loadAllPacksWithOfflineCache(onlineSync = true): Promise<{
+function compareSemver(a: string, b: string): number {
+  const pa = a.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const pb = b.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+export async function loadAllPacksWithOfflineCache(
+  onlineSync = true,
+  forceRefresh = false
+): Promise<{
   packs: SchemePack[];
   schemes: Scheme[];
-  source: 'network' | 'cache' | 'bundled';
+  source: 'remote' | 'synced-local' | 'network' | 'cache' | 'bundled';
 }> {
   const states: Array<'CENTRAL' | StateCode> = ['CENTRAL', 'WB', 'AS'];
   const packs: SchemePack[] = [];
-  let source: 'network' | 'cache' | 'bundled' = 'bundled';
+  let source: 'remote' | 'synced-local' | 'network' | 'cache' | 'bundled' = 'bundled';
+
+  if (forceRefresh && onlineSync && typeof navigator !== 'undefined' && navigator.onLine) {
+    try {
+      await fetch('/api/packs/refresh', { method: 'POST' });
+    } catch {
+      // Ignore refresh failure when offline or server unreachable
+    }
+  }
 
   for (const stateKey of states) {
     const bundled = BUNDLED_PACKS[stateKey];
@@ -43,26 +64,40 @@ export async function loadAllPacksWithOfflineCache(onlineSync = true): Promise<{
 
     try {
       const cached = await getCachedPack(bundled.packId);
-      if (cached && cached.version === bundled.version) {
+      const cachedIsCurrentOrNewer =
+        cached &&
+        (compareSemver(cached.version, bundled.version) > 0 ||
+          (compareSemver(cached.version, bundled.version) === 0 &&
+            (cached.updatedAt || '') >= (bundled.updatedAt || '')));
+
+      if (cached && cachedIsCurrentOrNewer) {
         resolvedPack = cached;
-        source = 'cache';
+        if (source === 'bundled') source = 'cache';
       } else {
         await saveCachedPack(bundled);
       }
 
       if (onlineSync && typeof navigator !== 'undefined' && navigator.onLine) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2500);
+        const timer = setTimeout(() => controller.abort(), 4500);
         try {
           const resp = await fetch(`/api/packs/${stateKey.toLowerCase()}/latest`, {
             signal: controller.signal,
+            cache: forceRefresh ? 'no-store' : 'default',
           });
           if (resp.ok) {
             const networkPack = (await resp.json()) as SchemePack;
             if (networkPack && Array.isArray(networkPack.schemes)) {
               resolvedPack = networkPack;
               await saveCachedPack(networkPack);
-              source = 'network';
+              const headerOrigin = resp.headers.get('X-Pack-Source');
+              if (headerOrigin === 'remote') {
+                source = 'remote';
+              } else if (headerOrigin === 'synced-local' && source !== 'remote') {
+                source = 'synced-local';
+              } else if (source !== 'remote' && source !== 'synced-local') {
+                source = 'network';
+              }
             }
           }
         } catch {

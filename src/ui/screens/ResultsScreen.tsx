@@ -445,6 +445,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
         departmentTag={deptTag}
         benefitHeadline={benefitLine}
         urgentDeadlineLabel={urgentDeadlineLabel}
+        urgentDeadlineCritical={urgentDays !== null && urgentDays < 3}
         featuredBadgeLabel={variant === 'featured' ? t.results.topMatchLabel : undefined}
         docsLabel={docsLabel}
         extraContent={extraContent}
@@ -511,10 +512,10 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
               type="button"
               disabled={!speechEnabled}
               onClick={handleReadTop3}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--ys-radius-control)] px-4 py-2 text-sm font-semibold transition whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--ys-radius-control)] border px-4 py-2 text-sm font-semibold transition whitespace-nowrap shrink-0 disabled:opacity-50 cursor-pointer ${
                 reading
-                  ? 'bg-[var(--ys-vermilion)] text-white hover:bg-[#AA2D21]'
-                  : 'bg-[var(--ys-green)] text-white hover:bg-[var(--ys-green-hover)]'
+                  ? 'border-[var(--ghost)] bg-[var(--ghost-dim)] text-[var(--ghost)] shadow-[var(--focus-halo)]'
+                  : 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)] hover:bg-[var(--ghost-strong)] hover:border-[var(--ghost-strong)]'
               }`}
             >
               {!speechEnabled ? (
@@ -593,11 +594,11 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
       {/* Scam warning & disclaimer */}
       <ScamWarningBanner lang={lang} />
 
-      {/* Sticky Category Filter Chips Directly Below the Top App Bar */}
+      {/* Category Filter Chips (scrolls with page content) */}
       <div
         role="region"
         aria-label="Scheme categories"
-        className="sticky top-[54px] md:top-[60px] z-20 -mx-4 px-4 py-2.5 bg-[var(--ys-paper)]/95 backdrop-blur-xs border-y border-[var(--ys-border)]/80"
+        className="-mx-4 px-4 py-2.5 bg-[var(--bg)] border-y border-[var(--border)]"
       >
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap">
           {filterChips.map((chip) => (

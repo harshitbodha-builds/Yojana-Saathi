@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { CheckSquare, FileSearch, FileText, Square, Unlock, Users } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, FileSearch, FileText, Unlock, Users } from 'lucide-react';
 import { documentGap, evaluateProfileAgainstPack } from '../../engine/rulesEngine';
 import type { CitizenProfile, LanguageCode, Scheme, SchemeEvaluation } from '../../engine/types';
 import { getDict, pickLocalized } from '../../i18n';
@@ -35,6 +35,13 @@ export const DocumentWalletScreen: React.FC<DocumentWalletScreenProps> = ({
   const [householdMode, setHouseholdMode] = useState(false);
   const [ocrText, setOcrText] = useState('');
   const [ocrDetected, setOcrDetected] = useState<string[]>([]);
+  const [stampingDocId, setStampingDocId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!stampingDocId) return;
+    const timer = window.setTimeout(() => setStampingDocId(null), 320);
+    return () => window.clearTimeout(timer);
+  }, [stampingDocId]);
 
   const heldSet = new Set(activeProfile.documents_held ?? []);
 
@@ -189,8 +196,8 @@ export const DocumentWalletScreen: React.FC<DocumentWalletScreenProps> = ({
       )}
 
       {/* Interactive Document Wallet Checklist */}
-      <section className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 sm:p-6 shadow-[var(--ys-shadow-flat)] space-y-4">
-        <h2 className="font-serif text-lg sm:text-xl font-semibold text-[var(--ys-ink)]">
+      <section className="rounded-[20px] border border-[var(--border)] bg-[var(--surface-1)] p-5 sm:p-6 space-y-4">
+        <h2 className="font-serif text-lg sm:text-xl font-semibold text-[var(--text)]">
           {t.docs.haveSection}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -202,26 +209,34 @@ export const DocumentWalletScreen: React.FC<DocumentWalletScreenProps> = ({
                 key={doc.id}
                 type="button"
                 aria-pressed={held}
-                onClick={() => onToggleDocument(doc.id)}
+                onClick={() => {
+                  if (!held) setStampingDocId(doc.id);
+                  onToggleDocument(doc.id);
+                }}
                 className={`flex min-h-[56px] items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-left transition cursor-pointer ${
                   held
-                    ? 'border-[var(--ys-green-ink)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
-                    : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
+                    ? 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)]'
+                    : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--ghost-border)]'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <FileText
                     className={`h-5 w-5 shrink-0 ${
-                      held ? 'text-[var(--ys-green-ink)]' : 'text-[var(--ys-muted)]'
+                      held ? 'text-[var(--ghost)]' : 'text-[var(--text-muted)]'
                     }`}
                   />
                   <span className="text-sm font-semibold leading-snug break-words">{label}</span>
                 </div>
-                {held ? (
-                  <CheckSquare className="h-5 w-5 shrink-0 text-[var(--ys-green-ink)]" />
-                ) : (
-                  <Square className="h-5 w-5 shrink-0 text-[var(--ys-muted)]" />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] border-2 transition ${
+                    held
+                      ? 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]'
+                      : 'border-[var(--border)] bg-transparent'
+                  } ${stampingDocId === doc.id ? 'ys-stamp-tick' : ''}`}
+                >
+                  {held && <Check className="h-3.5 w-3.5 stroke-[2.75]" />}
+                </span>
               </button>
             );
           })}
@@ -242,7 +257,7 @@ export const DocumentWalletScreen: React.FC<DocumentWalletScreenProps> = ({
               value={ocrText}
               onChange={(e) => setOcrText(e.target.value)}
               placeholder="e.g. Ration Card, Aadhaar, SBI Passbook"
-              className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+              className="min-h-[48px] flex-1 rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--ghost)] focus:shadow-[var(--focus-halo)] focus:outline-none"
             />
             <Button
               variant="green"

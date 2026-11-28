@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "sync:schemes": "tsx scripts/sync-schemes.ts",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },

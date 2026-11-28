@@ -20,23 +20,23 @@ const TONE_MAP: Record<
   { container: string; icon: React.ReactNode }
 > = {
   eligible: {
-    container: 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]',
+    container: 'border-[var(--ghost)] bg-[var(--ghost)] text-[var(--on-ghost)]',
     icon: <CheckCircle2 className="h-3.5 w-3.5 shrink-0 stroke-[2]" aria-hidden="true" />,
   },
   ready: {
-    container: 'border-[var(--ys-sage-border)] bg-[var(--ys-sage)] text-[var(--ys-green-ink)]',
+    container: 'border-[var(--ghost-border)] bg-[var(--ghost-dim)] text-[var(--ghost)]',
     icon: <FileCheck2 className="h-3.5 w-3.5 shrink-0 stroke-[2]" aria-hidden="true" />,
   },
   maybe: {
-    container: 'border-[var(--ys-marigold-border)] bg-[var(--ys-marigold-soft)] text-[var(--ys-amber-ink)]',
+    container: 'border-[var(--text-muted)] bg-transparent text-[var(--text-muted)]',
     icon: <HelpCircle className="h-3.5 w-3.5 shrink-0 stroke-[2]" aria-hidden="true" />,
   },
   warning: {
-    container: 'border-[var(--ys-vermilion-border)] bg-[var(--ys-vermilion-soft)] text-[var(--ys-vermilion-ink)]',
+    container: 'border-[var(--danger-border)] bg-[var(--danger-dim)] text-[var(--danger)]',
     icon: <AlertCircle className="h-3.5 w-3.5 shrink-0 stroke-[2]" aria-hidden="true" />,
   },
   not_eligible: {
-    container: 'border-[var(--ys-border)] bg-[var(--ys-well)] text-[var(--ys-muted)]',
+    container: 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)]',
     icon: <MinusCircle className="h-3.5 w-3.5 shrink-0 stroke-[2]" aria-hidden="true" />,
   },
 };
