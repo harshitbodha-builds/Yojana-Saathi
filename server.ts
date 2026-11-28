@@ -1,6 +1,6 @@
 import 'dotenv/config';
-import fs from 'node:fs';
 import http from 'node:http';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type Request, type Response } from 'express';
@@ -114,28 +114,22 @@ interface PackBundle {
   AS: { version: string; schemes: unknown[] };
 }
 
-function resolvePackFile(filename: string): string {
-  const fromDir = path.resolve(__dirname, 'src', 'packs', filename);
-  if (fs.existsSync(fromDir)) return fromDir;
-  return path.resolve(process.cwd(), 'src', 'packs', filename);
-}
+const require = createRequire(import.meta.url);
 
 function loadSamplePacks(): PackBundle {
-  const packPath = resolvePackFile('sample_packs.json');
-  const raw = fs.readFileSync(packPath, 'utf-8');
-  return JSON.parse(raw) as PackBundle;
+  return require('./src/packs/sample_packs.json') as PackBundle;
 }
 
 function loadFieldsCatalog(): Array<{ id: string; type: string; values?: Array<string | number> }> {
-  const fieldsPath = resolvePackFile('fields.json');
-  const raw = fs.readFileSync(fieldsPath, 'utf-8');
-  return JSON.parse(raw) as Array<{ id: string; type: string; values?: Array<string | number> }>;
+  return require('./src/packs/fields.json') as Array<{
+    id: string;
+    type: string;
+    values?: Array<string | number>;
+  }>;
 }
 
 function loadOfficesSample(): unknown[] {
-  const officesPath = resolvePackFile('offices_sample.json');
-  const raw = fs.readFileSync(officesPath, 'utf-8');
-  return JSON.parse(raw) as unknown[];
+  return require('./src/packs/offices_sample.json') as unknown[];
 }
 
 export function createApiApp(): express.Express {
