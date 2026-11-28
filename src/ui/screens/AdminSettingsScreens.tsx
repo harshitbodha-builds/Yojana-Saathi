@@ -18,6 +18,8 @@ import type {
 } from '../../engine/types';
 import { getDict, pickLocalized } from '../../i18n';
 import { exportAllUserData } from '../../storage/db';
+import { Button } from '../components/Button';
+import { SectionHeader } from '../components/SectionHeader';
 
 interface AdminScreenProps {
   lang: LanguageCode;
@@ -89,82 +91,81 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ lang, schemes, onSaveS
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl text-balance">{t.admin.title}</h1>
-        <p className="mt-1 text-sm text-stone-600">{t.admin.subtitle}</p>
-      </div>
+      <SectionHeader as="h1" title={t.admin.title} subtitle={t.admin.subtitle} />
 
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-4 rounded-2xl border border-[#E3DDD1] bg-white divide-y divide-[#EAE4D9] max-h-[540px] overflow-y-auto">
+        <div className="lg:col-span-4 rounded-[18px] border border-[var(--ys-border)] bg-[var(--ys-surface)] divide-y divide-[var(--ys-border)] max-h-[540px] overflow-y-auto">
           {schemes.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => handleSelectScheme(s.id)}
-              className={`w-full px-4 py-3 text-left transition ${
-                s.id === selected?.id ? 'bg-[#EAF3EF] text-[#0A3528]' : 'hover:bg-[#FAF8F4]'
+              className={`w-full px-4 py-3 text-left transition cursor-pointer ${
+                s.id === selected?.id
+                  ? 'bg-[var(--ys-sage)] text-[var(--ys-green-ink)]'
+                  : 'hover:bg-[var(--ys-well)]'
               }`}
             >
-              <div className="text-xs text-stone-500">
+              <div className="text-xs text-[var(--ys-muted)] tabular-nums">
                 {s.level === 'central' ? 'Central' : s.state} · {s.status} · v{s.version}
               </div>
-              <div className="text-sm font-bold text-stone-900">{pickLocalized(s.name, lang)}</div>
+              <div className="text-sm font-semibold text-[var(--ys-ink)]">
+                {pickLocalized(s.name, lang)}
+              </div>
             </button>
           ))}
         </div>
 
-        <div className="lg:col-span-8 rounded-3xl border border-[#E3DDD1] bg-white p-6 shadow-sm space-y-4">
+        <div className="lg:col-span-8 rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 sm:p-6 shadow-[var(--ys-shadow-flat)] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-stone-500">
-              {t.admin.statusLabel}: <strong>{selected?.status}</strong> · {t.admin.versionLabel}: <strong>{selected?.version}</strong>
+            <div className="text-xs text-[var(--ys-muted)]">
+              {t.admin.statusLabel}: <strong className="text-[var(--ys-ink)]">{selected?.status}</strong> ·{' '}
+              {t.admin.versionLabel}: <strong className="text-[var(--ys-ink)]">{selected?.version}</strong>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="sm"
                 onClick={handleRunTests}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D8D1C4] bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
+                leftIcon={<Play className="h-3.5 w-3.5" />}
               >
-                <Play className="h-3.5 w-3.5 text-[#0F4C3A]" />
-                <span>{t.admin.runTests}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSave(false)}
-                className="min-h-[40px] rounded-xl bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-stone-800"
-              >
+                {t.admin.runTests}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => handleSave(false)}>
                 {t.admin.saveScheme}
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="green"
+                size="sm"
                 onClick={() => handleSave(true)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F4C3A] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0A382A]"
+                leftIcon={<ShieldCheck className="h-3.5 w-3.5" />}
               >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>{t.admin.markVerified}</span>
-              </button>
+                {t.admin.markVerified}
+              </Button>
             </div>
           </div>
 
           {statusMessage && (
-            <div className="rounded-xl border border-[#C5DDD3] bg-[#EAF3EF] px-4 py-2 text-xs font-semibold text-[#0A3528]">
+            <div className="rounded-[14px] border border-[var(--ys-sage-border)] bg-[var(--ys-sage)] px-4 py-2 text-xs font-semibold text-[var(--ys-green-ink)]">
               {statusMessage}
             </div>
           )}
 
           {testResults.length > 0 && (
-            <div className="rounded-2xl border border-[#E3DDD1] bg-[#F8F6F2] p-3 text-xs space-y-1.5">
-              <div className="font-bold text-stone-900 tabular-nums">
+            <div className="rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-paper)] p-3 text-xs space-y-1.5">
+              <div className="font-bold text-[var(--ys-ink)] tabular-nums">
                 {passedCount} {t.admin.testsPassed} · {failedCount} {t.admin.testsFailed}
               </div>
               {testResults.map((r) => (
-                <div key={r.index} className="flex items-center gap-2">
+                <div key={r.index} className="flex items-center gap-2 text-[var(--ys-ink)]">
                   {r.passed ? (
-                    <CheckCircle2 className="h-4 w-4 text-[#0F4C3A]" />
+                    <CheckCircle2 className="h-4 w-4 text-[var(--ys-green-ink)]" />
                   ) : (
-                    <XCircle className="h-4 w-4 text-[#9F1239]" />
+                    <XCircle className="h-4 w-4 text-[var(--ys-vermilion-ink)]" />
                   )}
                   <span>
-                    Test #{r.index + 1}: expected <strong>{r.expected}</strong>, got <strong>{r.actual}</strong>
+                    Test #{r.index + 1}: expected <strong>{r.expected}</strong>, got{' '}
+                    <strong>{r.actual}</strong>
                   </span>
                 </div>
               ))}
@@ -176,7 +177,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ lang, schemes, onSaveS
             onChange={(e) => setJsonDraft(e.target.value)}
             rows={18}
             spellCheck={false}
-            className="w-full rounded-2xl border border-[#D8D1C4] bg-[#F8F6F2] p-4 font-mono text-xs text-stone-900 focus:border-[#0F4C3A] focus:bg-white focus:outline-none"
+            className="w-full rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-paper)] p-4 font-mono text-xs text-[var(--ys-ink)] focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
           />
         </div>
       </div>
@@ -219,25 +220,24 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8 space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl text-balance">{t.settings.title}</h1>
-        <p className="mt-1 text-xs font-medium text-[#0F4C3A]">{t.settings.privacyNote}</p>
-      </div>
+      <SectionHeader as="h1" title={t.settings.title} subtitle={t.settings.privacyNote} />
 
-      <div className="rounded-3xl border border-[#E3DDD1] bg-white p-6 shadow-sm space-y-6">
+      <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 sm:p-6 shadow-[var(--ys-shadow-flat)] space-y-6">
         {/* Language */}
         <div className="space-y-2">
-          <label className="block text-sm font-bold text-stone-900">{t.settings.languageLabel}</label>
+          <label className="block text-sm font-semibold text-[var(--ys-ink)]">
+            {t.settings.languageLabel}
+          </label>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {(['bn', 'as', 'hi', 'ne', 'en'] as LanguageCode[]).map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => onUpdateSettings({ language: code })}
-                className={`min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold transition ${
+                className={`min-h-[44px] rounded-[12px] border px-3 py-2 text-sm font-semibold transition cursor-pointer ${
                   settings.language === code
-                    ? 'border-[#0F4C3A] bg-[#0F4C3A] text-white'
-                    : 'border-[#D8D1C4] bg-white text-stone-800 hover:bg-[#FAF8F4]'
+                    ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
+                    : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
                 }`}
               >
                 {code === 'bn'
@@ -256,17 +256,19 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         {/* Font Scale */}
         <div className="space-y-2">
-          <label className="block text-sm font-bold text-stone-900">{t.settings.fontScaleLabel}</label>
+          <label className="block text-sm font-semibold text-[var(--ys-ink)]">
+            {t.settings.fontScaleLabel}
+          </label>
           <div className="grid grid-cols-3 gap-2">
             {(['normal', 'large', 'xl'] as FontScale[]).map((scale) => (
               <button
                 key={scale}
                 type="button"
                 onClick={() => onUpdateSettings({ font_scale: scale })}
-                className={`min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold transition ${
+                className={`min-h-[44px] rounded-[12px] border px-3 py-2 text-sm font-semibold transition cursor-pointer ${
                   settings.font_scale === scale
-                    ? 'border-[#0F4C3A] bg-[#0F4C3A] text-white'
-                    : 'border-[#D8D1C4] bg-white text-stone-800 hover:bg-[#FAF8F4]'
+                    ? 'border-[var(--ys-green)] bg-[var(--ys-green)] text-white'
+                    : 'border-[var(--ys-border)] bg-[var(--ys-paper)] text-[var(--ys-ink)] hover:bg-[var(--ys-well)]'
                 }`}
               >
                 {t.settings.fontScales[scale]}
@@ -276,14 +278,16 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
 
         {/* Toggles */}
-        <div className="divide-y divide-[#EAE4D9]">
+        <div className="divide-y divide-[var(--ys-border)]">
           <label className="flex min-h-[52px] items-center justify-between gap-4 py-3 cursor-pointer">
-            <span className="text-sm font-semibold text-stone-800">{t.settings.speechEnabledLabel}</span>
+            <span className="text-sm font-semibold text-[var(--ys-ink)]">
+              {t.settings.speechEnabledLabel}
+            </span>
             <input
               type="checkbox"
               checked={settings.speech_enabled}
               onChange={(e) => onUpdateSettings({ speech_enabled: e.target.checked })}
-              className="h-5 w-5 rounded border-[#D8D1C4] text-[#0F4C3A] accent-[#0F4C3A]"
+              className="h-5 w-5 rounded border-[var(--ys-border)] text-[var(--ys-green)] accent-[var(--ys-green)]"
             />
           </label>
           <label
@@ -291,13 +295,15 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               settings.speech_enabled ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
             }`}
           >
-            <span className="text-sm font-semibold text-stone-800">{t.settings.slowSpeechLabel}</span>
+            <span className="text-sm font-semibold text-[var(--ys-ink)]">
+              {t.settings.slowSpeechLabel}
+            </span>
             <input
               type="checkbox"
               disabled={!settings.speech_enabled}
               checked={settings.slow_speech}
               onChange={(e) => onUpdateSettings({ slow_speech: e.target.checked })}
-              className="h-5 w-5 rounded border-[#D8D1C4] text-[#0F4C3A] accent-[#0F4C3A]"
+              className="h-5 w-5 rounded border-[var(--ys-border)] text-[var(--ys-green)] accent-[var(--ys-green)]"
             />
           </label>
           <label
@@ -305,122 +311,141 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               settings.speech_enabled ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
             }`}
           >
-            <span className="text-sm font-semibold text-stone-800">{t.settings.autoReadLabel}</span>
+            <span className="text-sm font-semibold text-[var(--ys-ink)]">
+              {t.settings.autoReadLabel}
+            </span>
             <input
               type="checkbox"
               disabled={!settings.speech_enabled}
               checked={Boolean(settings.auto_read_questions)}
               onChange={(e) => onUpdateSettings({ auto_read_questions: e.target.checked })}
-              className="h-5 w-5 rounded border-[#D8D1C4] text-[#0F4C3A] accent-[#0F4C3A]"
+              className="h-5 w-5 rounded border-[var(--ys-border)] text-[var(--ys-green)] accent-[var(--ys-green)]"
             />
           </label>
           <label className="flex min-h-[52px] items-center justify-between gap-4 py-3 cursor-pointer">
-            <span className="text-sm font-semibold text-stone-800">{t.settings.lowBandwidthLabel}</span>
+            <span className="text-sm font-semibold text-[var(--ys-ink)]">
+              {t.settings.lowBandwidthLabel}
+            </span>
             <input
               type="checkbox"
               checked={settings.low_bandwidth}
               onChange={(e) => onUpdateSettings({ low_bandwidth: e.target.checked })}
-              className="h-5 w-5 rounded border-[#D8D1C4] text-[#0F4C3A] accent-[#0F4C3A]"
+              className="h-5 w-5 rounded border-[var(--ys-border)] text-[var(--ys-green)] accent-[var(--ys-green)]"
             />
           </label>
         </div>
 
         {/* Clear current answers */}
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            size="md"
+            className="flex-1"
             onClick={async () => {
               await onClearSession();
               setClearedNote(true);
             }}
-            className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-sm font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
+            leftIcon={<Trash2 className="h-4 w-4" />}
           >
-            <Trash2 className="h-4 w-4 text-stone-600" />
-            <span>{t.settings.clearSession}</span>
-          </button>
-          <button
-            type="button"
+            {t.settings.clearSession}
+          </Button>
+          <Button
+            variant="danger"
+            size="md"
+            className="flex-1"
             onClick={() => setConfirmDelete(true)}
-            className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#C8848E] bg-[#FDF2F4] px-4 py-2 text-sm font-bold text-[#881337] transition hover:bg-[#FCE7EB]"
+            leftIcon={<Trash2 className="h-4 w-4" />}
           >
-            <Trash2 className="h-4 w-4" />
-            <span>{t.settings.deleteAll}</span>
-          </button>
+            {t.settings.deleteAll}
+          </Button>
         </div>
 
         {clearedNote && (
-          <p className="text-xs font-semibold text-[#0F4C3A]">{t.settings.clearSession} ✓</p>
+          <p className="text-xs font-semibold text-[var(--ys-green-ink)]">
+            {t.settings.clearSession} ✓
+          </p>
         )}
 
         {/* Helper & Advanced Options tucked neatly away */}
-        <details className="rounded-2xl border border-[#E3DDD1] bg-[#F8F6F2] p-4">
-          <summary className="cursor-pointer text-xs font-semibold text-stone-700">
+        <details className="rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-paper)] p-4">
+          <summary className="cursor-pointer text-xs font-semibold text-[var(--ys-ink)]">
             {t.settings.advancedTools}
           </summary>
           <div className="mt-4 space-y-4">
             <label className="flex min-h-[44px] items-center justify-between gap-4 cursor-pointer">
-              <span className="text-sm font-semibold text-stone-800">{t.settings.helperModeLabel}</span>
+              <span className="text-sm font-semibold text-[var(--ys-ink)]">
+                {t.settings.helperModeLabel}
+              </span>
               <input
                 type="checkbox"
                 checked={settings.helper_mode}
                 onChange={(e) => onUpdateSettings({ helper_mode: e.target.checked })}
-                className="h-5 w-5 rounded border-[#D8D1C4] text-[#0F4C3A] accent-[#0F4C3A]"
+                className="h-5 w-5 rounded border-[var(--ys-border)] text-[var(--ys-green)] accent-[var(--ys-green)]"
               />
             </label>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E3DDD1] bg-white p-3">
-              <div className="text-xs text-stone-600">
-                <div className="font-bold text-stone-900">{t.settings.packStatus}</div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-3">
+              <div className="text-xs text-[var(--ys-muted)]">
+                <div className="font-bold text-[var(--ys-ink)]">{t.settings.packStatus}</div>
                 <div>Source: {packSource}</div>
               </div>
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="sm"
                 disabled={refreshing}
                 onClick={async () => {
                   setRefreshing(true);
                   await onRefreshPacks();
                   setRefreshing(false);
                 }}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
+                leftIcon={<RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />}
               >
-                <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
-                <span>{t.settings.refreshPacks}</span>
-              </button>
+                {t.settings.refreshPacks}
+              </Button>
             </div>
 
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={handleExport}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
+              leftIcon={<Download className="h-4 w-4" />}
             >
-              <Download className="h-4 w-4" />
-              <span>{t.settings.exportData}</span>
-            </button>
+              {t.settings.exportData}
+            </Button>
           </div>
         </details>
       </div>
 
       {/* Delete confirmation modal */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-[#E3DDD1] bg-white p-6 shadow-xl space-y-4">
-            <h2 className="text-lg font-bold text-stone-900">{t.settings.deleteConfirmTitle}</h2>
-            <p className="text-sm text-stone-600">{t.settings.deleteConfirmBody}</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ys-backdrop)] p-4 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.settings.deleteConfirmTitle}
+            className="w-full max-w-md rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-6 shadow-[var(--ys-shadow-sheet)] space-y-4"
+          >
+            <h2 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+              {t.settings.deleteConfirmTitle}
+            </h2>
+            <p className="text-sm text-[var(--ys-muted)]">{t.settings.deleteConfirmBody}</p>
             <div className="flex gap-3">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="md"
+                className="flex-1"
                 onClick={() => setConfirmDelete(false)}
-                className="min-h-[44px] flex-1 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2 text-sm font-semibold text-stone-800 transition hover:bg-[#FAF8F4]"
               >
                 {t.settings.cancel}
-              </button>
+              </Button>
               <button
                 type="button"
                 onClick={async () => {
                   await onDeleteAllData();
                   setConfirmDelete(false);
                 }}
-                className="min-h-[44px] flex-1 rounded-xl bg-[#9F1239] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#881337]"
+                className="min-h-[48px] flex-1 rounded-[14px] bg-[var(--ys-vermilion)] px-4 py-2 text-sm font-bold text-white transition hover:opacity-90 cursor-pointer"
               >
                 {t.settings.confirmDeleteBtn}
               </button>

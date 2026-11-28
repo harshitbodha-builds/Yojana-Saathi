@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   Briefcase,
+  CheckCircle2,
   ClipboardList,
   FileCheck2,
+  IndianRupee,
   MapPin,
-  Mic,
-  MicOff,
   Pencil,
+  Smartphone,
   Sparkles,
   Users,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import type { CitizenProfile, LanguageCode, Scheme, SchemeEvaluation } from '../../engine/types';
 import { getDict } from '../../i18n';
 import {
@@ -21,8 +23,16 @@ import {
 } from '../../voice/speech';
 import { extractFieldsSmart } from '../../voice/fieldParser';
 import type { ConversationScreen } from '../../conversation/machine';
+import { Button } from '../components/Button';
+import { MicOrb } from '../components/MicOrb';
+import { SchemeTicket } from '../components/SchemeTicket';
+import { SectionHeader } from '../components/SectionHeader';
 import { SpeechToggleButton } from '../components/SpeechToggleButton';
 import { VoiceAnswerPanel } from '../components/VoiceAnswerPanel';
+import {
+  VoiceTranscriptBubble,
+  type VoiceBubbleState,
+} from '../components/VoiceTranscriptBubble';
 
 interface HomeScreenProps {
   lang: LanguageCode;
@@ -37,8 +47,62 @@ interface HomeScreenProps {
   onStartCheck: () => void;
   onReviewAnswers: () => void;
   onNavigate: (screen: ConversationScreen) => void;
+  onOpenScheme?: (schemeId: string) => void;
   onVoiceFieldsExtracted: (fields: Record<string, unknown>) => void;
   onApplyExtractedFields?: (fields: Record<string, unknown>) => Promise<void>;
+}
+
+const FEATURED_SCHEME_IDS_WB = [
+  'wb_lakshmir_bhandar',
+  'wb_swasthya_sathi',
+  'wb_kanyashree',
+  'as_orunodoi_3',
+  'central_ayushman_pmjay',
+  'central_pm_kisan',
+];
+
+const FEATURED_SCHEME_IDS_AS = [
+  'as_orunodoi_3',
+  'as_nijut_moina',
+  'central_ayushman_pmjay',
+  'wb_lakshmir_bhandar',
+  'wb_swasthya_sathi',
+  'central_pm_kisan',
+];
+
+function StepIllustration({ step }: { step: 1 | 2 | 3 }) {
+  if (step === 1) {
+    return (
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-14 w-14">
+        <circle cx="32" cy="32" r="28" fill="var(--ys-paper)" stroke="var(--ys-border)" strokeWidth="1.5" />
+        <rect x="26" y="16" width="12" height="20" rx="6" stroke="var(--ys-green-ink)" strokeWidth="1.75" />
+        <path d="M20 30C20 36.6 25.4 42 32 42C38.6 42 44 36.6 44 30" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinecap="round" />
+        <path d="M32 42V49M25 49H39" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinecap="round" />
+        <path d="M14 25C12.5 28 12.5 32 14 35M50 25C51.5 28 51.5 32 50 35" stroke="var(--ys-marigold)" strokeWidth="1.75" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (step === 2) {
+    return (
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-14 w-14">
+        <circle cx="32" cy="32" r="28" fill="var(--ys-paper)" stroke="var(--ys-border)" strokeWidth="1.5" />
+        <rect x="17" y="18" width="30" height="28" rx="4" stroke="var(--ys-green-ink)" strokeWidth="1.75" />
+        <path d="M17 28H47" stroke="var(--ys-green-ink)" strokeWidth="1.5" strokeDasharray="3 3" />
+        <path d="M24 36L29.5 41L40 31.5" stroke="var(--ys-green-ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="43" cy="23" r="2.2" fill="var(--ys-marigold)" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-14 w-14">
+      <circle cx="32" cy="32" r="28" fill="var(--ys-paper)" stroke="var(--ys-border)" strokeWidth="1.5" />
+      <path d="M21 16H36L43 23V47C43 48.1 42.1 49 41 49H21C19.9 49 19 48.1 19 47V18C19 16.9 19.9 16 21 16Z" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M36 16V23H43" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinejoin="round" />
+      <path d="M25 30H37M25 36H34" stroke="var(--ys-green-ink)" strokeWidth="1.75" strokeLinecap="round" />
+      <circle cx="38" cy="41" r="5" fill="var(--ys-marigold-soft)" stroke="var(--ys-marigold)" strokeWidth="1.75" />
+      <path d="M36.2 41L37.5 42.3L40 39.8" stroke="var(--ys-green-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
@@ -54,19 +118,48 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onStartCheck,
   onReviewAnswers,
   onNavigate,
+  onOpenScheme,
   onVoiceFieldsExtracted,
   onApplyExtractedFields,
 }) => {
   const t = getDict(lang);
+  const shouldReduceMotion = useReducedMotion();
   const [listening, setListening] = useState(false);
+  const [showTypeBox, setShowTypeBox] = useState(false);
   const [spokenText, setSpokenText] = useState('');
+  const [liveTranscript, setLiveTranscript] = useState('');
   const [voiceError, setVoiceError] = useState('');
   const [extracting, setExtracting] = useState(false);
+  const [detectedFields, setDetectedFields] = useState<Record<string, unknown>>({});
   const captureStopRef = React.useRef<(() => void) | null>(null);
   const voiceAvailable = isVoiceInputAvailable();
 
   const eligibleCount = evaluations.filter((e) => e.outcome === 'eligible').length;
   const maybeCount = evaluations.filter((e) => e.outcome === 'maybe').length;
+
+  const evaluationMap = useMemo(() => {
+    const map = new Map<string, SchemeEvaluation>();
+    for (const ev of evaluations) {
+      map.set(ev.scheme.id, ev);
+    }
+    return map;
+  }, [evaluations]);
+
+  const popularSchemes = useMemo(() => {
+    const preferredOrder =
+      activeProfile.state === 'AS' ? FEATURED_SCHEME_IDS_AS : FEATURED_SCHEME_IDS_WB;
+    const byId = new Map(schemes.map((s) => [s.id, s]));
+    const picked: Scheme[] = [];
+    for (const id of preferredOrder) {
+      const found = byId.get(id);
+      if (found) picked.push(found);
+    }
+    for (const s of schemes) {
+      if (picked.length >= 6) break;
+      if (!picked.some((p) => p.id === s.id)) picked.push(s);
+    }
+    return picked;
+  }, [schemes, activeProfile.state]);
 
   const hasSavedAnswers =
     activeProfile.age !== undefined ||
@@ -119,8 +212,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       return;
     }
     stopSpeaking();
+    setLiveTranscript('');
+    setDetectedFields({});
     setListening(true);
-    const capture = startVoiceCapture(lang);
+    const capture = startVoiceCapture(lang, {
+      onInterim: (interim) => setLiveTranscript(interim),
+    });
     captureStopRef.current = capture.stop;
     try {
       const res = await capture.promise;
@@ -133,14 +230,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         }
         return;
       }
+      setLiveTranscript(res.transcript);
       setSpokenText(res.transcript);
       setExtracting(true);
       const { fields } = await extractFieldsSmart(res.transcript, lang);
       setExtracting(false);
       if (Object.keys(fields).length > 0) {
-        onVoiceFieldsExtracted(fields);
+        setDetectedFields(fields);
       } else {
-        onStartCheck();
+        setVoiceError(t.interview.sayAgain);
       }
     } catch (err) {
       captureStopRef.current = null;
@@ -153,213 +251,358 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   const handleTextExtract = async () => {
     if (!spokenText.trim()) return;
+    setVoiceError('');
+    setLiveTranscript(spokenText.trim());
     setExtracting(true);
     const { fields } = await extractFieldsSmart(spokenText, lang);
     setExtracting(false);
     if (Object.keys(fields).length > 0) {
-      onVoiceFieldsExtracted(fields);
+      setDetectedFields(fields);
     } else {
       onStartCheck();
     }
   };
 
-  const baseTiles: Array<{
+  const voiceBubbleState: VoiceBubbleState = listening
+    ? 'listening'
+    : extracting
+      ? 'processing'
+      : voiceError
+        ? 'error'
+        : 'idle';
+
+  const revealMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 12 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.15 },
+        transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] as const },
+      };
+
+  const quickShortcuts: Array<{
     id: ConversationScreen;
     label: string;
     metric: string;
     icon: React.ReactNode;
-    accent: string;
   }> = [
     {
       id: 'results',
       label: t.home.tiles.schemes,
       metric: `${eligibleCount} · ${maybeCount}`,
-      icon: <ClipboardList className="h-6 w-6 text-[#0F4C3A]" />,
-      accent: 'bg-[#EAF3EF] border-[#C5DDD3]',
+      icon: <ClipboardList className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />,
     },
     {
       id: 'doc_gap',
       label: t.home.tiles.documents,
       metric: `${missingDocCount}`,
-      icon: <FileCheck2 className="h-6 w-6 text-[#925710]" />,
-      accent: 'bg-[#FBF5E8] border-[#E6D3AE]',
+      icon: <FileCheck2 className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />,
     },
     {
       id: 'where_to_go',
       label: t.home.tiles.offices,
       metric: activeProfile.state ?? 'WB / AS',
-      icon: <MapPin className="h-6 w-6 text-[#0F4C3A]" />,
-      accent: 'bg-[#EAF3EF] border-[#C5DDD3]',
+      icon: <MapPin className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />,
     },
     {
       id: 'cases',
       label: t.home.tiles.cases,
       metric: `${caseCount}`,
-      icon: <Briefcase className="h-6 w-6 text-stone-700" />,
-      accent: 'bg-[#EFECE4] border-[#DCD5C7]',
+      icon: <Briefcase className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />,
     },
+    ...(helperMode
+      ? [
+          {
+            id: 'family' as ConversationScreen,
+            label: t.home.tiles.family,
+            metric: activeProfile.name_or_nickname,
+            icon: <Users className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />,
+          },
+          {
+            id: 'helper' as ConversationScreen,
+            label: t.home.tiles.helper,
+            metric: 'CSC / ASHA',
+            icon: <Sparkles className="h-4 w-4 stroke-[1.75] text-[var(--ys-amber-ink)]" />,
+          },
+        ]
+      : []),
   ];
 
-  const tiles = helperMode
-    ? [
-        ...baseTiles,
-        {
-          id: 'family' as ConversationScreen,
-          label: t.home.tiles.family,
-          metric: activeProfile.name_or_nickname,
-          icon: <Users className="h-6 w-6 text-stone-700" />,
-          accent: 'bg-[#EFECE4] border-[#DCD5C7]',
-        },
-        {
-          id: 'helper' as ConversationScreen,
-          label: t.home.tiles.helper,
-          metric: 'CSC / ASHA',
-          icon: <Sparkles className="h-6 w-6 text-[#925710]" />,
-          accent: 'bg-[#FBF5E8] border-[#E6D3AE]',
-        },
-      ]
-    : baseTiles;
+  const getOutcomeLabel = (outcome: SchemeEvaluation['outcome']): string => {
+    if (outcome === 'eligible') return t.results.eligible;
+    if (outcome === 'maybe') return t.results.maybe;
+    return t.results.notEligible;
+  };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10 space-y-6">
-      {/* Primary Hero Card: Clear 3-Step Guide + Primary Check Action */}
-      <section className="grid gap-6 lg:grid-cols-12 items-stretch">
-        <div className="lg:col-span-7 rounded-3xl border border-[#E3DDD1] bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-4 text-xs font-medium text-stone-500">
-              <span>
-                {helperMode
-                  ? `${t.home.activeProfile}: ${activeProfile.name_or_nickname}`
-                  : t.app.name}
-              </span>
-              <SpeechToggleButton
-                speechId="home_hero"
-                text={`${t.home.heroTitle}. ${t.home.heroSub}`}
-                lang={lang}
-                slowSpeech={slowSpeech}
-                className="min-h-[40px] py-1.5 text-stone-700"
-              />
-            </div>
-
-            <h1 className="mt-4 text-2xl font-bold tracking-tight text-stone-900 sm:text-4xl text-balance leading-tight">
-              {t.home.heroTitle}
-            </h1>
-            <p className="mt-2 text-base text-stone-600 max-w-xl">
-              {t.home.heroSub}
-            </p>
-
-            {/* Simple 3-step guide so first-time citizens immediately know what happens */}
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-3 text-xs font-medium text-stone-700">
-              <div className="rounded-xl bg-[#F8F6F2] px-3.5 py-2.5 border border-[#E7E2D8]">
-                {t.home.step1}
-              </div>
-              <div className="rounded-xl bg-[#F8F6F2] px-3.5 py-2.5 border border-[#E7E2D8]">
-                {t.home.step2}
-              </div>
-              <div className="rounded-xl bg-[#F8F6F2] px-3.5 py-2.5 border border-[#E7E2D8]">
-                {t.home.step3}
-              </div>
-            </div>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10 space-y-10 sm:space-y-12">
+      {/* Editorial Left-Aligned Hero + MicOrb Focal Element */}
+      <section className="grid gap-8 lg:grid-cols-12 items-center">
+        {/* Left: Editorial headline, bilingual subtext, guided action */}
+        <div className="lg:col-span-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-semibold tracking-wide text-[var(--ys-green-ink)]">
+              {helperMode
+                ? `${t.home.activeProfile}: ${activeProfile.name_or_nickname}`
+                : `${t.home.trustRegion} · ${t.app.name}`}
+            </span>
+            <SpeechToggleButton
+              speechId="home_hero"
+              text={`${t.home.editorialTitle} ${t.home.editorialBilingualSub}`}
+              lang={lang}
+              slowSpeech={slowSpeech}
+              className="min-h-[40px] py-1.5"
+            />
           </div>
 
-          <div className="mt-6 space-y-4">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={onStartCheck}
-                className="flex min-h-[56px] flex-1 items-center justify-center gap-3 rounded-2xl bg-[#0F4C3A] px-6 py-4 text-base font-bold text-white shadow-sm transition hover:bg-[#0A382A] active:scale-[0.99]"
-              >
-                <span>{t.home.startInterview}</span>
-                <ArrowRight className="h-5 w-5" />
-              </button>
+          <h1 className="font-serif text-[1.85rem] sm:text-[2.6rem] font-semibold tracking-tight text-[var(--ys-ink)] leading-[1.15] max-w-2xl">
+            {t.home.editorialTitle}
+          </h1>
 
-              <button
-                type="button"
-                onClick={handleMicPress}
-                className={`flex min-h-[56px] items-center justify-center gap-2 rounded-2xl border px-6 py-4 text-base font-bold transition active:scale-[0.98] whitespace-nowrap shrink-0 ${
-                  listening
-                    ? 'border-[#9F1239] bg-[#9F1239] text-white'
-                    : 'border-[#B9D4CA] bg-[#EAF3EF] text-[#0A3528] hover:bg-[#DCECE5]'
-                }`}
-              >
-                {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
-                <span>{listening ? t.home.listening : t.home.micPrompt}</span>
-              </button>
-            </div>
+          <p className="text-base sm:text-lg text-[var(--ys-muted)] leading-relaxed max-w-xl">
+            {t.home.editorialBilingualSub}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={onStartCheck}
+              rightIcon={<ArrowRight className="h-4 w-4 stroke-[2]" />}
+            >
+              {t.home.startInterview}
+            </Button>
 
             {hasSavedAnswers && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="md"
                 onClick={onReviewAnswers}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#D8D1C4] bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 hover:bg-[#FAF8F4]"
+                leftIcon={<Pencil className="h-4 w-4 stroke-[1.75] text-[var(--ys-green-ink)]" />}
               >
-                <Pencil className="h-4 w-4 text-[#0F4C3A]" />
-                <span>{t.home.reviewAnswers}</span>
-              </button>
+                {t.home.reviewAnswers}
+              </Button>
             )}
+          </div>
 
-            {voiceError && (
-              <p className="rounded-xl bg-[#FBF5E8] border border-[#E6D3AE] px-4 py-2.5 text-sm text-[#5D3608]">
-                {voiceError}
-              </p>
-            )}
-
-            {/* Quick speech/text prefill box */}
-            <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-[#ECE7DD]">
-              <input
-                type="text"
-                value={spokenText}
-                onChange={(e) => setSpokenText(e.target.value)}
-                placeholder={t.home.quickSpeakPlaceholder}
-                className="min-h-[44px] flex-1 rounded-xl border border-[#D8D1C4] bg-[#F8F6F2] px-4 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#0F4C3A] focus:bg-white focus:outline-none"
-              />
+          {/* Compact single-level shortcut strip */}
+          <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {quickShortcuts.map((item) => (
               <button
+                key={item.id}
                 type="button"
-                disabled={!spokenText.trim() || extracting}
-                onClick={handleTextExtract}
-                className="min-h-[44px] rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:opacity-40 whitespace-nowrap shrink-0"
+                onClick={() => onNavigate(item.id)}
+                className="flex min-h-[56px] flex-col justify-between rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-surface)] px-3.5 py-2.5 text-left transition hover:border-[var(--ys-green-ink)]/45 hover:bg-[var(--ys-well)]/60 active:scale-[0.98] cursor-pointer"
               >
-                {extracting ? '…' : t.home.extractFields}
+                <div className="flex items-center justify-between gap-1.5">
+                  {item.icon}
+                  <span className="text-xs font-semibold text-[var(--ys-muted)] tabular-nums truncate max-w-[78px]">
+                    {item.metric}
+                  </span>
+                </div>
+                <span className="mt-1.5 text-xs font-semibold text-[var(--ys-ink)] truncate">
+                  {item.label}
+                </span>
               </button>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Column: Quick Navigation Tiles */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-          {tiles.map((tile) => (
-            <button
-              key={tile.id}
-              type="button"
-              onClick={() => onNavigate(tile.id)}
-              className="flex min-h-[112px] flex-col justify-between rounded-2xl border border-[#E3DDD1] bg-white p-4 text-left shadow-sm transition hover:border-[#A9C7BC] hover:bg-[#FCFBF8] active:scale-[0.98]"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${tile.accent}`}>
-                  {tile.icon}
+        {/* Right: Hero MicOrb + Live Speech Bubble & Editable Chips */}
+        <div className="lg:col-span-5">
+          <div className="rounded-[20px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-6 sm:p-7 shadow-[var(--ys-shadow-card)] flex flex-col items-center">
+            <MicOrb
+              listening={listening}
+              onPress={handleMicPress}
+              label={t.home.tapAndSpeak}
+              secondaryLabel={t.home.tapAndSpeakLocal}
+              listeningLabel={t.home.listening}
+            />
+
+            <VoiceTranscriptBubble
+              lang={lang}
+              state={voiceBubbleState}
+              transcript={liveTranscript}
+              errorMessage={voiceError}
+              detectedFields={detectedFields}
+              onEditField={(fieldId, val) =>
+                setDetectedFields((prev) => ({ ...prev, [fieldId]: val }))
+              }
+              onRemoveField={(fieldId) =>
+                setDetectedFields((prev) => {
+                  const next = { ...prev };
+                  delete next[fieldId];
+                  return next;
+                })
+              }
+              className="mt-4 w-full"
+            />
+
+            {Object.keys(detectedFields).length > 0 && (
+              <div className="mt-4 w-full">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onClick={() => onVoiceFieldsExtracted(detectedFields)}
+                  rightIcon={<ArrowRight className="h-5 w-5 stroke-[2]" />}
+                >
+                  {t.confirm.confirmBtn}
+                </Button>
+              </div>
+            )}
+
+            <div className="mt-4 w-full flex flex-col items-center">
+              <button
+                type="button"
+                onClick={() => setShowTypeBox((prev) => !prev)}
+                aria-expanded={showTypeBox || Boolean(spokenText)}
+                className="min-h-[44px] px-3 py-1.5 text-sm font-semibold text-[var(--ys-green-ink)] underline decoration-[var(--ys-green-ink)]/40 underline-offset-4 hover:opacity-85 cursor-pointer"
+              >
+                {t.home.orTypeDetails}
+              </button>
+
+              {(showTypeBox || Boolean(spokenText)) && (
+                <div className="mt-3 w-full space-y-2.5 pt-3 border-t border-dashed border-[var(--ys-green-ink)]/25 ys-fade-up">
+                  <input
+                    type="text"
+                    value={spokenText}
+                    onChange={(e) => setSpokenText(e.target.value)}
+                    placeholder={t.home.quickSpeakPlaceholder}
+                    className="min-h-[48px] w-full rounded-[14px] border border-[var(--ys-border)] bg-[var(--ys-paper)] px-4 py-2 text-sm text-[var(--ys-ink)] placeholder:text-[var(--ys-muted)]/75 focus:border-[var(--ys-green-ink)] focus:bg-[var(--ys-surface)] focus:outline-none"
+                  />
+                  <Button
+                    variant="primary"
+                    size="md"
+                    fullWidth
+                    disabled={!spokenText.trim() || extracting}
+                    onClick={handleTextExtract}
+                  >
+                    {extracting ? '…' : t.home.extractFields}
+                  </Button>
                 </div>
-                <span className="text-sm font-bold text-stone-900 tabular-nums truncate max-w-[90px]">
-                  {tile.metric}
-                </span>
-              </div>
-              <div className="mt-3 text-sm font-bold text-stone-900 leading-snug">
-                {tile.label}
-              </div>
-            </button>
-          ))}
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Built-in Voice Speech Q&A Assistant */}
-      <VoiceAnswerPanel
-        lang={lang}
-        slowSpeech={slowSpeech}
-        speechEnabled={speechEnabled}
-        profile={activeProfile}
-        schemes={schemes}
-        onApplyExtractedFields={onApplyExtractedFields}
-        onViewResults={() => onNavigate('results')}
-      />
+      {/* Quiet Trust Strip */}
+      <section
+        aria-label="Trust promises"
+        className="rounded-[16px] border border-[var(--ys-border)] bg-[var(--ys-surface)]/85 px-4 py-3.5 shadow-[var(--ys-shadow-flat)]"
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs sm:text-sm font-medium text-[var(--ys-ink)]">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <span>{t.home.trustOffline}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <IndianRupee className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <span>{t.home.trustFree}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Smartphone className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <span>{t.home.trustPrivacy}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0 stroke-[1.75] text-[var(--ys-green-ink)]" />
+            <span>{t.home.trustRegion}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works: 3-Step Horizontal Path with Kantha Dashed Line */}
+      <motion.section {...revealMotion} className="space-y-6">
+        <SectionHeader title={t.home.howItWorksTitle} />
+
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+          {/* Connecting horizontal Kantha dashed line behind step illustrations on desktop */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute top-[48px] left-[16%] right-[16%] ys-kantha-line z-0"
+          />
+
+          {[
+            { step: 1 as const, title: t.home.howStep1Title, desc: t.home.howStep1Desc },
+            { step: 2 as const, title: t.home.howStep2Title, desc: t.home.howStep2Desc },
+            { step: 3 as const, title: t.home.howStep3Title, desc: t.home.howStep3Desc },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="relative z-10 flex flex-row md:flex-col items-start gap-4 md:gap-3 rounded-[18px] border border-[var(--ys-border)] bg-[var(--ys-surface)] p-5 shadow-[var(--ys-shadow-flat)]"
+            >
+              <div className="shrink-0">
+                <StepIllustration step={item.step} />
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-serif text-lg font-semibold text-[var(--ys-ink)]">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[var(--ys-muted)] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Popular Schemes Near You: Horizontal Scroll of SchemeTicket Cards */}
+      <motion.section {...revealMotion} className="space-y-5">
+        <SectionHeader
+          title={t.home.popularTitle}
+          subtitle={t.home.popularSub}
+          action={
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onNavigate('results')}
+              rightIcon={<ArrowRight className="h-4 w-4 stroke-[2]" />}
+            >
+              {t.home.viewAllSchemes}
+            </Button>
+          }
+        />
+
+        <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0">
+          {popularSchemes.map((scheme) => {
+            const ev = evaluationMap.get(scheme.id);
+            const showOutcome = ev && ev.outcome !== 'not_eligible';
+            return (
+              <SchemeTicket
+                key={scheme.id}
+                scheme={scheme}
+                lang={lang}
+                outcome={showOutcome ? ev.outcome : undefined}
+                outcomeLabel={showOutcome ? getOutcomeLabel(ev.outcome) : undefined}
+                actionLabel={t.home.checkScheme}
+                onSelect={(selected) => {
+                  if (onOpenScheme) {
+                    onOpenScheme(selected.id);
+                  } else {
+                    onNavigate('results');
+                  }
+                }}
+                className="min-w-[285px] sm:min-w-[310px] max-w-[320px] snap-start shrink-0"
+              />
+            );
+          })}
+        </div>
+      </motion.section>
+
+      {/* Built-in Voice Q&A Assistant */}
+      <motion.section {...revealMotion}>
+        <VoiceAnswerPanel
+          lang={lang}
+          slowSpeech={slowSpeech}
+          speechEnabled={speechEnabled}
+          profile={activeProfile}
+          schemes={schemes}
+          onApplyExtractedFields={onApplyExtractedFields}
+          onViewResults={() => onNavigate('results')}
+        />
+      </motion.section>
     </div>
   );
 };

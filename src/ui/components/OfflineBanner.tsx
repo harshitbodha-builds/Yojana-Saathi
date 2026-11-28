@@ -31,10 +31,10 @@ export const OfflineBanner: React.FC<{ lang: LanguageCode }> = ({ lang }) => {
   return (
     <div
       role="status"
-      className="no-print border-b border-[#E6D3AE] bg-[#FBF5E8] px-4 py-2 text-xs font-medium text-[#693D09]"
+      className="no-print border-b border-[var(--ys-marigold-border)] bg-[var(--ys-marigold-soft)] px-4 py-2 text-xs font-medium text-[var(--ys-amber-ink)]"
     >
       <div className="mx-auto flex max-w-6xl items-center gap-2">
-        <WifiOff className="h-4 w-4 shrink-0 text-[#925710]" />
+        <WifiOff className="h-4 w-4 shrink-0 text-[var(--ys-amber-ink)] stroke-[1.75]" />
         <span>{t.app.offlineBadge}</span>
       </div>
     </div>
