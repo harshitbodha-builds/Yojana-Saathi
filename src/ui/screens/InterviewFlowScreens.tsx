@@ -225,8 +225,8 @@ export const StateSelectScreen: React.FC<{
           )}
         </div>
 
-        {/* Bottom Thumb Zone: Big Marigold Primary CTA + Quiet Back */}
-        <div className="pt-2 space-y-2.5">
+        {/* Bottom Thumb Zone: Floating Sticky Primary CTA + Quiet Back */}
+        <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 pt-2">
           <Button
             variant="primary"
             size="lg"
@@ -236,9 +236,12 @@ export const StateSelectScreen: React.FC<{
               onNext();
             }}
             rightIcon={<ArrowRight className="h-5 w-5 stroke-[2]" />}
+            className="shadow-[var(--ghost-glow)] ring-4 ring-[var(--surface-1)]"
           >
             {t.stateSelect.next}
           </Button>
+        </div>
+        <div className="!mt-2.5">
           <Button
             variant="ghost"
             size="sm"
@@ -449,30 +452,31 @@ export const GroupRouterScreen: React.FC<{
           </div>
         )}
 
-        {/* Bottom Thumb Zone: Big Marigold Primary CTA + Quiet Back/Skip */}
-        <div className="pt-2 space-y-3">
+        {/* Bottom Thumb Zone: Floating Sticky Primary CTA + Quiet Back/Skip */}
+        <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 pt-2">
           <Button
             variant="primary"
             size="lg"
             fullWidth
             onClick={onContinue}
             rightIcon={<ArrowRight className="h-5 w-5 stroke-[2]" />}
+            className="shadow-[var(--ghost-glow)] ring-4 ring-[var(--surface-1)]"
           >
             {t.groupRouter.continue}
           </Button>
-          <div className="flex items-center justify-between gap-3">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onBack}
-              leftIcon={<ArrowLeft className="h-4 w-4 stroke-[1.75]" />}
-            >
-              {t.interview.back}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={onSkip}>
-              {t.groupRouter.skip}
-            </Button>
-          </div>
+        </div>
+        <div className="!mt-3 flex items-center justify-between gap-3">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onBack}
+            leftIcon={<ArrowLeft className="h-4 w-4 stroke-[1.75]" />}
+          >
+            {t.interview.back}
+          </Button>
+          <Button variant="ghost" size="sm" onClick={onSkip}>
+            {t.groupRouter.skip}
+          </Button>
         </div>
       </div>
     </div>
@@ -898,8 +902,8 @@ export const InterviewScreen: React.FC<{
           </div>
         )}
 
-        {/* Bottom Thumb Zone: One Big Primary Action + Quiet Secondary Links */}
-        <div className="pt-3 border-t border-dashed border-[var(--ys-green-ink)]/25 space-y-3">
+        {/* Bottom Thumb Zone: Floating Sticky Primary Action + Quiet Secondary Links */}
+        <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 pt-2">
           <Button
             variant="primary"
             size="lg"
@@ -916,6 +920,7 @@ export const InterviewScreen: React.FC<{
               ) : undefined
             }
             rightIcon={hasValidSelection ? <ArrowRight className="h-5 w-5 stroke-[2]" /> : undefined}
+            className="shadow-[var(--ghost-glow)] ring-4 ring-[var(--surface-1)]"
           >
             {hasValidSelection
               ? remainingCount <= 1
@@ -927,36 +932,36 @@ export const InterviewScreen: React.FC<{
                   ? t.voice.stopListening
                   : t.interview.tapMic}
           </Button>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onBack}
-              leftIcon={<ArrowLeft className="h-4 w-4 stroke-[1.75]" />}
-            >
-              {t.interview.back}
-            </Button>
+        <div className="!mt-3 pt-3 border-t border-dashed border-[var(--ys-green-ink)]/25 flex flex-wrap items-center justify-between gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onBack}
+            leftIcon={<ArrowLeft className="h-4 w-4 stroke-[1.75]" />}
+          >
+            {t.interview.back}
+          </Button>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {isSensitive && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => onAnswer(fieldId, '__prefer_not_to_say')}
-                >
-                  {t.interview.preferNotToSay}
-                </Button>
-              )}
-              <Button variant="ghost" size="sm" onClick={() => onSkip(fieldId)}>
-                {t.interview.skipQuestion}
+          <div className="flex flex-wrap items-center gap-2">
+            {isSensitive && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => onAnswer(fieldId, '__prefer_not_to_say')}
+              >
+                {t.interview.preferNotToSay}
               </Button>
-              {onFinishEarly && questionIndex >= 3 && (
-                <Button variant="secondary" size="sm" onClick={onFinishEarly}>
-                  {t.interview.seeResultsNow}
-                </Button>
-              )}
-            </div>
+            )}
+            <Button variant="ghost" size="sm" onClick={() => onSkip(fieldId)}>
+              {t.interview.skipQuestion}
+            </Button>
+            {onFinishEarly && questionIndex >= 3 && (
+              <Button variant="secondary" size="sm" onClick={onFinishEarly}>
+                {t.interview.seeResultsNow}
+              </Button>
+            )}
           </div>
         </div>
       </div>
@@ -1081,17 +1086,20 @@ export const ConfirmScreen: React.FC<{
           />
         )}
 
-        {/* Bottom Thumb Zone: One Big Marigold Primary CTA + Quiet Back */}
-        <div className="pt-2 space-y-2.5">
+        {/* Bottom Thumb Zone: Floating Sticky Primary CTA + Quiet Back */}
+        <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom,0px))] md:bottom-4 z-20 pt-2">
           <Button
             variant="primary"
             size="lg"
             fullWidth
             onClick={onConfirm}
             leftIcon={<CheckCircle2 className="h-5 w-5 stroke-[2]" />}
+            className="shadow-[var(--ghost-glow)] ring-4 ring-[var(--surface-1)]"
           >
             {t.confirm.confirmBtn}
           </Button>
+        </div>
+        <div className="!mt-2.5">
           <Button
             variant="ghost"
             size="sm"

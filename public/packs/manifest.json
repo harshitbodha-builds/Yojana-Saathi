@@ -1,28 +1,67 @@
 {
-  "updatedAt": "2026-11-28T20:43:39.140Z",
+  "updatedAt": "2026-11-28T22:01:24.851Z",
   "sourcesChecked": [
-    "bundled_seed"
+    "myscheme.gov.in (Assam)",
+    "myscheme.gov.in (Central)",
+    "myscheme.gov.in (West Bengal)"
   ],
-  "added": [],
+  "added": [
+    "central_live_pradhan_mantri_uchchatar_shiksha_protsahan_p",
+    "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
+    "central_live_prime_minister_s_internship_scheme",
+    "central_live_pradhan_mantri_shram_yogi_maan_dhan",
+    "central_live_national_livestock_mission_establishment_of_",
+    "central_live_national_family_benefit_scheme_for_bpl_famil",
+    "central_live_national_bamboo_mission",
+    "central_live_pm_yasasvi_top_class_college_education_for_o",
+    "central_live_pradhan_mantri_krishi_sinchayee_yojana_per_d",
+    "central_live_prime_minister_s_rural_development_fellows_s",
+    "central_live_prime_minister_s_scholarship_scheme_for_rail",
+    "central_live_national_means_cum_merit_scholarship_scheme",
+    "wb_live_disability_pension_west_bengal",
+    "wb_live_west_bengal_transport_workers_social_securit",
+    "wb_live_west_bengal_migrant_workers_welfare_scheme_c",
+    "wb_live_the_west_bengal_incentive_scheme_state_capit",
+    "wb_live_shikshashree",
+    "wb_live_west_bengal_textile_incentive_scheme_subsidy",
+    "wb_live_gatidhara_scheme",
+    "wb_live_banglar_yuba_sathi",
+    "wb_live_west_bengal_incentive_scheme_for_approved_in",
+    "wb_live_accidental_benefit",
+    "wb_live_annapurna_yojana",
+    "wb_live_banglar_awaas_yojana_bay",
+    "as_live_post_graduate_scholarship_for_ph_d_llm_stude",
+    "as_live_bidya_lakshmi_loan",
+    "as_live_combined_merit_scholarship",
+    "as_live_swami_vivekananda_assam_youth_empowerment",
+    "as_live_abhinandan_education_loan_subsidy_scheme",
+    "as_live_interest_subvention_scheme_for_housing_loan_",
+    "as_live_special_incentive_to_obc_meritorious_student",
+    "as_live_community_canning_training_on_fruit_preserva",
+    "as_live_distribution_of_tractor_unit_under_cmsguy",
+    "as_live_biponi_scheme",
+    "as_live_orthodox_or_specialty_tea_production_subsidy",
+    "as_live_general_pension_a_b_o_c_w_w_b"
+  ],
   "closed": [],
   "reactivated": [],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.0",
-      "total": 21,
-      "active": 21,
+      "version": "2.0.1",
+      "total": 33,
+      "active": 33,
       "closed": 0
     },
     "WB": {
-      "version": "2.0.0",
-      "total": 20,
-      "active": 20,
+      "version": "2.0.1",
+      "total": 32,
+      "active": 32,
       "closed": 0
     },
     "AS": {
-      "version": "2.0.0",
-      "total": 15,
-      "active": 15,
+      "version": "2.0.1",
+      "total": 27,
+      "active": 27,
       "closed": 0
     }
   }

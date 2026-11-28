@@ -1027,6 +1027,7 @@ export default function App() {
           <SettingsScreen
             settings={settings}
             packSource={packSource}
+            packSummary={`${schemes.filter((s) => s.status === 'active' || s.status === 'unverified').length} active (Central ${schemes.filter((s) => s.level === 'central' && (s.status === 'active' || s.status === 'unverified')).length} · WB ${schemes.filter((s) => s.state === 'WB' && (s.status === 'active' || s.status === 'unverified')).length} · Assam ${schemes.filter((s) => s.state === 'AS' && (s.status === 'active' || s.status === 'unverified')).length})`}
             onUpdateSettings={updateSettingsState}
             onRefreshPacks={async () => {
               const res = await loadAllPacksWithOfflineCache(true, true);

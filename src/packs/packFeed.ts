@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Scheme, SchemePack, StateCode } from '../engine/types';
+import {
+  fetchLiveMySchemeCandidates,
+  mergeLiveCandidatesIntoPacks,
+} from './liveGovernmentFeed';
 
 export type PackStateKey = 'CENTRAL' | StateCode;
 export type PackOrigin = 'remote' | 'synced-local' | 'bundled';
@@ -304,6 +308,8 @@ export async function refreshAllPacks(
   refreshed: boolean;
   retryAfterSeconds?: number;
   packs: PackStatusSummary[];
+  addedCount?: number;
+  closedCount?: number;
 }> {
   const now = Date.now();
   const elapsed = now - lastForcedRefreshAt;
@@ -317,6 +323,44 @@ export async function refreshAllPacks(
   remotePackCache.clear();
 
   const states: PackStateKey[] = ['CENTRAL', 'WB', 'AS'];
+  const anyRemoteConfigured = states.some((st) => Boolean(getConfiguredRemotePackUrl(st)));
+
+  if (!anyRemoteConfigured) {
+    // Live free sync directly from official myScheme.gov.in feeds into server memory cache
+    const basePacks: Record<PackStateKey, SchemePack> = {
+      CENTRAL: readSyncedLocalPack('CENTRAL', rootDir) ?? bundledPacks.CENTRAL,
+      WB: readSyncedLocalPack('WB', rootDir) ?? bundledPacks.WB,
+      AS: readSyncedLocalPack('AS', rootDir) ?? bundledPacks.AS,
+    };
+
+    const { candidates, sourcesChecked } = await fetchLiveMySchemeCandidates(7000);
+    if (candidates.length > 0) {
+      const merged = mergeLiveCandidatesIntoPacks(basePacks, candidates, sourcesChecked);
+      const fetchedAt = new Date().toISOString();
+      const summaries: PackStatusSummary[] = [];
+
+      for (const stateKey of states) {
+        const result: ResolvedPackResult = {
+          pack: merged.packs[stateKey],
+          origin: 'remote',
+          fetchedAt,
+        };
+        remotePackCache.set(stateKey, {
+          result,
+          expiresAt: now + getCacheTtlMs(),
+        });
+        summaries.push(buildStatusSummary(stateKey, result));
+      }
+
+      return {
+        refreshed: true,
+        packs: summaries,
+        addedCount: merged.added.length,
+        closedCount: merged.closed.length,
+      };
+    }
+  }
+
   const summaries: PackStatusSummary[] = [];
   for (const stateKey of states) {
     const resolved = await resolvePack(stateKey, bundledPacks[stateKey], rootDir, {

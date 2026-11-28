@@ -594,11 +594,11 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
       {/* Scam warning & disclaimer */}
       <ScamWarningBanner lang={lang} />
 
-      {/* Category Filter Chips (scrolls with page content) */}
+      {/* Category Filter Chips (pins below top header when scrolling down) */}
       <div
         role="region"
         aria-label="Scheme categories"
-        className="-mx-4 px-4 py-2.5 bg-[var(--bg)] border-y border-[var(--border)]"
+        className="sticky top-[54px] md:top-[60px] z-20 -mx-4 px-4 py-2.5 bg-[var(--bg)] border-y border-[var(--border)]"
       >
         <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap">
           {filterChips.map((chip) => (
