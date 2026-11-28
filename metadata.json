@@ -1,0 +1,6 @@
+{
+  "name": "Yojana Sathi",
+  "description": "Speak. Find schemes you qualify for. Get exact documents to bring and where to go. Offline-first regional scheme navigator for West Bengal and Assam.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
