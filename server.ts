@@ -114,27 +114,32 @@ interface PackBundle {
   AS: { version: string; schemes: unknown[] };
 }
 
+function resolvePackFile(filename: string): string {
+  const fromDir = path.resolve(__dirname, 'src', 'packs', filename);
+  if (fs.existsSync(fromDir)) return fromDir;
+  return path.resolve(process.cwd(), 'src', 'packs', filename);
+}
+
 function loadSamplePacks(): PackBundle {
-  const packPath = path.resolve(__dirname, 'src', 'packs', 'sample_packs.json');
+  const packPath = resolvePackFile('sample_packs.json');
   const raw = fs.readFileSync(packPath, 'utf-8');
   return JSON.parse(raw) as PackBundle;
 }
 
 function loadFieldsCatalog(): Array<{ id: string; type: string; values?: Array<string | number> }> {
-  const fieldsPath = path.resolve(__dirname, 'src', 'packs', 'fields.json');
+  const fieldsPath = resolvePackFile('fields.json');
   const raw = fs.readFileSync(fieldsPath, 'utf-8');
   return JSON.parse(raw) as Array<{ id: string; type: string; values?: Array<string | number> }>;
 }
 
 function loadOfficesSample(): unknown[] {
-  const officesPath = path.resolve(__dirname, 'src', 'packs', 'offices_sample.json');
+  const officesPath = resolvePackFile('offices_sample.json');
   const raw = fs.readFileSync(officesPath, 'utf-8');
   return JSON.parse(raw) as unknown[];
 }
 
-async function startServer() {
+export function createApiApp(): express.Express {
   const app = express();
-  const httpServer = http.createServer(app);
   const standardJson = express.json({ limit: '256kb' });
   const audioJson = express.json({ limit: '10mb' });
 
@@ -526,6 +531,13 @@ CRITICAL RULES:
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
+  const httpServer = http.createServer(app);
+
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -551,4 +563,6 @@ CRITICAL RULES:
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
