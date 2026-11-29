@@ -1,12 +1,43 @@
 {
-  "updatedAt": "2026-11-29T00:45:40.878Z",
+  "updatedAt": "2026-11-29T09:22:44.097Z",
   "sourcesChecked": [
     "myscheme.gov.in (Assam)",
-    "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Central)",
+    "myscheme.gov.in (West Bengal)",
     "official_portal_liveness"
   ],
   "added": [
+    "central_live_pradhan_mantri_matsya_sampada_yojana",
+    "central_live_national_handloom_development_programme_conc",
+    "central_live_national_overseas_scholarship_for_scheduled_",
+    "central_live_pradhan_mantri_vidyalaxmi_pm_vidyalaxmi_sche",
+    "central_live_national_scheme_of_incentive_to_girls_for_se",
+    "central_live_national_handicrafts_development_programme_d",
+    "central_live_pradhan_mantri_virasat_ka_samvardhan",
+    "central_live_national_fellowship_scholarship_for_higher_e",
+    "central_live_national_pension_scheme_for_traders_and_self",
+    "central_live_national_career_service_centers_for_sc_sts_e",
+    "central_live_pradhan_mantri_rashtriya_bal_puraskar",
+    "central_live_pradhan_mantri_adi_adarsh_gram_yojana_pmaagy",
+    "wb_live_pension_benefit",
+    "wb_live_community_canning_training_on_fruit_preserva",
+    "wb_live_integrated_scheme_on_agriculture_cooperation",
+    "wb_live_improved_cultivation_and_advanced_retting_ex",
+    "as_live_chief_minister_s_jeevan_jyoti_swaniyojan_yoj",
+    "as_live_maternity_benefit_a_b_o_c_w_w_b",
+    "as_live_silpi_pension_scheme_assam",
+    "as_live_financial_incentive_for_inter_caste_marriage",
+    "as_live_financial_grants_in_aid_to_sc_st_patients_su",
+    "as_live_pre_matric_scholarship_for_scheduled_tribe_s",
+    "as_live_financial_assistance_to_scheduled_tribe_plai",
+    "as_live_ishan_uday_special_scholarship_scheme_for_no",
+    "as_live_one_nation_one_ration_card",
+    "as_live_nsap_indira_gandhi_national_old_age_pension_",
+    "as_live_price_support_scheme",
+    "as_live_pragati_scholarship_scheme_for_girl_students"
+  ],
+  "closed": [
+    "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
     "central_live_national_horticulture_mission_vermi_compost_",
     "central_live_central_sector_scheme_of_national_fellowship",
     "central_live_national_mission_on_edible_oil_oil_palm_plan",
@@ -17,63 +48,39 @@
     "central_live_state_reward_to_the_recipient_of_national_aw",
     "central_live_national_awards_for_e_governance",
     "central_live_market_development_assistance_to_msmes_assis",
-    "central_live_national_scheme_of_welfare_of_fishermen",
     "central_live_national_metallurgist_award",
-    "wb_live_samajik_mukti",
-    "wb_live_tool_purchase_grant_for_the_construction_wor",
-    "wb_live_medical_expenses_treatment_for_major_ailment",
-    "wb_live_miscarriage_benefit",
-    "wb_live_funeral_expenses_for_the_construction_worker",
-    "wb_live_chief_minister_floriculture_mission",
-    "wb_live_nsap_indira_gandhi_national_old_age_pension_",
-    "wb_live_matsya_jeebi_credit_card_mjcc",
-    "wb_live_swachh_bharat_mission_urban_2_0",
-    "wb_live_promotion_of_exportable_surplus_of_identifie",
-    "wb_live_breed_improvement_through_artificial_insemin",
+    "wb_live_west_bengal_migrant_workers_welfare_scheme_c",
+    "wb_live_the_west_bengal_incentive_scheme_state_capit",
+    "wb_live_death_benefit",
     "wb_live_integrated_scheme_for_export_promotion_quali",
-    "as_live_chief_minister_samagra_gramya_unnayan_yojana",
-    "as_live_aamar_dukan_on_wheels",
-    "as_live_financial_incentive_to_sc_meritorious_boy_st",
-    "as_live_interest_subvention_on_working_capital_under",
-    "as_live_coaching_for_higher_studies",
-    "as_live_the_artist_welfare_fund_of_assam",
-    "as_live_assam_arogya_nidhi_scheme",
-    "as_live_disability_pension_a_b_o_c_w_w_b",
-    "as_live_agricultural_income_tax_holiday_under_the_as",
-    "as_live_north_east_skill_centre",
-    "as_live_pre_matric_post_matric_scholarship",
-    "as_live_health_check_up_a_b_o_c_w_w_b"
+    "as_live_swahid_dayal_das_panika_swaniyojan_achoni",
+    "as_live_promotion_and_development_of_tea_tourism_inf"
   ],
-  "closed": [
+  "reactivated": [
     "central_live_prime_minister_s_internship_scheme",
     "central_live_pm_yasasvi_top_class_college_education_for_o",
     "central_live_national_youth_award",
-    "central_live_pm_surya_ghar_muft_bijli_yojana",
     "central_live_atal_asra_yojana",
     "central_live_prime_minister_s_fellowship_for_doctoral_res"
   ],
-  "reactivated": [
-    "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
-    "wb_live_the_west_bengal_incentive_scheme_state_capit"
-  ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.3",
-      "total": 57,
-      "active": 50,
-      "closed": 7
+      "version": "2.0.4",
+      "total": 69,
+      "active": 55,
+      "closed": 14
     },
     "WB": {
-      "version": "2.0.3",
-      "total": 56,
+      "version": "2.0.4",
+      "total": 60,
       "active": 55,
-      "closed": 1
+      "closed": 5
     },
     "AS": {
-      "version": "2.0.3",
-      "total": 51,
-      "active": 50,
-      "closed": 1
+      "version": "2.0.4",
+      "total": 63,
+      "active": 60,
+      "closed": 3
     }
   }
 }
