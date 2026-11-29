@@ -2966,7 +2966,7 @@
       "id": "central_live_prime_minister_s_internship_scheme",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Internship Scheme",
@@ -3009,7 +3009,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Internship%20Scheme",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-11-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3321,7 +3321,7 @@
       "id": "central_live_pm_yasasvi_top_class_college_education_for_o",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students",
@@ -3367,7 +3367,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=PM-YASASVI%3A%20Top%20Class%20College%20Education%20for%20OBC%2C%20EBC%20and%20DNT%20Students",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-11-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

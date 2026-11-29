@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-29T00:39:03.752Z",
+  "updatedAt": "2026-11-29T00:45:40.878Z",
   "sourcesChecked": [
-    "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Assam)",
+    "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
@@ -19,9 +19,18 @@
     "central_live_market_development_assistance_to_msmes_assis",
     "central_live_national_scheme_of_welfare_of_fishermen",
     "central_live_national_metallurgist_award",
+    "wb_live_samajik_mukti",
+    "wb_live_tool_purchase_grant_for_the_construction_wor",
+    "wb_live_medical_expenses_treatment_for_major_ailment",
+    "wb_live_miscarriage_benefit",
     "wb_live_funeral_expenses_for_the_construction_worker",
     "wb_live_chief_minister_floriculture_mission",
     "wb_live_nsap_indira_gandhi_national_old_age_pension_",
+    "wb_live_matsya_jeebi_credit_card_mjcc",
+    "wb_live_swachh_bharat_mission_urban_2_0",
+    "wb_live_promotion_of_exportable_surplus_of_identifie",
+    "wb_live_breed_improvement_through_artificial_insemin",
+    "wb_live_integrated_scheme_for_export_promotion_quali",
     "as_live_chief_minister_samagra_gramya_unnayan_yojana",
     "as_live_aamar_dukan_on_wheels",
     "as_live_financial_incentive_to_sc_meritorious_boy_st",
@@ -36,26 +45,29 @@
     "as_live_health_check_up_a_b_o_c_w_w_b"
   ],
   "closed": [
+    "central_live_prime_minister_s_internship_scheme",
+    "central_live_pm_yasasvi_top_class_college_education_for_o",
     "central_live_national_youth_award",
     "central_live_pm_surya_ghar_muft_bijli_yojana",
     "central_live_atal_asra_yojana",
     "central_live_prime_minister_s_fellowship_for_doctoral_res"
   ],
   "reactivated": [
-    "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p"
+    "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
+    "wb_live_the_west_bengal_incentive_scheme_state_capit"
   ],
   "packs": {
     "CENTRAL": {
       "version": "2.0.3",
       "total": 57,
-      "active": 52,
-      "closed": 5
+      "active": 50,
+      "closed": 7
     },
     "WB": {
       "version": "2.0.3",
-      "total": 47,
-      "active": 45,
-      "closed": 2
+      "total": 56,
+      "active": 55,
+      "closed": 1
     },
     "AS": {
       "version": "2.0.3",
