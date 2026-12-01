@@ -1,14 +1,14 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.5",
-  "updatedAt": "2026-11-30",
+  "version": "2.0.6",
+  "updatedAt": "2026-12-01",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Lakshmir Bhandar (West Bengal Women Support)",
@@ -77,7 +77,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://socialsecurity.wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_women_child_dev",
       "target_groups": [
@@ -398,7 +398,7 @@
       "id": "wb_kanyashree",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Kanyashree Prakalpa (K1 Annual & K2 ₹25,000 Grant)",
@@ -467,7 +467,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.wbkanyashree.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_women_child_dev",
       "target_groups": [
@@ -537,7 +537,7 @@
       "id": "wb_rupashree",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Rupashree Prakalpa (₹25,000 Marriage Assistance)",
@@ -614,7 +614,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://wbrupashree.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_women_child_dev",
       "target_groups": [
@@ -689,7 +689,7 @@
       "id": "wb_yuva_sathi",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Banglar Yuva Sathi / Yuvasree (Unemployment Aid)",
@@ -773,7 +773,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://employmentbankwb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_labour_dept",
       "target_groups": [
@@ -840,7 +840,7 @@
       "id": "wb_banglar_bari",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Banglar Bari (West Bengal Rural Housing Grant)",
@@ -908,7 +908,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://wbprd.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_panchayat_dept",
       "target_groups": [
@@ -973,7 +973,7 @@
       "id": "wb_khadya_sathi",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Khadya Sathi (Free Digital Ration Card Grains)",
@@ -1016,7 +1016,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://food.wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_food_dept",
       "target_groups": [
@@ -1074,7 +1074,7 @@
       "id": "wb_manabik_pension",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Manabik Pension Scheme (WB Disability Pension)",
@@ -1142,7 +1142,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_women_child_dev",
       "target_groups": [
@@ -1209,7 +1209,7 @@
       "id": "wb_widow_pension",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "WB Widow Pension (Joy Bangla Widow Support)",
@@ -1284,7 +1284,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://jaibangla.wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_women_child_dev",
       "target_groups": [
@@ -1351,7 +1351,7 @@
       "id": "wb_taposili_jai_johar",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Taposili Bandhu (SC) & Jai Johar (ST) Old Age Pension",
@@ -1418,7 +1418,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://jaibangla.wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_backward_classes_dept",
       "target_groups": [
@@ -1482,7 +1482,7 @@
       "id": "wb_sabooj_sathi",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Sabooj Sathi (Free Student Bicycle Scheme)",
@@ -1551,7 +1551,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://wbsaboojsathi.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_backward_classes_dept",
       "target_groups": [
@@ -1619,7 +1619,7 @@
       "id": "wb_student_credit_card",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "West Bengal Student Credit Card (Up to ₹10 Lakh Education Loan)",
@@ -1684,7 +1684,7 @@
       "cost": "free_application",
       "deadline": null,
       "source_url": "https://wbscc.wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_higher_education",
       "target_groups": [
@@ -1750,7 +1750,7 @@
       "id": "wb_aikyashree",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Aikyashree Scholarship (WB Minority Students)",
@@ -1825,7 +1825,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://wbmdfcscholarship.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_minority_affairs",
       "target_groups": [
@@ -1893,7 +1893,7 @@
       "id": "wb_svmcm",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Swami Vivekananda Merit-Cum-Means Scholarship (SVMCM)",
@@ -1998,7 +1998,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://svmcm.wbhed.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_higher_education",
       "target_groups": [
@@ -2206,7 +2206,7 @@
       "id": "wb_karma_sathi",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Karma Sathi Prakalpa (WB Youth Business Loan)",
@@ -2301,7 +2301,7 @@
       "cost": "free_application",
       "deadline": null,
       "source_url": "https://wb.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_msme_dept",
       "target_groups": [
@@ -2364,7 +2364,7 @@
       "id": "wb_samajik_suraksha",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Bina Mulya Samajik Suraksha Yojana (BMSSY Workers)",
@@ -2445,7 +2445,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://bmssy.wblabour.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_labour_dept",
       "target_groups": [
@@ -2506,7 +2506,7 @@
       "id": "wb_bangla_shasya_bima",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "Bangla Shasya Bima (100% Free Crop Insurance)",
@@ -2572,7 +2572,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://banglashasyabima.net",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_agriculture_dept",
       "target_groups": [
@@ -2628,7 +2628,7 @@
       "id": "wb_shishu_sathi_icds",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "paused",
       "version": "2.0.0",
       "name": {
         "en": "WB Anganwadi / ICDS Child & Maternal Nutrition",
@@ -2705,7 +2705,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://wbcdwdsw.gov.in",
-      "last_verified": "2026-11-27",
+      "last_verified": "2026-12-01",
       "verified_by": "official_portal_review",
       "owner": "wb_women_child_dev",
       "target_groups": [
@@ -3460,7 +3460,7 @@
       "id": "wb_live_accidental_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Accidental Benefit",
@@ -3509,7 +3509,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Accidental%20Benefit",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4692,7 +4692,7 @@
       "id": "wb_live_tool_purchase_grant_for_the_construction_wor",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Tool Purchase Grant for the Construction Workers",
@@ -4741,7 +4741,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tool%20Purchase%20Grant%20for%20the%20Construction%20Workers",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5154,7 +5154,7 @@
       "id": "wb_live_matsya_jeebi_credit_card_mjcc",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Matsya Jeebi Credit Card (MJCC)",
@@ -5203,7 +5203,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Matsya%20Jeebi%20Credit%20Card%20(MJCC)",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
