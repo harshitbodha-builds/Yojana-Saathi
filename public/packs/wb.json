@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.7",
-  "updatedAt": "2026-12-02",
+  "version": "2.0.8",
+  "updatedAt": "2026-12-04",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3460,7 +3460,7 @@
       "id": "wb_live_accidental_benefit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Accidental Benefit",
@@ -3509,7 +3509,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Accidental%20Benefit",
-      "last_verified": "2026-12-01",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4153,7 +4153,7 @@
       "id": "wb_live_financial_support_scheme_for_farm_mechanizat",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Support Scheme for Farm Mechanization (FSSM)",
@@ -4202,7 +4202,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Support%20Scheme%20for%20Farm%20Mechanization%20(FSSM)",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4230,7 +4230,7 @@
       "id": "wb_live_death_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Death Benefit",
@@ -4279,7 +4279,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4538,7 +4538,7 @@
       "id": "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "West Bengal Bhabishyat Credit Card Scheme (WBBCCS)",
@@ -4587,7 +4587,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=West%20Bengal%20Bhabishyat%20Credit%20Card%20Scheme%20(WBBCCS)",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4615,7 +4615,7 @@
       "id": "wb_live_samajik_mukti",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Samajik Mukti",
@@ -4664,7 +4664,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Samajik%20Mukti",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4692,7 +4692,7 @@
       "id": "wb_live_tool_purchase_grant_for_the_construction_wor",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Tool Purchase Grant for the Construction Workers",
@@ -4741,7 +4741,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tool%20Purchase%20Grant%20for%20the%20Construction%20Workers",
-      "last_verified": "2026-12-01",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4769,7 +4769,7 @@
       "id": "wb_live_medical_expenses_treatment_for_major_ailment",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Medical Expenses-Treatment for Major Ailments Including Surgery",
@@ -4818,7 +4818,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Medical%20Expenses-Treatment%20for%20Major%20Ailments%20Including%20Surgery",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5154,7 +5154,7 @@
       "id": "wb_live_matsya_jeebi_credit_card_mjcc",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Matsya Jeebi Credit Card (MJCC)",
@@ -5203,7 +5203,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Matsya%20Jeebi%20Credit%20Card%20(MJCC)",
-      "last_verified": "2026-12-01",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5308,7 +5308,7 @@
       "id": "wb_live_promotion_of_exportable_surplus_of_identifie",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Promotion of Exportable surplus of identified spices in NE: Cultivation of NE ginger (Ha)",
@@ -5357,7 +5357,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Promotion%20of%20Exportable%20surplus%20of%20identified%20spices%20in%20NE%3A%20Cultivation%20of%20NE%20ginger%20(Ha)",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5385,7 +5385,7 @@
       "id": "wb_live_breed_improvement_through_artificial_insemin",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Breed Improvement through Artificial Insemination",
@@ -5434,7 +5434,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Breed%20Improvement%20through%20Artificial%20Insemination",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5539,7 +5539,7 @@
       "id": "wb_live_pension_benefit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pension Benefit",
@@ -5588,7 +5588,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pension%20Benefit",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5616,7 +5616,7 @@
       "id": "wb_live_community_canning_training_on_fruit_preserva",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Community Canning & Training On Fruit Preservation",
@@ -5665,7 +5665,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Community%20Canning%20%26%20Training%20On%20Fruit%20Preservation",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5693,7 +5693,7 @@
       "id": "wb_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -5742,7 +5742,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5770,7 +5770,7 @@
       "id": "wb_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -5819,7 +5819,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6235,7 +6235,7 @@
       "id": "wb_live_large_cardamom_irrigation_land_development_i",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Large cardamom Irrigation Land Development : Irrigation equipment (nos)",
@@ -6284,7 +6284,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Large%20cardamom%20Irrigation%20Land%20Development%20%3A%20Irrigation%20equipment%20(nos)",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6312,7 +6312,7 @@
       "id": "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "IVRI Institute Scholarship For M.V.Sc. And Ph.D.",
@@ -6364,7 +6364,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=IVRI%20Institute%20Scholarship%20For%20M.V.Sc.%20And%20Ph.D.",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

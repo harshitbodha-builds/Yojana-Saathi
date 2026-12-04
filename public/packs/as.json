@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.7",
-  "updatedAt": "2026-12-02",
+  "version": "2.0.8",
+  "updatedAt": "2026-12-04",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2101,7 +2101,7 @@
       "id": "as_live_bidya_lakshmi_loan",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Bidya Lakshmi Loan",
@@ -2153,7 +2153,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Bidya%20Lakshmi%20Loan",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2181,7 +2181,7 @@
       "id": "as_live_combined_merit_scholarship",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Combined Merit Scholarship",
@@ -2233,7 +2233,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Combined%20Merit%20Scholarship",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2418,7 +2418,7 @@
       "id": "as_live_interest_subvention_scheme_for_housing_loan_",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Interest Subvention Scheme For Housing Loan For Regular State Government Employee Under APUN GHAR",
@@ -2467,7 +2467,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Interest%20Subvention%20Scheme%20For%20Housing%20Loan%20For%20Regular%20State%20Government%20Employee%20Under%20APUN%20GHAR",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2572,7 +2572,7 @@
       "id": "as_live_community_canning_training_on_fruit_preserva",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Community Canning & Training On Fruit Preservation",
@@ -2621,7 +2621,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Community%20Canning%20%26%20Training%20On%20Fruit%20Preservation",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2729,7 +2729,7 @@
       "id": "as_live_biponi_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Biponi Scheme",
@@ -2778,7 +2778,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Biponi%20Scheme",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2960,7 +2960,7 @@
       "id": "as_live_swahid_dayal_das_panika_swaniyojan_achoni",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Swahid Dayal Das Panika Swaniyojan Achoni",
@@ -3009,7 +3009,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swahid%20Dayal%20Das%20Panika%20Swaniyojan%20Achoni",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3730,7 +3730,7 @@
       "id": "as_live_assam_tea_plantations_provident_fund_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Assam Tea Plantations Provident Fund Scheme",
@@ -3779,7 +3779,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Assam%20Tea%20Plantations%20Provident%20Fund%20Scheme",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4038,7 +4038,7 @@
       "id": "as_live_financial_incentive_to_sc_meritorious_boy_st",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Incentive to SC Meritorious Boy Students",
@@ -4087,7 +4087,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Incentive%20to%20SC%20Meritorious%20Boy%20Students",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4814,7 +4814,7 @@
       "id": "as_live_chief_minister_s_jeevan_jyoti_swaniyojan_yoj",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister's Jeevan Jyoti Swaniyojan Yojana",
@@ -4863,7 +4863,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister's%20Jeevan%20Jyoti%20Swaniyojan%20Yojana",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5590,7 +5590,7 @@
       "id": "as_live_price_support_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Price Support Scheme",
@@ -5639,7 +5639,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Price%20Support%20Scheme",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6532,7 +6532,7 @@
       "id": "as_live_awareness_programme_on_child_human_trafficki",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Awareness Programme on Child/Human Trafficking, Family Planning, Legal Awareness, Health etc.",
@@ -6581,7 +6581,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Awareness%20Programme%20on%20Child%2FHuman%20Trafficking%2C%20Family%20Planning%2C%20Legal%20Awareness%2C%20Health%20etc.",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6609,7 +6609,7 @@
       "id": "as_live_chief_minister_s_free_diagnostic_services",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister’s Free Diagnostic Services",
@@ -6658,7 +6658,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%E2%80%99s%20Free%20Diagnostic%20Services",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6686,7 +6686,7 @@
       "id": "as_live_pradhan_mantri_adarsh_gram_yojana",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Adarsh Gram Yojana",
@@ -6735,7 +6735,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Adarsh%20Gram%20Yojana",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6763,7 +6763,7 @@
       "id": "as_live_inter_state_border_areas_development_program",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Inter-state Border Areas Development Programme",
@@ -6812,7 +6812,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Inter-state%20Border%20Areas%20Development%20Programme",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6840,7 +6840,7 @@
       "id": "as_live_karmashree_the_chief_minister_s_award_for_ex",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "KARMASHREE- The Chief Minister's Award For Excellence In Public Administration",
@@ -6889,7 +6889,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=KARMASHREE-%20The%20Chief%20Minister's%20Award%20For%20Excellence%20In%20Public%20Administration",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6917,7 +6917,7 @@
       "id": "as_live_national_food_security_mission_nfsm",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Food Security Mission NFSM",
@@ -6966,7 +6966,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Food%20Security%20Mission%20NFSM",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6994,7 +6994,7 @@
       "id": "as_live_national_startup_awards",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -7043,7 +7043,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7071,7 +7071,7 @@
       "id": "as_live_incentive_award_for_marriage_with_disabled_p",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Incentive Award For Marriage With Disabled Person",
@@ -7123,7 +7123,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Incentive%20Award%20For%20Marriage%20With%20Disabled%20Person",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7151,7 +7151,7 @@
       "id": "as_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -7200,7 +7200,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7228,7 +7228,7 @@
       "id": "as_live_northeast_bpo_promotion_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Northeast BPO Promotion Scheme",
@@ -7277,7 +7277,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Northeast%20BPO%20Promotion%20Scheme",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7305,7 +7305,7 @@
       "id": "as_live_scheme_for_skill_development_in_esdm_for_dig",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Scheme for ‘Skill Development in ESDM for Digital India’",
@@ -7354,7 +7354,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20for%20%E2%80%98Skill%20Development%20in%20ESDM%20for%20Digital%20India%E2%80%99",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-04",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
