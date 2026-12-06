@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.9",
-  "updatedAt": "2026-12-05",
+  "version": "2.0.10",
+  "updatedAt": "2026-12-06",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -3250,7 +3250,7 @@
       "id": "central_live_national_bamboo_mission",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Bamboo Mission",
@@ -3293,7 +3293,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Bamboo%20Mission",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-06",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5126,7 +5126,7 @@
       "id": "central_live_national_awards_for_e_governance",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Awards for e-Governance",
@@ -5169,7 +5169,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20for%20e-Governance",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-06",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6629,7 +6629,7 @@
       "id": "central_live_production_linked_incentive_scheme_tranche_i",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Production Linked Incentive Scheme Tranche-I under National Programme on High Efficiency Solar PV Modules",
@@ -6672,7 +6672,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Production%20Linked%20Incentive%20Scheme%20Tranche-I%20under%20National%20Programme%20on%20High%20Efficiency%20Solar%20PV%20Modules",
-      "last_verified": "2026-12-01",
+      "last_verified": "2026-12-06",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9451,6 +9451,77 @@
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scheme%20of%20Apprenticeship%20Training",
       "last_verified": "2026-12-05",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_icar_national_professor_and_national_fellow",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "ICAR National Professor And National Fellow",
+        "bn": "ICAR National Professor And National Fellow",
+        "as": "ICAR National Professor And National Fellow",
+        "hi": "ICAR National Professor And National Fellow",
+        "ne": "ICAR National Professor And National Fellow"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=ICAR%20National%20Professor%20And%20National%20Fellow"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=ICAR%20National%20Professor%20And%20National%20Fellow",
+      "last_verified": "2026-12-06",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

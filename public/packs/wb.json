@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.9",
-  "updatedAt": "2026-12-05",
+  "version": "2.0.10",
+  "updatedAt": "2026-12-06",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2764,7 +2764,7 @@
       "id": "wb_live_disability_pension_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Disability Pension - West Bengal",
@@ -2816,7 +2816,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Disability%20Pension%20-%20West%20Bengal",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-06",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

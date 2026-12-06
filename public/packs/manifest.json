@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T09:46:05.852Z",
+  "updatedAt": "2026-12-06T09:27:30.416Z",
   "sourcesChecked": [
     "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Assam)",
@@ -7,71 +7,35 @@
     "official_portal_liveness"
   ],
   "added": [
-    "central_live_pradhan_mantri_surakshit_matritva_abhiyan",
-    "central_live_tanariri_music_awards_festival_and_awards_na",
-    "central_live_national_award_for_senior_citizens_vayoshres",
-    "central_live_national_grassroots_innovation_and_outstandi",
-    "central_live_national_scheme_of_apprenticeship_training",
-    "as_live_journalist_s_medical_welfare_scheme_assam",
-    "as_live_exposure_visits_to_the_assam_legislative_ass",
-    "as_live_scheme_of_grant_in_aid_to_voluntary_organisa",
-    "as_live_financial_assistance_for_tagore_cultural_com",
-    "as_live_improved_cultivation_and_advanced_retting_ex",
-    "as_live_scheme_for_financial_assistance_for_veteran_",
-    "as_live_financial_assistance_for_cultural_activities"
+    "central_live_icar_national_professor_and_national_fellow"
   ],
   "closed": [
-    "central_live_national_means_cum_merit_scholarship_scheme",
-    "central_live_pm_yasasvi_post_matric_scholarship_for_obc_e",
-    "central_live_pradhan_mantri_matsya_kisan_samridhi_sah_yoj",
-    "wb_live_west_bengal_transport_workers_social_securit",
-    "wb_live_pension_benefit",
-    "wb_live_pratyasha_scheme_west_bengal",
-    "as_live_disability_pension_a_b_o_c_w_w_b",
-    "as_live_pre_matric_scholarship_for_scheduled_tribe_s"
+    "central_live_national_bamboo_mission",
+    "central_live_national_awards_for_e_governance",
+    "wb_live_disability_pension_west_bengal",
+    "as_live_post_graduate_scholarship_for_ph_d_llm_stude",
+    "as_live_financial_support_to_the_students_of_n_e_r_f"
   ],
   "reactivated": [
-    "central_live_national_handloom_development_programme_nhdp",
-    "wb_live_the_west_bengal_incentive_scheme_state_capit",
-    "wb_live_death_benefit",
-    "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
-    "wb_live_samajik_mukti",
-    "wb_live_tool_purchase_grant_for_the_construction_wor",
-    "wb_live_medical_expenses_treatment_for_major_ailment",
-    "wb_live_matsya_jeebi_credit_card_mjcc",
-    "wb_live_promotion_of_exportable_surplus_of_identifie",
-    "wb_live_breed_improvement_through_artificial_insemin",
-    "wb_live_integrated_scheme_on_agriculture_cooperation",
-    "wb_live_improved_cultivation_and_advanced_retting_ex",
-    "wb_live_large_cardamom_irrigation_land_development_i",
-    "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph",
-    "as_live_integrated_horticulture_development",
-    "as_live_assam_tea_plantations_provident_fund_scheme",
-    "as_live_chief_minister_s_free_diagnostic_services",
-    "as_live_pradhan_mantri_adarsh_gram_yojana",
-    "as_live_inter_state_border_areas_development_program",
-    "as_live_national_food_security_mission_nfsm",
-    "as_live_national_startup_awards",
-    "as_live_incentive_award_for_marriage_with_disabled_p",
-    "as_live_integrated_scheme_on_agriculture_cooperation",
-    "as_live_northeast_bpo_promotion_scheme",
-    "as_live_scheme_for_skill_development_in_esdm_for_dig"
+    "central_live_production_linked_incentive_scheme_tranche_i",
+    "as_live_chief_minister_s_jeevan_jyoti_swaniyojan_yoj",
+    "as_live_karmashree_the_chief_minister_s_award_for_ex"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.9",
-      "total": 114,
+      "version": "2.0.10",
+      "total": 115,
       "active": 56,
-      "closed": 58
+      "closed": 59
     },
     "WB": {
-      "version": "2.0.9",
+      "version": "2.0.10",
       "total": 67,
-      "active": 39,
-      "closed": 28
+      "active": 38,
+      "closed": 29
     },
     "AS": {
-      "version": "2.0.9",
+      "version": "2.0.10",
       "total": 91,
       "active": 60,
       "closed": 31
