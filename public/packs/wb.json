@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.10",
-  "updatedAt": "2026-12-06",
+  "version": "2.0.11",
+  "updatedAt": "2026-12-07",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2998,7 +2998,7 @@
       "id": "wb_live_the_west_bengal_incentive_scheme_state_capit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "The West Bengal Incentive Scheme: State Capital Investment Subsidy",
@@ -3047,7 +3047,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20West%20Bengal%20Incentive%20Scheme%3A%20State%20Capital%20Investment%20Subsidy",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3229,7 +3229,7 @@
       "id": "wb_live_gatidhara_scheme",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Gatidhara Scheme",
@@ -3278,7 +3278,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Gatidhara%20Scheme",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3306,7 +3306,7 @@
       "id": "wb_live_banglar_yuba_sathi",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Banglar Yuba Sathi",
@@ -3355,7 +3355,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Banglar%20Yuba%20Sathi",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3537,7 +3537,7 @@
       "id": "wb_live_annapurna_yojana",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Annapurna Yojana",
@@ -3586,7 +3586,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Annapurna%20Yojana",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3614,7 +3614,7 @@
       "id": "wb_live_banglar_awaas_yojana_bay",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Banglar Awaas Yojana (BAY)",
@@ -3663,7 +3663,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Banglar%20Awaas%20Yojana%20(BAY)",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3691,7 +3691,7 @@
       "id": "wb_live_west_bengal_artisans_financial_benefit_schem",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "West Bengal Artisans Financial Benefit Scheme: Support for Digital Marketing",
@@ -3740,7 +3740,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=West%20Bengal%20Artisans%20Financial%20Benefit%20Scheme%3A%20Support%20for%20Digital%20Marketing",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4076,7 +4076,7 @@
       "id": "wb_live_banglashree_for_micro_small_and_medium_enter",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Banglashree for Micro, Small and Medium Enterprises: Interest Subsidy on Term Loan (IS)",
@@ -4125,7 +4125,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Banglashree%20for%20Micro%2C%20Small%20and%20Medium%20Enterprises%3A%20Interest%20Subsidy%20on%20Term%20Loan%20(IS)",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4153,7 +4153,7 @@
       "id": "wb_live_financial_support_scheme_for_farm_mechanizat",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Support Scheme for Farm Mechanization (FSSM)",
@@ -4202,7 +4202,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Support%20Scheme%20for%20Farm%20Mechanization%20(FSSM)",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4307,7 +4307,7 @@
       "id": "wb_live_credit_linked_subsidy_scheme_for_rural_entre",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Credit Linked Subsidy Scheme for Rural Entrepreneurs to set up Custom Hiring Centres (CHC) of Farm Machinery",
@@ -4356,7 +4356,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Credit%20Linked%20Subsidy%20Scheme%20for%20Rural%20Entrepreneurs%20to%20set%20up%20Custom%20Hiring%20Centres%20(CHC)%20of%20Farm%20Machinery",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4461,7 +4461,7 @@
       "id": "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Farm Machinery Bank (FMB)/Farm Machinery Hub (FMH)",
@@ -4510,7 +4510,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Farm%20Machinery%20Bank%20(FMB)%2FFarm%20Machinery%20Hub%20(FMH)",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4692,7 +4692,7 @@
       "id": "wb_live_tool_purchase_grant_for_the_construction_wor",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Tool Purchase Grant for the Construction Workers",
@@ -4741,7 +4741,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tool%20Purchase%20Grant%20for%20the%20Construction%20Workers",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4769,7 +4769,7 @@
       "id": "wb_live_medical_expenses_treatment_for_major_ailment",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Medical Expenses-Treatment for Major Ailments Including Surgery",
@@ -4818,7 +4818,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Medical%20Expenses-Treatment%20for%20Major%20Ailments%20Including%20Surgery",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4923,7 +4923,7 @@
       "id": "wb_live_funeral_expenses_for_the_construction_worker",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Funeral Expenses for the Construction Workers",
@@ -4972,7 +4972,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Funeral%20Expenses%20for%20the%20Construction%20Workers",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5077,7 +5077,7 @@
       "id": "wb_live_nsap_indira_gandhi_national_old_age_pension_",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "NSAP - Indira Gandhi National Old Age Pension Scheme",
@@ -5126,7 +5126,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=NSAP%20-%20Indira%20Gandhi%20National%20Old%20Age%20Pension%20Scheme",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5693,7 +5693,7 @@
       "id": "wb_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -5742,7 +5742,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5770,7 +5770,7 @@
       "id": "wb_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -5819,7 +5819,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5847,7 +5847,7 @@
       "id": "wb_live_pratyasha_scheme_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pratyasha Scheme- West Bengal",
@@ -5896,7 +5896,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pratyasha%20Scheme-%20West%20Bengal",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5924,7 +5924,7 @@
       "id": "wb_live_west_bengal_freeship_scheme",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "West Bengal Freeship Scheme",
@@ -5973,7 +5973,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=West%20Bengal%20Freeship%20Scheme",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6078,7 +6078,7 @@
       "id": "wb_live_toposili_bandhu_old_age_pension_scheme",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Toposili Bandhu (Old Age Pension) Scheme",
@@ -6127,7 +6127,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Toposili%20Bandhu%20(Old%20Age%20Pension)%20Scheme",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6312,7 +6312,7 @@
       "id": "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "IVRI Institute Scholarship For M.V.Sc. And Ph.D.",
@@ -6364,7 +6364,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=IVRI%20Institute%20Scholarship%20For%20M.V.Sc.%20And%20Ph.D.",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-07",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
