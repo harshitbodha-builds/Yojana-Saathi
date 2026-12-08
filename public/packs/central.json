@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.11",
-  "updatedAt": "2026-12-07",
+  "version": "2.0.12",
+  "updatedAt": "2026-12-08",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -2966,7 +2966,7 @@
       "id": "central_live_prime_minister_s_internship_scheme",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Internship Scheme",
@@ -3009,7 +3009,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Internship%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3037,7 +3037,7 @@
       "id": "central_live_pradhan_mantri_shram_yogi_maan_dhan",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Shram Yogi Maan-dhan",
@@ -3080,7 +3080,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Shram%20Yogi%20Maan-dhan",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3250,7 +3250,7 @@
       "id": "central_live_national_bamboo_mission",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Bamboo Mission",
@@ -3293,7 +3293,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Bamboo%20Mission",
-      "last_verified": "2026-12-06",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3321,7 +3321,7 @@
       "id": "central_live_pm_yasasvi_top_class_college_education_for_o",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students",
@@ -3367,7 +3367,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=PM-YASASVI%3A%20Top%20Class%20College%20Education%20for%20OBC%2C%20EBC%20and%20DNT%20Students",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3395,7 +3395,7 @@
       "id": "central_live_pradhan_mantri_krishi_sinchayee_yojana_per_d",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
@@ -3441,7 +3441,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Krishi%20Sinchayee%20Yojana%3A%20Per%20Drop%20More%20Crop",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3540,7 +3540,7 @@
       "id": "central_live_prime_minister_s_scholarship_scheme_for_rail",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister's Scholarship Scheme for Railway Protection Force",
@@ -3586,7 +3586,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister's%20Scholarship%20Scheme%20for%20Railway%20Protection%20Force",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3614,7 +3614,7 @@
       "id": "central_live_national_means_cum_merit_scholarship_scheme",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Means-cum-Merit Scholarship Scheme",
@@ -3660,7 +3660,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Means-cum-Merit%20Scholarship%20Scheme",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3688,7 +3688,7 @@
       "id": "central_live_national_scholarship_for_post_graduate_studi",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Scholarship For Post Graduate Studies",
@@ -3734,7 +3734,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scholarship%20For%20Post%20Graduate%20Studies",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3984,7 +3984,7 @@
       "id": "central_live_prime_minister_s_scholarship_scheme_for_the_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel",
@@ -4030,7 +4030,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Scholarship%20Scheme%20for%20the%20Wards%20of%20States%2FUTs%20Police%20Personnel",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4129,7 +4129,7 @@
       "id": "central_live_pradhan_mantri_formalisation_of_micro_food_p",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Formalisation Of Micro Food Processing Enterprises",
@@ -4172,7 +4172,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Formalisation%20Of%20Micro%20Food%20Processing%20Enterprises",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4271,7 +4271,7 @@
       "id": "central_live_national_youth_award",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Youth Award",
@@ -4314,7 +4314,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Youth%20Award",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4342,7 +4342,7 @@
       "id": "central_live_pm_surya_ghar_muft_bijli_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "PM – Surya Ghar: Muft Bijli Yojana",
@@ -4385,7 +4385,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=PM%20%E2%80%93%20Surya%20Ghar%3A%20Muft%20Bijli%20Yojana",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4984,7 +4984,7 @@
       "id": "central_live_grant_to_meritorious_wards_of_esm_in_sports_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Grant to Meritorious Wards of ESM in Sports: National / International Level (Sainik Welfare)",
@@ -5027,7 +5027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Grant%20to%20Meritorious%20Wards%20of%20ESM%20in%20Sports%3A%20National%20%2F%20International%20Level%20(Sainik%20Welfare)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5410,7 +5410,7 @@
       "id": "central_live_pradhan_mantri_matsya_sampada_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Matsya Sampada Yojana",
@@ -5453,7 +5453,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Matsya%20Sampada%20Yojana",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5913,7 +5913,7 @@
       "id": "central_live_national_fellowship_scholarship_for_higher_e",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Fellowship & Scholarship For Higher Education Of Scheduled Tribe (ST) Students",
@@ -5959,7 +5959,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Fellowship%20%26%20Scholarship%20For%20Higher%20Education%20Of%20Scheduled%20Tribe%20(ST)%20Students",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6416,7 +6416,7 @@
       "id": "central_live_national_savings_certificates_viii_issue_sch",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Savings Certificates (VIII-Issue) Scheme",
@@ -6459,7 +6459,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Certificates%20(VIII-Issue)%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6487,7 +6487,7 @@
       "id": "central_live_nari_shakti_puraskar_national_award_for_wome",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Nari Shakti Puraskar - National Award for Women",
@@ -6530,7 +6530,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Nari%20Shakti%20Puraskar%20-%20National%20Award%20for%20Women",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6700,7 +6700,7 @@
       "id": "central_live_national_award_for_individual_excellence",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Award for Individual Excellence",
@@ -6743,7 +6743,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Award%20for%20Individual%20Excellence",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6771,7 +6771,7 @@
       "id": "central_live_pradhan_mantri_awas_yojana_urban",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Awas Yojana - Urban",
@@ -6814,7 +6814,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Awas%20Yojana%20-%20Urban",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6842,7 +6842,7 @@
       "id": "central_live_national_post_doctoral_fellowship",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Post Doctoral Fellowship",
@@ -6885,7 +6885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Post%20Doctoral%20Fellowship",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6984,7 +6984,7 @@
       "id": "central_live_pradhan_mantri_kaushal_vikas_yojana_short_te",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Kaushal Vikas Yojana - Short Term Training",
@@ -7027,7 +7027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Kaushal%20Vikas%20Yojana%20-%20Short%20Term%20Training",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7055,7 +7055,7 @@
       "id": "central_live_national_awards_to_teachers",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Awards to Teachers",
@@ -7098,7 +7098,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20to%20Teachers",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7197,7 +7197,7 @@
       "id": "central_live_national_action_plan_for_skill_development_o",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Action Plan for Skill Development of Persons with Disabilities",
@@ -7240,7 +7240,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Action%20Plan%20for%20Skill%20Development%20of%20Persons%20with%20Disabilities",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7981,7 +7981,7 @@
       "id": "central_live_national_talent_scholarship_postgraduate",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Talent Scholarship Postgraduate",
@@ -8027,7 +8027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Talent%20Scholarship%20Postgraduate",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8268,7 +8268,7 @@
       "id": "central_live_national_renewable_energy_fellowship_scheme_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Renewable Energy Fellowship Scheme of the Human Resource Development Programme in New and Renewable Energy",
@@ -8311,7 +8311,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Renewable%20Energy%20Fellowship%20Scheme%20of%20the%20Human%20Resource%20Development%20Programme%20in%20New%20and%20Renewable%20Energy",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8410,7 +8410,7 @@
       "id": "central_live_abdul_kalam_technology_innovation_national_f",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Abdul Kalam Technology Innovation National Fellowship",
@@ -8453,7 +8453,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Abdul%20Kalam%20Technology%20Innovation%20National%20Fellowship",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8481,7 +8481,7 @@
       "id": "central_live_the_prime_minister_s_awards_for_excellence_i",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "The Prime Minister’s Awards for Excellence in Public Administration",
@@ -8524,7 +8524,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20Prime%20Minister%E2%80%99s%20Awards%20for%20Excellence%20in%20Public%20Administration",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8623,7 +8623,7 @@
       "id": "central_live_national_apprenticeship_promotion_scheme_2",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Apprenticeship Promotion Scheme-2",
@@ -8666,7 +8666,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Apprenticeship%20Promotion%20Scheme-2",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8694,7 +8694,7 @@
       "id": "central_live_national_water_awards",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Water Awards",
@@ -8737,7 +8737,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Water%20Awards",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8907,7 +8907,7 @@
       "id": "central_live_pradhan_mantri_dakshta_aur_kushalta_sampann_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH)",
@@ -8950,7 +8950,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Dakshta%20Aur%20Kushalta%20Sampann%20Hitgrahi%20(PM-DAKSH)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9123,7 +9123,7 @@
       "id": "central_live_pradhan_mantri_surakshit_matritva_abhiyan",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Surakshit Matritva Abhiyan",
@@ -9166,7 +9166,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Surakshit%20Matritva%20Abhiyan",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9620,7 +9620,7 @@
       "id": "central_live_national_solar_science_fellowship_programme_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Solar Science Fellowship Programme - myscheme.gov.in",
@@ -9663,7 +9663,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Solar%20Science%20Fellowship%20Programme%20-%20myscheme.gov.in",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9691,7 +9691,7 @@
       "id": "central_live_national_gopal_ratna_award",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Gopal Ratna Award",
@@ -9734,7 +9734,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Gopal%20Ratna%20Award",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9762,7 +9762,7 @@
       "id": "central_live_pradhan_mantri_janjatiya_vikas_mission_pmjvm",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Janjatiya Vikas Mission (PMJVM) - myscheme.gov.in",
@@ -9805,7 +9805,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Janjatiya%20Vikas%20Mission%20(PMJVM)%20-%20myscheme.gov.in",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9978,7 +9978,7 @@
       "id": "central_live_inspire_awards_manak_million_minds_augmentin",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "INSPIRE Awards – MANAK (Million Minds Augmenting National Aspirations and Knowledge)",
@@ -10021,7 +10021,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=INSPIRE%20Awards%20%E2%80%93%20MANAK%20(Million%20Minds%20Augmenting%20National%20Aspirations%20and%20Knowledge)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10049,7 +10049,7 @@
       "id": "central_live_promotion_of_patriotism_national_integration",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Promotion of Patriotism/National Integration/Communal Harmony - Production of Musical Programme or Tiatr",
@@ -10092,7 +10092,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Promotion%20of%20Patriotism%2FNational%20Integration%2FCommunal%20Harmony%20-%20Production%20of%20Musical%20Programme%20or%20Tiatr",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10120,7 +10120,7 @@
       "id": "central_live_national_horticulture_mission_production_of_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Horticulture Mission - Production of Planting Material",
@@ -10163,7 +10163,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Horticulture%20Mission%20-%20Production%20of%20Planting%20Material",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10191,7 +10191,7 @@
       "id": "central_live_national_technology_awards",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Technology Awards",
@@ -10234,7 +10234,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Technology%20Awards",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10262,7 +10262,7 @@
       "id": "central_live_national_awards_for_outstanding_services_in_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Awards For Outstanding Services In The Field Of Prevention Of Alcoholism And Substance (Drug) Abuse: Best Aware",
@@ -10305,7 +10305,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20For%20Outstanding%20Services%20In%20The%20Field%20Of%20Prevention%20Of%20Alcoholism%20And%20Substance%20(Drug)%20Abuse%3A%20Best%20Awareness%20Campaign",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10333,7 +10333,7 @@
       "id": "central_live_national_beekeeping_honey_mission",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Beekeeping & Honey Mission",
@@ -10376,7 +10376,223 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Beekeeping%20%26%20Honey%20Mission",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_national_agriculture_insurance_scheme",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "National Agriculture Insurance Scheme",
+        "bn": "National Agriculture Insurance Scheme",
+        "as": "National Agriculture Insurance Scheme",
+        "hi": "National Agriculture Insurance Scheme",
+        "ne": "National Agriculture Insurance Scheme"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=National%20Agriculture%20Insurance%20Scheme"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Agriculture%20Insurance%20Scheme",
+      "last_verified": "2026-12-08",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_pradhan_mantri_kisan_maandhan_yojana",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Pradhan Mantri Kisan Maandhan Yojana",
+        "bn": "Pradhan Mantri Kisan Maandhan Yojana",
+        "as": "Pradhan Mantri Kisan Maandhan Yojana",
+        "hi": "Pradhan Mantri Kisan Maandhan Yojana",
+        "ne": "Pradhan Mantri Kisan Maandhan Yojana"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "occupation",
+            "op": "==",
+            "value": "farmer"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "land_record"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Kisan%20Maandhan%20Yojana"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Kisan%20Maandhan%20Yojana",
+      "last_verified": "2026-12-08",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "farmers"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_national_savings_time_deposit_td",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "National Savings Time Deposit (TD)",
+        "bn": "National Savings Time Deposit (TD)",
+        "as": "National Savings Time Deposit (TD)",
+        "hi": "National Savings Time Deposit (TD)",
+        "ne": "National Savings Time Deposit (TD)"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Time%20Deposit%20(TD)"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Time%20Deposit%20(TD)",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

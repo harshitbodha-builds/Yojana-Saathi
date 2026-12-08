@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.11",
-  "updatedAt": "2026-12-07",
+  "version": "2.0.12",
+  "updatedAt": "2026-12-08",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3229,7 +3229,7 @@
       "id": "wb_live_gatidhara_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Gatidhara Scheme",
@@ -3278,7 +3278,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Gatidhara%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3306,7 +3306,7 @@
       "id": "wb_live_banglar_yuba_sathi",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Banglar Yuba Sathi",
@@ -3355,7 +3355,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Banglar%20Yuba%20Sathi",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3537,7 +3537,7 @@
       "id": "wb_live_annapurna_yojana",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Annapurna Yojana",
@@ -3586,7 +3586,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Annapurna%20Yojana",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3614,7 +3614,7 @@
       "id": "wb_live_banglar_awaas_yojana_bay",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Banglar Awaas Yojana (BAY)",
@@ -3663,7 +3663,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Banglar%20Awaas%20Yojana%20(BAY)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3845,7 +3845,7 @@
       "id": "wb_live_state_welfare_scheme_for_purohits",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "State Welfare Scheme For Purohits",
@@ -3894,7 +3894,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=State%20Welfare%20Scheme%20For%20Purohits",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4153,7 +4153,7 @@
       "id": "wb_live_financial_support_scheme_for_farm_mechanizat",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Support Scheme for Farm Mechanization (FSSM)",
@@ -4202,7 +4202,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Support%20Scheme%20for%20Farm%20Mechanization%20(FSSM)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4230,7 +4230,7 @@
       "id": "wb_live_death_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Death Benefit",
@@ -4279,7 +4279,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4461,7 +4461,7 @@
       "id": "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Farm Machinery Bank (FMB)/Farm Machinery Hub (FMH)",
@@ -4510,7 +4510,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Farm%20Machinery%20Bank%20(FMB)%2FFarm%20Machinery%20Hub%20(FMH)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5000,7 +5000,7 @@
       "id": "wb_live_chief_minister_floriculture_mission",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Floriculture Mission",
@@ -5049,7 +5049,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Floriculture%20Mission",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5077,7 +5077,7 @@
       "id": "wb_live_nsap_indira_gandhi_national_old_age_pension_",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "NSAP - Indira Gandhi National Old Age Pension Scheme",
@@ -5126,7 +5126,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=NSAP%20-%20Indira%20Gandhi%20National%20Old%20Age%20Pension%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5539,7 +5539,7 @@
       "id": "wb_live_pension_benefit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pension Benefit",
@@ -5588,7 +5588,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pension%20Benefit",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5693,7 +5693,7 @@
       "id": "wb_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -5742,7 +5742,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5770,7 +5770,7 @@
       "id": "wb_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -5819,7 +5819,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6078,7 +6078,7 @@
       "id": "wb_live_toposili_bandhu_old_age_pension_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Toposili Bandhu (Old Age Pension) Scheme",
@@ -6127,7 +6127,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Toposili%20Bandhu%20(Old%20Age%20Pension)%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

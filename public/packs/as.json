@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.11",
-  "updatedAt": "2026-12-07",
+  "version": "2.0.12",
+  "updatedAt": "2026-12-08",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2101,7 +2101,7 @@
       "id": "as_live_bidya_lakshmi_loan",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Bidya Lakshmi Loan",
@@ -2153,7 +2153,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Bidya%20Lakshmi%20Loan",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2495,7 +2495,7 @@
       "id": "as_live_special_incentive_to_obc_meritorious_student",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Special Incentive to OBC Meritorious Students (Boys & Girls)",
@@ -2544,7 +2544,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Special%20Incentive%20to%20OBC%20Meritorious%20Students%20(Boys%20%26%20Girls)",
-      "last_verified": "2026-12-01",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2649,7 +2649,7 @@
       "id": "as_live_distribution_of_tractor_unit_under_cmsguy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Distribution Of Tractor Unit Under CMSGUY",
@@ -2701,7 +2701,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Distribution%20Of%20Tractor%20Unit%20Under%20CMSGUY",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3191,7 +3191,7 @@
       "id": "as_live_chief_minister_floriculture_mission",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Floriculture Mission",
@@ -3240,7 +3240,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Floriculture%20Mission",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3345,7 +3345,7 @@
       "id": "as_live_financial_assistance_for_anm_gnm_technical_c",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for ANM/GNM/Technical Courses",
@@ -3394,7 +3394,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20ANM%2FGNM%2FTechnical%20Courses",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3422,7 +3422,7 @@
       "id": "as_live_film_finance_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Film Finance Scheme",
@@ -3471,7 +3471,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Film%20Finance%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3576,7 +3576,7 @@
       "id": "as_live_cm_s_jibon_anuprerana_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "CM's Jibon Anuprerana Scheme",
@@ -3625,7 +3625,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=CM's%20Jibon%20Anuprerana%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3961,7 +3961,7 @@
       "id": "as_live_aamar_dukan_on_wheels",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Aamar Dukan On Wheels",
@@ -4010,7 +4010,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Aamar%20Dukan%20On%20Wheels",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4038,7 +4038,7 @@
       "id": "as_live_financial_incentive_to_sc_meritorious_boy_st",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Incentive to SC Meritorious Boy Students",
@@ -4087,7 +4087,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Incentive%20to%20SC%20Meritorious%20Boy%20Students",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4115,7 +4115,7 @@
       "id": "as_live_interest_subvention_on_working_capital_under",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "\"Interest Subvention on Working Capital\" under the \"Assam Tea Industries Special Incentives Scheme\"",
@@ -4164,7 +4164,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%22Interest%20Subvention%20on%20Working%20Capital%22%20under%20the%20%22Assam%20Tea%20Industries%20Special%20Incentives%20Scheme%22",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5436,7 +5436,7 @@
       "id": "as_live_one_nation_one_ration_card",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "One Nation One Ration Card",
@@ -5485,7 +5485,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=One%20Nation%20One%20Ration%20Card",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5513,7 +5513,7 @@
       "id": "as_live_nsap_indira_gandhi_national_old_age_pension_",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "NSAP - Indira Gandhi National Old Age Pension Scheme",
@@ -5562,7 +5562,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=NSAP%20-%20Indira%20Gandhi%20National%20Old%20Age%20Pension%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5590,7 +5590,7 @@
       "id": "as_live_price_support_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Price Support Scheme",
@@ -5639,7 +5639,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Price%20Support%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5667,7 +5667,7 @@
       "id": "as_live_pragati_scholarship_scheme_for_girl_students",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pragati Scholarship Scheme For Girl Students (Technical Diploma)",
@@ -5724,7 +5724,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pragati%20Scholarship%20Scheme%20For%20Girl%20Students%20(Technical%20Diploma)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5830,7 +5830,7 @@
       "id": "as_live_prime_minister_s_scholarship_scheme_for_the_",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Scholarship Scheme for the Wards of Central Armed Police Forces & Assam Rifles",
@@ -5882,7 +5882,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Scholarship%20Scheme%20for%20the%20Wards%20of%20Central%20Armed%20Police%20Forces%20%26%20Assam%20Rifles",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5910,7 +5910,7 @@
       "id": "as_live_sarothi_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Sarothi Scheme",
@@ -5959,7 +5959,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Sarothi%20Scheme",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6064,7 +6064,7 @@
       "id": "as_live_pradhan_mantri_ujjwala_yojana",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Ujjwala Yojana",
@@ -6113,7 +6113,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Ujjwala%20Yojana",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6221,7 +6221,7 @@
       "id": "as_live_janani_suraksha_yojana_jsy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Janani Suraksha Yojana (JSY)",
@@ -6270,7 +6270,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Janani%20Suraksha%20Yojana%20(JSY)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7151,7 +7151,7 @@
       "id": "as_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -7200,7 +7200,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7305,7 +7305,7 @@
       "id": "as_live_scheme_for_skill_development_in_esdm_for_dig",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Scheme for ‘Skill Development in ESDM for Digital India’",
@@ -7354,7 +7354,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20for%20%E2%80%98Skill%20Development%20in%20ESDM%20for%20Digital%20India%E2%80%99",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7459,7 +7459,7 @@
       "id": "as_live_exposure_visits_to_the_assam_legislative_ass",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Exposure Visits To The Assam Legislative Assembly",
@@ -7508,7 +7508,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Exposure%20Visits%20To%20The%20Assam%20Legislative%20Assembly",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7613,7 +7613,7 @@
       "id": "as_live_financial_assistance_for_tagore_cultural_com",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Tagore Cultural Complexes (TCC)",
@@ -7662,7 +7662,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Tagore%20Cultural%20Complexes%20(TCC)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7690,7 +7690,7 @@
       "id": "as_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -7739,7 +7739,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7844,7 +7844,7 @@
       "id": "as_live_financial_assistance_for_cultural_activities",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance For Cultural Activities In Performing Arts For Building Grants Including Studio Theatres",
@@ -7893,7 +7893,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20For%20Cultural%20Activities%20In%20Performing%20Arts%20For%20Building%20Grants%20Including%20Studio%20Theatres",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-08",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
