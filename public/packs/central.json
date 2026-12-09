@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.12",
-  "updatedAt": "2026-12-08",
+  "version": "2.0.13",
+  "updatedAt": "2026-12-09",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -3913,7 +3913,7 @@
       "id": "central_live_national_csr_awards",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National CSR Awards",
@@ -3956,7 +3956,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20CSR%20Awards",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4484,7 +4484,7 @@
       "id": "central_live_prime_minister_s_fellowship_for_doctoral_res",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Fellowship for Doctoral Research",
@@ -4527,7 +4527,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Fellowship%20for%20Doctoral%20Research",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5410,7 +5410,7 @@
       "id": "central_live_pradhan_mantri_matsya_sampada_yojana",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Matsya Sampada Yojana",
@@ -5453,7 +5453,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Matsya%20Sampada%20Yojana",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7055,7 +7055,7 @@
       "id": "central_live_national_awards_to_teachers",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Awards to Teachers",
@@ -7098,7 +7098,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20to%20Teachers",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7339,7 +7339,7 @@
       "id": "central_live_pradhan_mantri_bhartiya_janaushadhi_pariyoja",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
@@ -7382,7 +7382,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Bhartiya%20Janaushadhi%20Pariyojana",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8552,7 +8552,7 @@
       "id": "central_live_national_startup_awards",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -8595,7 +8595,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8694,7 +8694,7 @@
       "id": "central_live_national_water_awards",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Water Awards",
@@ -8737,7 +8737,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Water%20Awards",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8836,7 +8836,7 @@
       "id": "central_live_pradhan_mantri_vanbandhu_kalyan_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Vanbandhu Kalyan Yojana",
@@ -8879,7 +8879,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Vanbandhu%20Kalyan%20Yojana",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9833,7 +9833,7 @@
       "id": "central_live_national_energy_conservation_award",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Energy Conservation Award",
@@ -9876,7 +9876,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Energy%20Conservation%20Award",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-09",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
