@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.13",
-  "updatedAt": "2026-12-09",
+  "version": "2.0.14",
+  "updatedAt": "2026-12-10",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -3913,7 +3913,7 @@
       "id": "central_live_national_csr_awards",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National CSR Awards",
@@ -3956,7 +3956,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20CSR%20Awards",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4984,7 +4984,7 @@
       "id": "central_live_grant_to_meritorious_wards_of_esm_in_sports_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Grant to Meritorious Wards of ESM in Sports: National / International Level (Sainik Welfare)",
@@ -5027,7 +5027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Grant%20to%20Meritorious%20Wards%20of%20ESM%20in%20Sports%3A%20National%20%2F%20International%20Level%20(Sainik%20Welfare)",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5410,7 +5410,7 @@
       "id": "central_live_pradhan_mantri_matsya_sampada_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Matsya Sampada Yojana",
@@ -5453,7 +5453,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Matsya%20Sampada%20Yojana",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7055,7 +7055,7 @@
       "id": "central_live_national_awards_to_teachers",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Awards to Teachers",
@@ -7098,7 +7098,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20to%20Teachers",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8694,7 +8694,7 @@
       "id": "central_live_national_water_awards",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Water Awards",
@@ -8737,7 +8737,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Water%20Awards",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9904,7 +9904,7 @@
       "id": "central_live_national_mission_for_sustainable_agriculture",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Mission For Sustainable Agriculture-Parmparagat Krishi Vikas Yojana (NMSA-PKVY)",
@@ -9950,7 +9950,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Mission%20For%20Sustainable%20Agriculture-Parmparagat%20Krishi%20Vikas%20Yojana%20(NMSA-PKVY)",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10593,6 +10593,148 @@
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Time%20Deposit%20(TD)",
       "last_verified": "2026-12-08",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_travel_grant_to_academicians_scientists_to_g",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Travel Grant to Academicians / Scientists to Give Oral Presentation in National/ International Conferences/ Seminars/ Wo",
+        "bn": "Travel Grant to Academicians / Scientists to Give Oral Presentation in National/ International Conferences/ Seminars/ Wo",
+        "as": "Travel Grant to Academicians / Scientists to Give Oral Presentation in National/ International Conferences/ Seminars/ Wo",
+        "hi": "Travel Grant to Academicians / Scientists to Give Oral Presentation in National/ International Conferences/ Seminars/ Wo",
+        "ne": "Travel Grant to Academicians / Scientists to Give Oral Presentation in National/ International Conferences/ Seminars/ Wo"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Travel%20Grant%20to%20Academicians%20%2F%20Scientists%20to%20Give%20Oral%20Presentation%20in%20National%2F%20International%20Conferences%2F%20Seminars%2F%20Workshops%2F%20Symposia%20etc"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Travel%20Grant%20to%20Academicians%20%2F%20Scientists%20to%20Give%20Oral%20Presentation%20in%20National%2F%20International%20Conferences%2F%20Seminars%2F%20Workshops%2F%20Symposia%20etc",
+      "last_verified": "2026-12-10",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_dr_babasaheb_ambedkar_udyog_uday_yojana_assi",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (Nation",
+        "bn": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (Nation",
+        "as": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (Nation",
+        "hi": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (Nation",
+        "ne": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (Nation"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Dr.Babasaheb%20Ambedkar%20Udyog%20Uday%20Yojana%3A%20Assistance%20to%20MSME%20Manufacturing%20Sector%20Participation%20in%20the%20Exhibition%20(National%20and%20International)"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Dr.Babasaheb%20Ambedkar%20Udyog%20Uday%20Yojana%3A%20Assistance%20to%20MSME%20Manufacturing%20Sector%20Participation%20in%20the%20Exhibition%20(National%20and%20International)",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

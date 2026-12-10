@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.13",
-  "updatedAt": "2026-12-09",
+  "version": "2.0.14",
+  "updatedAt": "2026-12-10",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -4461,7 +4461,7 @@
       "id": "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Farm Machinery Bank (FMB)/Farm Machinery Hub (FMH)",
@@ -4510,7 +4510,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Farm%20Machinery%20Bank%20(FMB)%2FFarm%20Machinery%20Hub%20(FMH)",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4538,7 +4538,7 @@
       "id": "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "West Bengal Bhabishyat Credit Card Scheme (WBBCCS)",
@@ -4587,7 +4587,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=West%20Bengal%20Bhabishyat%20Credit%20Card%20Scheme%20(WBBCCS)",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-10",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

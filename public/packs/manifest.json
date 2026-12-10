@@ -1,51 +1,54 @@
 {
-  "updatedAt": "2026-12-09T13:34:34.737Z",
+  "updatedAt": "2026-12-10T16:00:19.527Z",
   "sourcesChecked": [
     "myscheme.gov.in (West Bengal)",
+    "myscheme.gov.in (Assam)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
-  "added": [],
+  "added": [
+    "central_live_travel_grant_to_academicians_scientists_to_g",
+    "central_live_dr_babasaheb_ambedkar_udyog_uday_yojana_assi",
+    "as_live_swachh_bharat_mission_urban_2_0"
+  ],
   "closed": [
-    "central_live_national_csr_awards",
-    "central_live_prime_minister_s_fellowship_for_doctoral_res",
-    "central_live_pradhan_mantri_matsya_sampada_yojana",
-    "central_live_national_awards_to_teachers",
-    "central_live_national_startup_awards",
-    "central_live_national_water_awards",
-    "central_live_national_energy_conservation_award",
-    "wb_live_accidental_benefit",
-    "wb_live_incentive_scheme_for_msmes_in_powerloom_sect",
-    "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
-    "wb_live_pension_benefit",
-    "wb_live_west_bengal_textile_incentive_scheme_incenti"
+    "central_live_grant_to_meritorious_wards_of_esm_in_sports_",
+    "central_live_national_mission_for_sustainable_agriculture",
+    "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
+    "as_live_inter_state_border_areas_development_program",
+    "as_live_karmashree_the_chief_minister_s_award_for_ex",
+    "as_live_national_startup_awards"
   ],
   "reactivated": [
-    "central_live_pradhan_mantri_bhartiya_janaushadhi_pariyoja",
-    "central_live_pradhan_mantri_vanbandhu_kalyan_yojana",
-    "wb_live_west_bengal_textile_incentive_scheme_subsidy",
-    "wb_live_death_benefit",
-    "wb_live_swachh_bharat_mission_urban_2_0",
-    "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph"
+    "central_live_national_csr_awards",
+    "central_live_pradhan_mantri_matsya_sampada_yojana",
+    "central_live_national_awards_to_teachers",
+    "central_live_national_water_awards",
+    "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
+    "as_live_special_incentive_to_obc_meritorious_student",
+    "as_live_pre_matric_post_matric_scholarship",
+    "as_live_maternity_benefit_a_b_o_c_w_w_b",
+    "as_live_ishan_uday_special_scholarship_scheme_for_no",
+    "as_live_scheme_for_financial_assistance_for_veteran_"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.13",
-      "total": 130,
-      "active": 55,
-      "closed": 75
+      "version": "2.0.14",
+      "total": 132,
+      "active": 59,
+      "closed": 73
     },
     "WB": {
-      "version": "2.0.13",
+      "version": "2.0.14",
       "total": 67,
       "active": 27,
       "closed": 40
     },
     "AS": {
-      "version": "2.0.12",
-      "total": 91,
-      "active": 37,
-      "closed": 54
+      "version": "2.0.13",
+      "total": 92,
+      "active": 40,
+      "closed": 52
     }
   }
 }
