@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.13",
-  "updatedAt": "2026-12-10",
+  "version": "2.0.14",
+  "updatedAt": "2026-12-11",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -3191,7 +3191,7 @@
       "id": "as_live_chief_minister_floriculture_mission",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Floriculture Mission",
@@ -3240,7 +3240,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Floriculture%20Mission",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6298,7 +6298,7 @@
       "id": "as_live_scheme_of_scholarship_for_sainik_schools",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Scheme of Scholarship for Sainik Schools",
@@ -6350,7 +6350,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20of%20Scholarship%20for%20Sainik%20Schools",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6763,7 +6763,7 @@
       "id": "as_live_inter_state_border_areas_development_program",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Inter-state Border Areas Development Programme",
@@ -6812,7 +6812,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Inter-state%20Border%20Areas%20Development%20Programme",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6994,7 +6994,7 @@
       "id": "as_live_national_startup_awards",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -7043,7 +7043,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7382,7 +7382,7 @@
       "id": "as_live_journalist_s_medical_welfare_scheme_assam",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Journalist's Medical Welfare Scheme - Assam",
@@ -7431,7 +7431,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Journalist's%20Medical%20Welfare%20Scheme%20-%20Assam",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7690,7 +7690,7 @@
       "id": "as_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -7739,7 +7739,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7971,6 +7971,83 @@
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swachh%20Bharat%20Mission%20%E2%80%93%20Urban%202.0",
       "last_verified": "2026-12-10",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Assam)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "as_live_death_benefit_a_b_o_c_w_w_b",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Death Benefit (A.B.O.C.W.W.B)",
+        "bn": "Death Benefit (A.B.O.C.W.W.B)",
+        "as": "Death Benefit (A.B.O.C.W.W.B)",
+        "hi": "Death Benefit (A.B.O.C.W.W.B)",
+        "ne": "Death Benefit (A.B.O.C.W.W.B)"
+      },
+      "benefit": {
+        "en": "Official Assam welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "আসাম সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "অসম চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Assam की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Assam को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "AS"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo",
+          "dc_office"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit%20(A.B.O.C.W.W.B)"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit%20(A.B.O.C.W.W.B)",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [

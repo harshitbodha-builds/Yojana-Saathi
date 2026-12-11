@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.14",
-  "updatedAt": "2026-12-10",
+  "version": "2.0.15",
+  "updatedAt": "2026-12-11",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -3688,7 +3688,7 @@
       "id": "central_live_national_scholarship_for_post_graduate_studi",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Scholarship For Post Graduate Studies",
@@ -3734,7 +3734,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scholarship%20For%20Post%20Graduate%20Studies",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5410,7 +5410,7 @@
       "id": "central_live_pradhan_mantri_matsya_sampada_yojana",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Matsya Sampada Yojana",
@@ -5453,7 +5453,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Matsya%20Sampada%20Yojana",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7339,7 +7339,7 @@
       "id": "central_live_pradhan_mantri_bhartiya_janaushadhi_pariyoja",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
@@ -7382,7 +7382,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Bhartiya%20Janaushadhi%20Pariyojana",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8552,7 +8552,7 @@
       "id": "central_live_national_startup_awards",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -8595,7 +8595,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9691,7 +9691,7 @@
       "id": "central_live_national_gopal_ratna_award",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Gopal Ratna Award",
@@ -9734,7 +9734,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Gopal%20Ratna%20Award",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10620,7 +10620,7 @@
       "id": "central_live_travel_grant_to_academicians_scientists_to_g",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Travel Grant to Academicians / Scientists to Give Oral Presentation in National/ International Conferences/ Seminars/ Wo",
@@ -10663,7 +10663,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Travel%20Grant%20to%20Academicians%20%2F%20Scientists%20to%20Give%20Oral%20Presentation%20in%20National%2F%20International%20Conferences%2F%20Seminars%2F%20Workshops%2F%20Symposia%20etc",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10691,7 +10691,7 @@
       "id": "central_live_dr_babasaheb_ambedkar_udyog_uday_yojana_assi",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance to MSME Manufacturing Sector Participation in the Exhibition (Nation",
@@ -10734,7 +10734,78 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Dr.Babasaheb%20Ambedkar%20Udyog%20Uday%20Yojana%3A%20Assistance%20to%20MSME%20Manufacturing%20Sector%20Participation%20in%20the%20Exhibition%20(National%20and%20International)",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-11",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_pm_street_vendor_s_atmanirbhar_nidhi_pm_svan",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)",
+        "bn": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)",
+        "as": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)",
+        "hi": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)",
+        "ne": "PM Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi)"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=PM%20Street%20Vendor%E2%80%99s%20AtmaNirbhar%20Nidhi%20(PM%20SVANidhi)"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=PM%20Street%20Vendor%E2%80%99s%20AtmaNirbhar%20Nidhi%20(PM%20SVANidhi)",
+      "last_verified": "2026-12-11",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
