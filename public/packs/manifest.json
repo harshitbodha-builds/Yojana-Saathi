@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T17:06:19.231Z",
+  "updatedAt": "2026-12-12T16:03:41.753Z",
   "sourcesChecked": [
     "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Assam)",
@@ -7,55 +7,43 @@
     "official_portal_liveness"
   ],
   "added": [
-    "central_live_pm_street_vendor_s_atmanirbhar_nidhi_pm_svan",
-    "wb_live_maternity_benefit",
-    "wb_live_free_travel_for_people_with_dementia",
-    "wb_live_pg_2026_myscheme_gov_in",
-    "as_live_death_benefit_a_b_o_c_w_w_b"
+    "central_live_mahatma_gandhi_national_rural_employment_gua",
+    "central_live_national_livestock_mission_genetic_improveme"
   ],
   "closed": [
-    "central_live_national_scholarship_for_post_graduate_studi",
-    "central_live_pradhan_mantri_matsya_sampada_yojana",
-    "central_live_pradhan_mantri_bhartiya_janaushadhi_pariyoja",
-    "central_live_travel_grant_to_academicians_scientists_to_g",
-    "central_live_dr_babasaheb_ambedkar_udyog_uday_yojana_assi",
-    "wb_live_cost_of_spectacle_for_the_construction_worke",
-    "wb_live_improved_cultivation_and_advanced_retting_ex",
-    "wb_live_financial_assistance_for_education_of_self_c",
-    "as_live_journalist_s_medical_welfare_scheme_assam",
-    "as_live_improved_cultivation_and_advanced_retting_ex",
-    "wb_sikshashree"
+    "central_live_tagore_national_fellowship_for_cultural_rese",
+    "central_live_national_youth_award",
+    "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
+    "wb_live_pg_2026_myscheme_gov_in",
+    "as_live_development_of_playfield_under_cmsguy"
   ],
   "reactivated": [
-    "central_live_national_startup_awards",
-    "central_live_national_gopal_ratna_award",
-    "wb_live_accidental_benefit",
-    "wb_live_incentive_scheme_for_msmes_in_powerloom_sect",
-    "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
-    "wb_live_chief_minister_floriculture_mission",
-    "as_live_chief_minister_floriculture_mission",
-    "as_live_scheme_of_scholarship_for_sainik_schools",
-    "as_live_inter_state_border_areas_development_program",
-    "as_live_national_startup_awards"
+    "central_live_national_scholarship_for_post_graduate_studi",
+    "central_live_pradhan_mantri_matsya_sampada_yojana",
+    "central_live_pradhan_mantri_virasat_ka_samvardhan",
+    "wb_live_tool_purchase_grant_for_the_construction_wor",
+    "wb_live_improved_cultivation_and_advanced_retting_ex",
+    "as_live_disability_pension_a_b_o_c_w_w_b",
+    "as_live_improved_cultivation_and_advanced_retting_ex"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.15",
-      "total": 133,
-      "active": 57,
-      "closed": 76
+      "version": "2.0.16",
+      "total": 135,
+      "active": 60,
+      "closed": 75
     },
     "WB": {
-      "version": "2.0.15",
+      "version": "2.0.16",
       "total": 70,
       "active": 30,
       "closed": 40
     },
     "AS": {
-      "version": "2.0.14",
+      "version": "2.0.15",
       "total": 93,
-      "active": 43,
-      "closed": 50
+      "active": 44,
+      "closed": 49
     }
   }
 }

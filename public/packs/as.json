@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.14",
-  "updatedAt": "2026-12-11",
+  "version": "2.0.15",
+  "updatedAt": "2026-12-12",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -3653,7 +3653,7 @@
       "id": "as_live_development_of_playfield_under_cmsguy",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Development Of Playfield Under CMSGUY",
@@ -3702,7 +3702,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Development%20Of%20Playfield%20Under%20CMSGUY",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-12",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4423,7 +4423,7 @@
       "id": "as_live_disability_pension_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Disability Pension (A.B.O.C.W.W.B)",
@@ -4475,7 +4475,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Disability%20Pension%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-12",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7690,7 +7690,7 @@
       "id": "as_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -7739,7 +7739,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-12",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
