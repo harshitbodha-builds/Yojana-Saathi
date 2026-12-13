@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.15",
-  "updatedAt": "2026-12-12",
+  "version": "2.0.16",
+  "updatedAt": "2026-12-13",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -3114,7 +3114,7 @@
       "id": "as_live_promotion_and_development_of_tea_tourism_inf",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Promotion And Development Of Tea Tourism Infrastructure In Assam",
@@ -3163,7 +3163,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Promotion%20And%20Development%20Of%20Tea%20Tourism%20Infrastructure%20In%20Assam",
-      "last_verified": "2026-12-01",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4891,7 +4891,7 @@
       "id": "as_live_maternity_benefit_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit (A.B.O.C.W.W.B)",
@@ -4940,7 +4940,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5356,7 +5356,7 @@
       "id": "as_live_ishan_uday_special_scholarship_scheme_for_no",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
@@ -5408,7 +5408,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%E2%80%9CIshan%20Uday%E2%80%9D%20Special%20Scholarship%20Scheme%20For%20North%20Eastern%20Region",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5590,7 +5590,7 @@
       "id": "as_live_price_support_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Price Support Scheme",
@@ -5639,7 +5639,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Price%20Support%20Scheme",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6763,7 +6763,7 @@
       "id": "as_live_inter_state_border_areas_development_program",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Inter-state Border Areas Development Programme",
@@ -6812,7 +6812,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Inter-state%20Border%20Areas%20Development%20Programme",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6840,7 +6840,7 @@
       "id": "as_live_karmashree_the_chief_minister_s_award_for_ex",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "KARMASHREE- The Chief Minister's Award For Excellence In Public Administration",
@@ -6889,7 +6889,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=KARMASHREE-%20The%20Chief%20Minister's%20Award%20For%20Excellence%20In%20Public%20Administration",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7071,7 +7071,7 @@
       "id": "as_live_incentive_award_for_marriage_with_disabled_p",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Incentive Award For Marriage With Disabled Person",
@@ -7123,7 +7123,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Incentive%20Award%20For%20Marriage%20With%20Disabled%20Person",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7382,7 +7382,7 @@
       "id": "as_live_journalist_s_medical_welfare_scheme_assam",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Journalist's Medical Welfare Scheme - Assam",
@@ -7431,7 +7431,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Journalist's%20Medical%20Welfare%20Scheme%20-%20Assam",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [

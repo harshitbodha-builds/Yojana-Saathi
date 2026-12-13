@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.16",
-  "updatedAt": "2026-12-12",
+  "version": "2.0.17",
+  "updatedAt": "2026-12-13",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -3762,7 +3762,7 @@
       "id": "central_live_national_handloom_development_programme_nhdp",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Handloom Development Programme (NHDP): Scholarship Component",
@@ -3813,7 +3813,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Handloom%20Development%20Programme%20(NHDP)%3A%20Scholarship%20Component",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4271,7 +4271,7 @@
       "id": "central_live_national_youth_award",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Youth Award",
@@ -4314,7 +4314,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Youth%20Award",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4842,7 +4842,7 @@
       "id": "central_live_atal_sneh_yojana",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Atal Sneh Yojana",
@@ -4885,7 +4885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Sneh%20Yojana",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5842,7 +5842,7 @@
       "id": "central_live_pradhan_mantri_virasat_ka_samvardhan",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Virasat ka Samvardhan",
@@ -5885,7 +5885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Virasat%20ka%20Samvardhan",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9833,7 +9833,7 @@
       "id": "central_live_national_energy_conservation_award",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Energy Conservation Award",
@@ -9876,7 +9876,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Energy%20Conservation%20Award",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9904,7 +9904,7 @@
       "id": "central_live_national_mission_for_sustainable_agriculture",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Mission For Sustainable Agriculture-Parmparagat Krishi Vikas Yojana (NMSA-PKVY)",
@@ -9950,7 +9950,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Mission%20For%20Sustainable%20Agriculture-Parmparagat%20Krishi%20Vikas%20Yojana%20(NMSA-PKVY)",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10833,7 +10833,7 @@
       "id": "central_live_mahatma_gandhi_national_rural_employment_gua",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Mahatma Gandhi National Rural Employment Guarantee Act",
@@ -10876,7 +10876,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Mahatma%20Gandhi%20National%20Rural%20Employment%20Guarantee%20Act",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-13",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

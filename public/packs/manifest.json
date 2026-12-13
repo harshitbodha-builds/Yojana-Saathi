@@ -1,49 +1,55 @@
 {
-  "updatedAt": "2026-12-12T16:03:41.753Z",
+  "updatedAt": "2026-12-13T14:59:59.313Z",
   "sourcesChecked": [
     "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Assam)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
-  "added": [
-    "central_live_mahatma_gandhi_national_rural_employment_gua",
-    "central_live_national_livestock_mission_genetic_improveme"
-  ],
+  "added": [],
   "closed": [
-    "central_live_tagore_national_fellowship_for_cultural_rese",
-    "central_live_national_youth_award",
-    "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
-    "wb_live_pg_2026_myscheme_gov_in",
-    "as_live_development_of_playfield_under_cmsguy"
+    "central_live_national_handloom_development_programme_nhdp",
+    "central_live_atal_sneh_yojana",
+    "central_live_pradhan_mantri_virasat_ka_samvardhan",
+    "central_live_mahatma_gandhi_national_rural_employment_gua",
+    "wb_live_matsya_jeebi_credit_card_mjcc",
+    "wb_live_maternity_benefit",
+    "as_live_promotion_and_development_of_tea_tourism_inf",
+    "as_live_maternity_benefit_a_b_o_c_w_w_b",
+    "as_live_ishan_uday_special_scholarship_scheme_for_no",
+    "as_live_price_support_scheme",
+    "as_live_inter_state_border_areas_development_program"
   ],
   "reactivated": [
-    "central_live_national_scholarship_for_post_graduate_studi",
-    "central_live_pradhan_mantri_matsya_sampada_yojana",
-    "central_live_pradhan_mantri_virasat_ka_samvardhan",
-    "wb_live_tool_purchase_grant_for_the_construction_wor",
-    "wb_live_improved_cultivation_and_advanced_retting_ex",
-    "as_live_disability_pension_a_b_o_c_w_w_b",
-    "as_live_improved_cultivation_and_advanced_retting_ex"
+    "central_live_national_youth_award",
+    "central_live_national_energy_conservation_award",
+    "central_live_national_mission_for_sustainable_agriculture",
+    "wb_live_cost_of_spectacle_for_the_construction_worke",
+    "wb_live_west_bengal_bhabishyat_credit_card_scheme_wb",
+    "wb_live_medical_expenses_treatment_for_major_ailment",
+    "wb_live_financial_assistance_for_education_of_self_c",
+    "as_live_karmashree_the_chief_minister_s_award_for_ex",
+    "as_live_incentive_award_for_marriage_with_disabled_p",
+    "as_live_journalist_s_medical_welfare_scheme_assam"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.16",
+      "version": "2.0.17",
       "total": 135,
-      "active": 60,
-      "closed": 75
+      "active": 59,
+      "closed": 76
     },
     "WB": {
-      "version": "2.0.16",
+      "version": "2.0.17",
       "total": 70,
-      "active": 30,
-      "closed": 40
+      "active": 32,
+      "closed": 38
     },
     "AS": {
-      "version": "2.0.15",
+      "version": "2.0.16",
       "total": 93,
-      "active": 44,
-      "closed": 49
+      "active": 42,
+      "closed": 51
     }
   }
 }
