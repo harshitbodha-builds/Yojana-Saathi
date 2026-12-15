@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.17",
-  "updatedAt": "2026-12-14",
+  "version": "2.0.18",
+  "updatedAt": "2026-12-15",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2261,7 +2261,7 @@
       "id": "as_live_swami_vivekananda_assam_youth_empowerment",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Swami Vivekananda Assam Youth Empowerment",
@@ -2310,7 +2310,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swami%20Vivekananda%20Assam%20Youth%20Empowerment",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2418,7 +2418,7 @@
       "id": "as_live_interest_subvention_scheme_for_housing_loan_",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Interest Subvention Scheme For Housing Loan For Regular State Government Employee Under APUN GHAR",
@@ -2467,7 +2467,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Interest%20Subvention%20Scheme%20For%20Housing%20Loan%20For%20Regular%20State%20Government%20Employee%20Under%20APUN%20GHAR",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2649,7 +2649,7 @@
       "id": "as_live_distribution_of_tractor_unit_under_cmsguy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Distribution Of Tractor Unit Under CMSGUY",
@@ -2701,7 +2701,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Distribution%20Of%20Tractor%20Unit%20Under%20CMSGUY",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3268,7 +3268,7 @@
       "id": "as_live_integrated_horticulture_development",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Horticulture Development",
@@ -3317,7 +3317,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Horticulture%20Development",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3807,7 +3807,7 @@
       "id": "as_live_financial_assistance_for_upsc_apsc_mains_exa",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for UPSC/APSC Mains Exam",
@@ -3856,7 +3856,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20UPSC%2FAPSC%20Mains%20Exam",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4346,7 +4346,7 @@
       "id": "as_live_assam_arogya_nidhi_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Assam Arogya Nidhi Scheme",
@@ -4395,7 +4395,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Assam%20Arogya%20Nidhi%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4891,7 +4891,7 @@
       "id": "as_live_maternity_benefit_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit (A.B.O.C.W.W.B)",
@@ -4940,7 +4940,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5356,7 +5356,7 @@
       "id": "as_live_ishan_uday_special_scholarship_scheme_for_no",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
@@ -5408,7 +5408,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%E2%80%9CIshan%20Uday%E2%80%9D%20Special%20Scholarship%20Scheme%20For%20North%20Eastern%20Region",
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6141,7 +6141,7 @@
       "id": "as_live_financial_support_to_the_students_of_n_e_r_f",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Support To The Students Of N.E.R For Higher Professional Courses (NEC Merit Scholarship)",
@@ -6193,7 +6193,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Support%20To%20The%20Students%20Of%20N.E.R%20For%20Higher%20Professional%20Courses%20(NEC%20Merit%20Scholarship)",
-      "last_verified": "2026-12-06",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6609,7 +6609,7 @@
       "id": "as_live_chief_minister_s_free_diagnostic_services",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister’s Free Diagnostic Services",
@@ -6658,7 +6658,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%E2%80%99s%20Free%20Diagnostic%20Services",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6994,7 +6994,7 @@
       "id": "as_live_national_startup_awards",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -7043,7 +7043,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7459,7 +7459,7 @@
       "id": "as_live_exposure_visits_to_the_assam_legislative_ass",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Exposure Visits To The Assam Legislative Assembly",
@@ -7508,7 +7508,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Exposure%20Visits%20To%20The%20Assam%20Legislative%20Assembly",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-15",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
