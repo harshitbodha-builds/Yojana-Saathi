@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.19",
-  "updatedAt": "2026-12-15",
+  "version": "2.0.20",
+  "updatedAt": "2026-12-16",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2998,7 +2998,7 @@
       "id": "wb_live_the_west_bengal_incentive_scheme_state_capit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "The West Bengal Incentive Scheme: State Capital Investment Subsidy",
@@ -3047,7 +3047,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20West%20Bengal%20Incentive%20Scheme%3A%20State%20Capital%20Investment%20Subsidy",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4307,7 +4307,7 @@
       "id": "wb_live_credit_linked_subsidy_scheme_for_rural_entre",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Credit Linked Subsidy Scheme for Rural Entrepreneurs to set up Custom Hiring Centres (CHC) of Farm Machinery",
@@ -4356,7 +4356,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Credit%20Linked%20Subsidy%20Scheme%20for%20Rural%20Entrepreneurs%20to%20set%20up%20Custom%20Hiring%20Centres%20(CHC)%20of%20Farm%20Machinery",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5000,7 +5000,7 @@
       "id": "wb_live_chief_minister_floriculture_mission",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Floriculture Mission",
@@ -5049,7 +5049,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Floriculture%20Mission",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5154,7 +5154,7 @@
       "id": "wb_live_matsya_jeebi_credit_card_mjcc",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Matsya Jeebi Credit Card (MJCC)",
@@ -5203,7 +5203,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Matsya%20Jeebi%20Credit%20Card%20(MJCC)",
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5385,7 +5385,7 @@
       "id": "wb_live_breed_improvement_through_artificial_insemin",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Breed Improvement through Artificial Insemination",
@@ -5434,7 +5434,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Breed%20Improvement%20through%20Artificial%20Insemination",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5616,7 +5616,7 @@
       "id": "wb_live_community_canning_training_on_fruit_preserva",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Community Canning & Training On Fruit Preservation",
@@ -5665,7 +5665,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Community%20Canning%20%26%20Training%20On%20Fruit%20Preservation",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6312,7 +6312,7 @@
       "id": "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "IVRI Institute Scholarship For M.V.Sc. And Ph.D.",
@@ -6364,7 +6364,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=IVRI%20Institute%20Scholarship%20For%20M.V.Sc.%20And%20Ph.D.",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
