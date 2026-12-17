@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.20",
-  "updatedAt": "2026-12-16",
+  "version": "2.0.21",
+  "updatedAt": "2026-12-17",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -6677,6 +6677,83 @@
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
         "housing_seekers"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "wb_live_dr_ambedkar_medical_aid_scheme_revised_2009",
+      "level": "state",
+      "state": "WB",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Dr. Ambedkar Medical Aid Scheme (Revised – 2009)",
+        "bn": "Dr. Ambedkar Medical Aid Scheme (Revised – 2009)",
+        "as": "Dr. Ambedkar Medical Aid Scheme (Revised – 2009)",
+        "hi": "Dr. Ambedkar Medical Aid Scheme (Revised – 2009)",
+        "ne": "Dr. Ambedkar Medical Aid Scheme (Revised – 2009)"
+      },
+      "benefit": {
+        "en": "Official West Bengal welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "পশ্চিমবঙ্গ সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "পশ্চিমবংগ চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "West Bengal की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "West Bengal को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "WB"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "duare_sarkar",
+          "bdo",
+          "csc"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Dr.%20Ambedkar%20Medical%20Aid%20Scheme%20(Revised%20%E2%80%93%202009)"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Dr.%20Ambedkar%20Medical%20Aid%20Scheme%20(Revised%20%E2%80%93%202009)",
+      "last_verified": "2026-12-17",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (West Bengal)",
+      "target_groups": [
+        "bpl_low_income"
       ],
       "steps": {
         "en": [
