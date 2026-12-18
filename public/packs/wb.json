@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.21",
-  "updatedAt": "2026-12-17",
+  "version": "2.0.22",
+  "updatedAt": "2026-12-18",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2998,7 +2998,7 @@
       "id": "wb_live_the_west_bengal_incentive_scheme_state_capit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "The West Bengal Incentive Scheme: State Capital Investment Subsidy",
@@ -3047,7 +3047,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20West%20Bengal%20Incentive%20Scheme%3A%20State%20Capital%20Investment%20Subsidy",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4153,7 +4153,7 @@
       "id": "wb_live_financial_support_scheme_for_farm_mechanizat",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Support Scheme for Farm Mechanization (FSSM)",
@@ -4202,7 +4202,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Support%20Scheme%20for%20Farm%20Mechanization%20(FSSM)",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4923,7 +4923,7 @@
       "id": "wb_live_funeral_expenses_for_the_construction_worker",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Funeral Expenses for the Construction Workers",
@@ -4972,7 +4972,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Funeral%20Expenses%20for%20the%20Construction%20Workers",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5770,7 +5770,7 @@
       "id": "wb_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -5819,7 +5819,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6078,7 +6078,7 @@
       "id": "wb_live_toposili_bandhu_old_age_pension_scheme",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Toposili Bandhu (Old Age Pension) Scheme",
@@ -6127,7 +6127,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Toposili%20Bandhu%20(Old%20Age%20Pension)%20Scheme",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

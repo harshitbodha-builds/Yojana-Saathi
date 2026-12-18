@@ -1,50 +1,59 @@
 {
-  "updatedAt": "2026-12-17T07:45:48.042Z",
+  "updatedAt": "2026-12-18T07:08:15.934Z",
   "sourcesChecked": [
-    "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Assam)",
+    "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
   "added": [
-    "wb_live_dr_ambedkar_medical_aid_scheme_revised_2009",
-    "as_live_dr_ambedkar_medical_aid_scheme_revised_2009"
+    "as_live_pradhan_mantri_gram_sadak_yojana"
   ],
   "closed": [
-    "central_live_national_youth_award",
-    "central_live_pm_surya_ghar_muft_bijli_yojana",
-    "central_live_pradhan_mantri_matsya_sampada_yojana",
-    "central_live_national_savings_certificates_viii_issue_sch",
-    "as_live_inter_state_border_areas_development_program",
-    "as_live_mukhya_mantrir_eti_koli_duti_paat"
+    "central_live_tagore_national_fellowship_for_cultural_rese",
+    "central_live_national_post_doctoral_fellowship",
+    "central_live_deendayal_antyodaya_yojana_national_rural_li",
+    "central_live_pradhan_mantri_surakshit_matritva_abhiyan",
+    "central_live_national_grassroots_innovation_and_outstandi",
+    "central_live_production_linked_incentive_pli_scheme_for_n",
+    "wb_live_the_west_bengal_incentive_scheme_state_capit",
+    "wb_live_financial_support_scheme_for_farm_mechanizat",
+    "wb_live_funeral_expenses_for_the_construction_worker",
+    "wb_live_improved_cultivation_and_advanced_retting_ex",
+    "wb_live_toposili_bandhu_old_age_pension_scheme",
+    "as_live_film_finance_scheme",
+    "as_live_karmashree_the_chief_minister_s_award_for_ex",
+    "as_live_improved_cultivation_and_advanced_retting_ex"
   ],
   "reactivated": [
-    "central_live_national_scholarship_for_post_graduate_studi",
-    "central_live_national_handloom_development_programme_nhdp",
-    "central_live_pradhan_mantri_kaushal_vikas_yojana_short_te",
-    "central_live_national_livestock_mission_genetic_improveme",
-    "central_live_honor_encouragement_of_national_internationa",
-    "as_live_interest_subvention_scheme_for_housing_loan_",
-    "as_live_swahid_dayal_das_panika_swaniyojan_achoni"
+    "central_live_pradhan_mantri_matsya_sampada_yojana",
+    "central_live_national_savings_certificates_viii_issue_sch",
+    "central_live_tanariri_music_awards_festival_and_awards_na",
+    "as_live_combined_merit_scholarship",
+    "as_live_development_of_playfield_under_cmsguy",
+    "as_live_chief_minister_samagra_gramya_unnayan_yojana",
+    "as_live_pre_matric_scholarship_for_scheduled_tribe_s",
+    "as_live_northeast_bpo_promotion_scheme",
+    "as_live_exposure_visits_to_the_assam_legislative_ass"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.21",
+      "version": "2.0.22",
       "total": 140,
-      "active": 57,
-      "closed": 83
+      "active": 54,
+      "closed": 86
     },
     "WB": {
-      "version": "2.0.21",
+      "version": "2.0.22",
       "total": 72,
-      "active": 36,
-      "closed": 36
+      "active": 31,
+      "closed": 41
     },
     "AS": {
-      "version": "2.0.20",
-      "total": 97,
-      "active": 50,
-      "closed": 47
+      "version": "2.0.21",
+      "total": 98,
+      "active": 54,
+      "closed": 44
     }
   }
 }

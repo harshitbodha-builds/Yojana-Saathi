@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.20",
-  "updatedAt": "2026-12-17",
+  "version": "2.0.21",
+  "updatedAt": "2026-12-18",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2181,7 +2181,7 @@
       "id": "as_live_combined_merit_scholarship",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Combined Merit Scholarship",
@@ -2233,7 +2233,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Combined%20Merit%20Scholarship",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3422,7 +3422,7 @@
       "id": "as_live_film_finance_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Film Finance Scheme",
@@ -3471,7 +3471,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Film%20Finance%20Scheme",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3653,7 +3653,7 @@
       "id": "as_live_development_of_playfield_under_cmsguy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Development Of Playfield Under CMSGUY",
@@ -3702,7 +3702,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Development%20Of%20Playfield%20Under%20CMSGUY",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3884,7 +3884,7 @@
       "id": "as_live_chief_minister_samagra_gramya_unnayan_yojana",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Samagra Gramya Unnayan Yojana",
@@ -3933,7 +3933,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Samagra%20Gramya%20Unnayan%20Yojana",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5199,7 +5199,7 @@
       "id": "as_live_pre_matric_scholarship_for_scheduled_tribe_s",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pre-Matric Scholarship For Scheduled Tribe Students Studying In Classes 9th & 10th",
@@ -5251,7 +5251,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pre-Matric%20Scholarship%20For%20Scheduled%20Tribe%20Students%20Studying%20In%20Classes%209th%20%26%2010th",
-      "last_verified": "2026-12-05",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6840,7 +6840,7 @@
       "id": "as_live_karmashree_the_chief_minister_s_award_for_ex",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "KARMASHREE- The Chief Minister's Award For Excellence In Public Administration",
@@ -6889,7 +6889,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=KARMASHREE-%20The%20Chief%20Minister's%20Award%20For%20Excellence%20In%20Public%20Administration",
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7228,7 +7228,7 @@
       "id": "as_live_northeast_bpo_promotion_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Northeast BPO Promotion Scheme",
@@ -7277,7 +7277,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Northeast%20BPO%20Promotion%20Scheme",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7459,7 +7459,7 @@
       "id": "as_live_exposure_visits_to_the_assam_legislative_ass",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Exposure Visits To The Assam Legislative Assembly",
@@ -7508,7 +7508,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Exposure%20Visits%20To%20The%20Assam%20Legislative%20Assembly",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7690,7 +7690,7 @@
       "id": "as_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -7739,7 +7739,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8356,6 +8356,83 @@
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Dr.%20Ambedkar%20Medical%20Aid%20Scheme%20(Revised%20%E2%80%93%202009)",
       "last_verified": "2026-12-17",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Assam)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "as_live_pradhan_mantri_gram_sadak_yojana",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Pradhan Mantri Gram Sadak Yojana",
+        "bn": "Pradhan Mantri Gram Sadak Yojana",
+        "as": "Pradhan Mantri Gram Sadak Yojana",
+        "hi": "Pradhan Mantri Gram Sadak Yojana",
+        "ne": "Pradhan Mantri Gram Sadak Yojana"
+      },
+      "benefit": {
+        "en": "Official Assam welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "আসাম সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "অসম চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Assam की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Assam को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "AS"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo",
+          "dc_office"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Gram%20Sadak%20Yojana"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Gram%20Sadak%20Yojana",
+      "last_verified": "2026-12-18",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
