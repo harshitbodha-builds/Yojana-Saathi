@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.22",
-  "updatedAt": "2026-12-18",
+  "version": "2.0.23",
+  "updatedAt": "2026-12-19",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2764,7 +2764,7 @@
       "id": "wb_live_disability_pension_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Disability Pension - West Bengal",
@@ -2816,7 +2816,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Disability%20Pension%20-%20West%20Bengal",
-      "last_verified": "2026-12-06",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3460,7 +3460,7 @@
       "id": "wb_live_accidental_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Accidental Benefit",
@@ -3509,7 +3509,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Accidental%20Benefit",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3614,7 +3614,7 @@
       "id": "wb_live_banglar_awaas_yojana_bay",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Banglar Awaas Yojana (BAY)",
@@ -3663,7 +3663,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Banglar%20Awaas%20Yojana%20(BAY)",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4153,7 +4153,7 @@
       "id": "wb_live_financial_support_scheme_for_farm_mechanizat",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Support Scheme for Farm Mechanization (FSSM)",
@@ -4202,7 +4202,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Support%20Scheme%20for%20Farm%20Mechanization%20(FSSM)",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4230,7 +4230,7 @@
       "id": "wb_live_death_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Death Benefit",
@@ -4279,7 +4279,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4692,7 +4692,7 @@
       "id": "wb_live_tool_purchase_grant_for_the_construction_wor",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Tool Purchase Grant for the Construction Workers",
@@ -4741,7 +4741,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tool%20Purchase%20Grant%20for%20the%20Construction%20Workers",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5154,7 +5154,7 @@
       "id": "wb_live_matsya_jeebi_credit_card_mjcc",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Matsya Jeebi Credit Card (MJCC)",
@@ -5203,7 +5203,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Matsya%20Jeebi%20Credit%20Card%20(MJCC)",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5539,7 +5539,7 @@
       "id": "wb_live_pension_benefit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pension Benefit",
@@ -5588,7 +5588,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pension%20Benefit",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5770,7 +5770,7 @@
       "id": "wb_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -5819,7 +5819,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5847,7 +5847,7 @@
       "id": "wb_live_pratyasha_scheme_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pratyasha Scheme- West Bengal",
@@ -5896,7 +5896,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pratyasha%20Scheme-%20West%20Bengal",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6754,6 +6754,243 @@
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
         "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "wb_live_akanksha_housing_scheme",
+      "level": "state",
+      "state": "WB",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Akanksha Housing Scheme",
+        "bn": "Akanksha Housing Scheme",
+        "as": "Akanksha Housing Scheme",
+        "hi": "Akanksha Housing Scheme",
+        "ne": "Akanksha Housing Scheme"
+      },
+      "benefit": {
+        "en": "Official West Bengal welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "পশ্চিমবঙ্গ সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "পশ্চিমবংগ চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "West Bengal की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "West Bengal को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "WB"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "duare_sarkar",
+          "bdo",
+          "csc"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Akanksha%20Housing%20Scheme"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Akanksha%20Housing%20Scheme",
+      "last_verified": "2026-12-19",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (West Bengal)",
+      "target_groups": [
+        "housing_seekers"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "wb_live_sishu_saathi",
+      "level": "state",
+      "state": "WB",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Sishu Saathi",
+        "bn": "Sishu Saathi",
+        "as": "Sishu Saathi",
+        "hi": "Sishu Saathi",
+        "ne": "Sishu Saathi"
+      },
+      "benefit": {
+        "en": "Official West Bengal welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "পশ্চিমবঙ্গ সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "পশ্চিমবংগ চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "West Bengal की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "West Bengal को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "WB"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "duare_sarkar",
+          "bdo",
+          "csc"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Sishu%20Saathi"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Sishu%20Saathi",
+      "last_verified": "2026-12-19",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (West Bengal)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "wb_live_old_age_pension_to_handloom_weavers_under_co",
+      "level": "state",
+      "state": "WB",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Old Age Pension To Handloom Weavers Under Coop. Fold",
+        "bn": "Old Age Pension To Handloom Weavers Under Coop. Fold",
+        "as": "Old Age Pension To Handloom Weavers Under Coop. Fold",
+        "hi": "Old Age Pension To Handloom Weavers Under Coop. Fold",
+        "ne": "Old Age Pension To Handloom Weavers Under Coop. Fold"
+      },
+      "benefit": {
+        "en": "Official West Bengal welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "পশ্চিমবঙ্গ সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "পশ্চিমবংগ চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "West Bengal की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "West Bengal को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "WB"
+          },
+          {
+            "field": "age",
+            "op": ">=",
+            "value": 60
+          },
+          {
+            "field": "is_artisan",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "duare_sarkar",
+          "bdo",
+          "csc"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Old%20Age%20Pension%20To%20Handloom%20Weavers%20Under%20Coop.%20Fold"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Old%20Age%20Pension%20To%20Handloom%20Weavers%20Under%20Coop.%20Fold",
+      "last_verified": "2026-12-19",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (West Bengal)",
+      "target_groups": [
+        "elderly",
+        "artisans_weavers"
       ],
       "steps": {
         "en": [

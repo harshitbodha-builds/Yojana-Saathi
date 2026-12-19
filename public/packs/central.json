@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.22",
-  "updatedAt": "2026-12-18",
+  "version": "2.0.23",
+  "updatedAt": "2026-12-19",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -2895,7 +2895,7 @@
       "id": "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Viksit Bharat Rozgar Yojana: Part B- Support to Employers with Focus on Manufacturing Sector",
@@ -2938,7 +2938,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Viksit%20Bharat%20Rozgar%20Yojana%3A%20Part%20B-%20Support%20to%20Employers%20with%20Focus%20on%20Manufacturing%20Sector",
-      "last_verified": "2026-12-02",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3842,7 +3842,7 @@
       "id": "central_live_maulana_azad_national_fellowship_for_minorit",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Maulana Azad National Fellowship For Minority Students",
@@ -3885,7 +3885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maulana%20Azad%20National%20Fellowship%20For%20Minority%20Students",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3984,7 +3984,7 @@
       "id": "central_live_prime_minister_s_scholarship_scheme_for_the_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel",
@@ -4030,7 +4030,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Scholarship%20Scheme%20for%20the%20Wards%20of%20States%2FUTs%20Police%20Personnel",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4200,7 +4200,7 @@
       "id": "central_live_tagore_national_fellowship_for_cultural_rese",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Tagore National Fellowship for Cultural Research",
@@ -4243,7 +4243,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tagore%20National%20Fellowship%20for%20Cultural%20Research",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4271,7 +4271,7 @@
       "id": "central_live_national_youth_award",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Youth Award",
@@ -4314,7 +4314,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Youth%20Award",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4342,7 +4342,7 @@
       "id": "central_live_pm_surya_ghar_muft_bijli_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "PM – Surya Ghar: Muft Bijli Yojana",
@@ -4385,7 +4385,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=PM%20%E2%80%93%20Surya%20Ghar%3A%20Muft%20Bijli%20Yojana",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4842,7 +4842,7 @@
       "id": "central_live_atal_sneh_yojana",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Atal Sneh Yojana",
@@ -4885,7 +4885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Sneh%20Yojana",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4913,7 +4913,7 @@
       "id": "central_live_atal_mission_for_rejuvenation_and_urban_tran",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Atal Mission For Rejuvenation And Urban Transformation",
@@ -4956,7 +4956,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Mission%20For%20Rejuvenation%20And%20Urban%20Transformation",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4984,7 +4984,7 @@
       "id": "central_live_grant_to_meritorious_wards_of_esm_in_sports_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Grant to Meritorious Wards of ESM in Sports: National / International Level (Sainik Welfare)",
@@ -5027,7 +5027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Grant%20to%20Meritorious%20Wards%20of%20ESM%20in%20Sports%3A%20National%20%2F%20International%20Level%20(Sainik%20Welfare)",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5339,7 +5339,7 @@
       "id": "central_live_national_metallurgist_award",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Metallurgist Award",
@@ -5382,7 +5382,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Metallurgist%20Award",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6842,7 +6842,7 @@
       "id": "central_live_national_post_doctoral_fellowship",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Post Doctoral Fellowship",
@@ -6885,7 +6885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Post%20Doctoral%20Fellowship",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7055,7 +7055,7 @@
       "id": "central_live_national_awards_to_teachers",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Awards to Teachers",
@@ -7098,7 +7098,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20to%20Teachers",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8623,7 +8623,7 @@
       "id": "central_live_national_apprenticeship_promotion_scheme_2",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Apprenticeship Promotion Scheme-2",
@@ -8666,7 +8666,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Apprenticeship%20Promotion%20Scheme-2",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9123,7 +9123,7 @@
       "id": "central_live_pradhan_mantri_surakshit_matritva_abhiyan",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Surakshit Matritva Abhiyan",
@@ -9166,7 +9166,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Surakshit%20Matritva%20Abhiyan",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9194,7 +9194,7 @@
       "id": "central_live_tanariri_music_awards_festival_and_awards_na",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Tanariri Music Awards Festival and Awards (National Level)",
@@ -9237,7 +9237,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tanariri%20Music%20Awards%20Festival%20and%20Awards%20(National%20Level)",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9407,7 +9407,7 @@
       "id": "central_live_national_scheme_of_apprenticeship_training",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Scheme of Apprenticeship Training",
@@ -9450,7 +9450,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scheme%20of%20Apprenticeship%20Training",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9549,7 +9549,7 @@
       "id": "central_live_production_linked_incentive_pli_scheme_for_n",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Production Linked Incentive (PLI) Scheme For National Programme on Advanced Chemistry Cell (ACC) Battery Storage",
@@ -9592,7 +9592,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Production%20Linked%20Incentive%20(PLI)%20Scheme%20For%20National%20Programme%20on%20Advanced%20Chemistry%20Cell%20(ACC)%20Battery%20Storage",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10404,7 +10404,7 @@
       "id": "central_live_national_agriculture_insurance_scheme",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Agriculture Insurance Scheme",
@@ -10447,7 +10447,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Agriculture%20Insurance%20Scheme",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-19",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

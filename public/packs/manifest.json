@@ -1,56 +1,78 @@
 {
-  "updatedAt": "2026-12-18T07:08:15.934Z",
+  "updatedAt": "2026-12-19T06:56:03.220Z",
   "sourcesChecked": [
-    "myscheme.gov.in (Assam)",
     "myscheme.gov.in (West Bengal)",
+    "myscheme.gov.in (Assam)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
   "added": [
-    "as_live_pradhan_mantri_gram_sadak_yojana"
+    "wb_live_akanksha_housing_scheme",
+    "wb_live_sishu_saathi",
+    "wb_live_old_age_pension_to_handloom_weavers_under_co"
   ],
   "closed": [
-    "central_live_tagore_national_fellowship_for_cultural_rese",
-    "central_live_national_post_doctoral_fellowship",
-    "central_live_deendayal_antyodaya_yojana_national_rural_li",
-    "central_live_pradhan_mantri_surakshit_matritva_abhiyan",
-    "central_live_national_grassroots_innovation_and_outstandi",
-    "central_live_production_linked_incentive_pli_scheme_for_n",
-    "wb_live_the_west_bengal_incentive_scheme_state_capit",
-    "wb_live_financial_support_scheme_for_farm_mechanizat",
-    "wb_live_funeral_expenses_for_the_construction_worker",
-    "wb_live_improved_cultivation_and_advanced_retting_ex",
-    "wb_live_toposili_bandhu_old_age_pension_scheme",
-    "as_live_film_finance_scheme",
-    "as_live_karmashree_the_chief_minister_s_award_for_ex",
-    "as_live_improved_cultivation_and_advanced_retting_ex"
+    "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
+    "central_live_prime_minister_s_scholarship_scheme_for_the_",
+    "central_live_atal_sneh_yojana",
+    "central_live_atal_mission_for_rejuvenation_and_urban_tran",
+    "central_live_national_metallurgist_award",
+    "central_live_national_apprenticeship_promotion_scheme_2",
+    "central_live_tanariri_music_awards_festival_and_awards_na",
+    "central_live_national_agriculture_insurance_scheme",
+    "wb_live_shikshashree",
+    "wb_live_accidental_benefit",
+    "wb_live_banglar_awaas_yojana_bay",
+    "wb_live_death_benefit",
+    "wb_live_tool_purchase_grant_for_the_construction_wor",
+    "wb_live_matsya_jeebi_credit_card_mjcc",
+    "wb_live_pratyasha_scheme_west_bengal",
+    "as_live_special_incentive_to_obc_meritorious_student",
+    "as_live_swahid_dayal_das_panika_swaniyojan_achoni",
+    "as_live_sneha_sparsha",
+    "as_live_scheme_of_scholarship_for_sainik_schools",
+    "as_live_scheme_of_grant_in_aid_to_voluntary_organisa",
+    "as_live_promotion_of_tribal_culture",
+    "as_live_pradhan_mantri_gram_sadak_yojana"
   ],
   "reactivated": [
-    "central_live_pradhan_mantri_matsya_sampada_yojana",
-    "central_live_national_savings_certificates_viii_issue_sch",
-    "central_live_tanariri_music_awards_festival_and_awards_na",
-    "as_live_combined_merit_scholarship",
-    "as_live_development_of_playfield_under_cmsguy",
-    "as_live_chief_minister_samagra_gramya_unnayan_yojana",
-    "as_live_pre_matric_scholarship_for_scheduled_tribe_s",
-    "as_live_northeast_bpo_promotion_scheme",
-    "as_live_exposure_visits_to_the_assam_legislative_ass"
+    "central_live_maulana_azad_national_fellowship_for_minorit",
+    "central_live_tagore_national_fellowship_for_cultural_rese",
+    "central_live_national_youth_award",
+    "central_live_pm_surya_ghar_muft_bijli_yojana",
+    "central_live_grant_to_meritorious_wards_of_esm_in_sports_",
+    "central_live_national_post_doctoral_fellowship",
+    "central_live_national_awards_to_teachers",
+    "central_live_pradhan_mantri_surakshit_matritva_abhiyan",
+    "central_live_national_scheme_of_apprenticeship_training",
+    "central_live_production_linked_incentive_pli_scheme_for_n",
+    "wb_live_disability_pension_west_bengal",
+    "wb_live_financial_support_scheme_for_farm_mechanizat",
+    "wb_live_pension_benefit",
+    "wb_live_improved_cultivation_and_advanced_retting_ex",
+    "as_live_bidya_lakshmi_loan",
+    "as_live_aamar_dukan_on_wheels",
+    "as_live_agricultural_income_tax_holiday_under_the_as",
+    "as_live_sarothi_scheme",
+    "as_live_pradhan_mantri_adarsh_gram_yojana",
+    "as_live_journalist_s_medical_welfare_scheme_assam",
+    "as_live_improved_cultivation_and_advanced_retting_ex"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.22",
+      "version": "2.0.23",
       "total": 140,
-      "active": 54,
-      "closed": 86
+      "active": 56,
+      "closed": 84
     },
     "WB": {
-      "version": "2.0.22",
-      "total": 72,
+      "version": "2.0.23",
+      "total": 75,
       "active": 31,
-      "closed": 41
+      "closed": 44
     },
     "AS": {
-      "version": "2.0.21",
+      "version": "2.0.22",
       "total": 98,
       "active": 54,
       "closed": 44
