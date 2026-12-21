@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.23",
-  "updatedAt": "2026-12-20",
+  "version": "2.0.24",
+  "updatedAt": "2026-12-21",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2418,7 +2418,7 @@
       "id": "as_live_interest_subvention_scheme_for_housing_loan_",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Interest Subvention Scheme For Housing Loan For Regular State Government Employee Under APUN GHAR",
@@ -2467,7 +2467,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Interest%20Subvention%20Scheme%20For%20Housing%20Loan%20For%20Regular%20State%20Government%20Employee%20Under%20APUN%20GHAR",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2495,7 +2495,7 @@
       "id": "as_live_special_incentive_to_obc_meritorious_student",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Special Incentive to OBC Meritorious Students (Boys & Girls)",
@@ -2544,7 +2544,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Special%20Incentive%20to%20OBC%20Meritorious%20Students%20(Boys%20%26%20Girls)",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2649,7 +2649,7 @@
       "id": "as_live_distribution_of_tractor_unit_under_cmsguy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Distribution Of Tractor Unit Under CMSGUY",
@@ -2701,7 +2701,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Distribution%20Of%20Tractor%20Unit%20Under%20CMSGUY",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3884,7 +3884,7 @@
       "id": "as_live_chief_minister_samagra_gramya_unnayan_yojana",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Samagra Gramya Unnayan Yojana",
@@ -3933,7 +3933,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Samagra%20Gramya%20Unnayan%20Yojana",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6532,7 +6532,7 @@
       "id": "as_live_awareness_programme_on_child_human_trafficki",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Awareness Programme on Child/Human Trafficking, Family Planning, Legal Awareness, Health etc.",
@@ -6581,7 +6581,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Awareness%20Programme%20on%20Child%2FHuman%20Trafficking%2C%20Family%20Planning%2C%20Legal%20Awareness%2C%20Health%20etc.",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6840,7 +6840,7 @@
       "id": "as_live_karmashree_the_chief_minister_s_award_for_ex",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "KARMASHREE- The Chief Minister's Award For Excellence In Public Administration",
@@ -6889,7 +6889,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=KARMASHREE-%20The%20Chief%20Minister's%20Award%20For%20Excellence%20In%20Public%20Administration",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7305,7 +7305,7 @@
       "id": "as_live_scheme_for_skill_development_in_esdm_for_dig",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Scheme for ‘Skill Development in ESDM for Digital India’",
@@ -7354,7 +7354,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20for%20%E2%80%98Skill%20Development%20in%20ESDM%20for%20Digital%20India%E2%80%99",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7536,7 +7536,7 @@
       "id": "as_live_scheme_of_grant_in_aid_to_voluntary_organisa",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Scheme of Grant-in-Aid to Voluntary Organisations Working for the Welfare of Scheduled Tribes",
@@ -7585,7 +7585,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20of%20Grant-in-Aid%20to%20Voluntary%20Organisations%20Working%20for%20the%20Welfare%20of%20Scheduled%20Tribes",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [

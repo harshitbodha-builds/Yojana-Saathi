@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.24",
-  "updatedAt": "2026-12-20",
+  "version": "2.0.25",
+  "updatedAt": "2026-12-21",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -2895,7 +2895,7 @@
       "id": "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Viksit Bharat Rozgar Yojana: Part B- Support to Employers with Focus on Manufacturing Sector",
@@ -2938,7 +2938,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Viksit%20Bharat%20Rozgar%20Yojana%3A%20Part%20B-%20Support%20to%20Employers%20with%20Focus%20on%20Manufacturing%20Sector",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3842,7 +3842,7 @@
       "id": "central_live_maulana_azad_national_fellowship_for_minorit",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Maulana Azad National Fellowship For Minority Students",
@@ -3885,7 +3885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maulana%20Azad%20National%20Fellowship%20For%20Minority%20Students",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3984,7 +3984,7 @@
       "id": "central_live_prime_minister_s_scholarship_scheme_for_the_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel",
@@ -4030,7 +4030,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Scholarship%20Scheme%20for%20the%20Wards%20of%20States%2FUTs%20Police%20Personnel",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4129,7 +4129,7 @@
       "id": "central_live_pradhan_mantri_formalisation_of_micro_food_p",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Formalisation Of Micro Food Processing Enterprises",
@@ -4172,7 +4172,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Formalisation%20Of%20Micro%20Food%20Processing%20Enterprises",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4842,7 +4842,7 @@
       "id": "central_live_atal_sneh_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Atal Sneh Yojana",
@@ -4885,7 +4885,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Sneh%20Yojana",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5339,7 +5339,7 @@
       "id": "central_live_national_metallurgist_award",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Metallurgist Award",
@@ -5382,7 +5382,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Metallurgist%20Award",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7055,7 +7055,7 @@
       "id": "central_live_national_awards_to_teachers",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Awards to Teachers",
@@ -7098,7 +7098,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20to%20Teachers",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8481,7 +8481,7 @@
       "id": "central_live_the_prime_minister_s_awards_for_excellence_i",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "The Prime Minister’s Awards for Excellence in Public Administration",
@@ -8524,7 +8524,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20Prime%20Minister%E2%80%99s%20Awards%20for%20Excellence%20in%20Public%20Administration",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9194,7 +9194,7 @@
       "id": "central_live_tanariri_music_awards_festival_and_awards_na",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Tanariri Music Awards Festival and Awards (National Level)",
@@ -9237,7 +9237,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Tanariri%20Music%20Awards%20Festival%20and%20Awards%20(National%20Level)",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9549,7 +9549,7 @@
       "id": "central_live_production_linked_incentive_pli_scheme_for_n",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Production Linked Incentive (PLI) Scheme For National Programme on Advanced Chemistry Cell (ACC) Battery Storage",
@@ -9592,7 +9592,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Production%20Linked%20Incentive%20(PLI)%20Scheme%20For%20National%20Programme%20on%20Advanced%20Chemistry%20Cell%20(ACC)%20Battery%20Storage",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10904,7 +10904,7 @@
       "id": "central_live_national_livestock_mission_genetic_improveme",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Livestock Mission: Genetic Improvement of Pig Breeds - Import of Exotic Pig Germplasm",
@@ -10947,7 +10947,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Livestock%20Mission%3A%20Genetic%20Improvement%20of%20Pig%20Breeds%20-%20Import%20of%20Exotic%20Pig%20Germplasm",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-21",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -11378,6 +11378,151 @@
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
         "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_atal_awasiya_vidyala_yojana",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Atal Awasiya Vidyala Yojana",
+        "bn": "Atal Awasiya Vidyala Yojana",
+        "as": "Atal Awasiya Vidyala Yojana",
+        "hi": "Atal Awasiya Vidyala Yojana",
+        "ne": "Atal Awasiya Vidyala Yojana"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Awasiya%20Vidyala%20Yojana"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Awasiya%20Vidyala%20Yojana",
+      "last_verified": "2026-12-21",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "central_live_workers_for_class_9th_to_12th_through_nation",
+      "level": "central",
+      "state": null,
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)",
+        "bn": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)",
+        "as": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)",
+        "hi": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)",
+        "ne": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)"
+      },
+      "benefit": {
+        "en": "Official Central Government welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "কেন্দ্রীয় সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "কেন্দ্ৰীয় চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Central Government की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Central Government को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "is_student",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        },
+        {
+          "id": "marksheet"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Workers%20for%20Class%209th%20to%2012th%20Through%20National%20Scholarship%20(JKBOCWWB)"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Workers%20for%20Class%209th%20to%2012th%20Through%20National%20Scholarship%20(JKBOCWWB)",
+      "last_verified": "2026-12-21",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Central)",
+      "target_groups": [
+        "students"
       ],
       "steps": {
         "en": [
