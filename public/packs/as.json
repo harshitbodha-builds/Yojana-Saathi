@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.24",
-  "updatedAt": "2026-12-21",
+  "version": "2.0.25",
+  "updatedAt": "2026-12-22",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2338,7 +2338,7 @@
       "id": "as_live_abhinandan_education_loan_subsidy_scheme",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Abhinandan Education Loan Subsidy Scheme",
@@ -2390,7 +2390,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Abhinandan%20Education%20Loan%20Subsidy%20Scheme",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2960,7 +2960,7 @@
       "id": "as_live_swahid_dayal_das_panika_swaniyojan_achoni",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Swahid Dayal Das Panika Swaniyojan Achoni",
@@ -3009,7 +3009,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swahid%20Dayal%20Das%20Panika%20Swaniyojan%20Achoni",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4038,7 +4038,7 @@
       "id": "as_live_financial_incentive_to_sc_meritorious_boy_st",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Incentive to SC Meritorious Boy Students",
@@ -4087,7 +4087,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Incentive%20to%20SC%20Meritorious%20Boy%20Students",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4269,7 +4269,7 @@
       "id": "as_live_the_artist_welfare_fund_of_assam",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "The Artist Welfare Fund Of Assam",
@@ -4318,7 +4318,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20Artist%20Welfare%20Fund%20Of%20Assam",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4423,7 +4423,7 @@
       "id": "as_live_disability_pension_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Disability Pension (A.B.O.C.W.W.B)",
@@ -4475,7 +4475,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Disability%20Pension%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-12",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4891,7 +4891,7 @@
       "id": "as_live_maternity_benefit_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit (A.B.O.C.W.W.B)",
@@ -4940,7 +4940,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4968,7 +4968,7 @@
       "id": "as_live_silpi_pension_scheme_assam",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Silpi Pension Scheme - Assam",
@@ -5017,7 +5017,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Silpi%20Pension%20Scheme%20-%20Assam",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5122,7 +5122,7 @@
       "id": "as_live_financial_grants_in_aid_to_sc_st_patients_su",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Grants In Aid To SC/ST Patients Suffering From Cancer And Other Malignant Diseases",
@@ -5171,7 +5171,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Grants%20In%20Aid%20To%20SC%2FST%20Patients%20Suffering%20From%20Cancer%20And%20Other%20Malignant%20Diseases",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6917,7 +6917,7 @@
       "id": "as_live_national_food_security_mission_nfsm",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Food Security Mission NFSM",
@@ -6966,7 +6966,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Food%20Security%20Mission%20NFSM",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7921,7 +7921,7 @@
       "id": "as_live_swachh_bharat_mission_urban_2_0",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Swachh Bharat Mission – Urban 2.0",
@@ -7970,7 +7970,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swachh%20Bharat%20Mission%20%E2%80%93%20Urban%202.0",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8540,7 +8540,7 @@
       "id": "as_live_financial_assistance_for_higher_studies",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Higher Studies",
@@ -8589,7 +8589,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Higher%20Studies",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [

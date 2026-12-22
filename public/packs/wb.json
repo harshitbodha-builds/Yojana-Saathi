@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.25",
-  "updatedAt": "2026-12-21",
+  "version": "2.0.26",
+  "updatedAt": "2026-12-22",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -3229,7 +3229,7 @@
       "id": "wb_live_gatidhara_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Gatidhara Scheme",
@@ -3278,7 +3278,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Gatidhara%20Scheme",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5154,7 +5154,7 @@
       "id": "wb_live_matsya_jeebi_credit_card_mjcc",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Matsya Jeebi Credit Card (MJCC)",
@@ -5203,7 +5203,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Matsya%20Jeebi%20Credit%20Card%20(MJCC)",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5231,7 +5231,7 @@
       "id": "wb_live_swachh_bharat_mission_urban_2_0",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Swachh Bharat Mission – Urban 2.0",
@@ -5280,7 +5280,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swachh%20Bharat%20Mission%20%E2%80%93%20Urban%202.0",
-      "last_verified": "2026-12-09",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6155,7 +6155,7 @@
       "id": "wb_live_financial_assistance_for_education_of_self_c",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Education of Self/ Children of Beneficiaries",
@@ -6207,7 +6207,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Education%20of%20Self%2F%20Children%20of%20Beneficiaries",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6469,7 +6469,7 @@
       "id": "wb_live_free_travel_for_people_with_dementia",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Free Travel for People With Dementia",
@@ -6518,7 +6518,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Free%20Travel%20for%20People%20With%20Dementia",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-22",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
