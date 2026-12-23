@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.26",
-  "updatedAt": "2026-12-22",
+  "version": "2.0.27",
+  "updatedAt": "2026-12-23",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -3108,7 +3108,7 @@
       "id": "central_live_national_livestock_mission_establishment_of_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Livestock Mission: Establishment of Entrepreneurship for Breed Development of Rural Poultry",
@@ -3151,7 +3151,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Livestock%20Mission%3A%20Establishment%20of%20Entrepreneurship%20for%20Breed%20Development%20of%20Rural%20Poultry",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-23",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4700,7 +4700,7 @@
       "id": "central_live_national_mission_on_edible_oil_oil_palm_plan",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Mission on Edible Oil–Oil Palm: Planting Materials",
@@ -4743,7 +4743,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Mission%20on%20Edible%20Oil%E2%80%93Oil%20Palm%3A%20Planting%20Materials",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-23",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9549,7 +9549,7 @@
       "id": "central_live_production_linked_incentive_pli_scheme_for_n",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Production Linked Incentive (PLI) Scheme For National Programme on Advanced Chemistry Cell (ACC) Battery Storage",
@@ -9592,7 +9592,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Production%20Linked%20Incentive%20(PLI)%20Scheme%20For%20National%20Programme%20on%20Advanced%20Chemistry%20Cell%20(ACC)%20Battery%20Storage",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10549,7 +10549,7 @@
       "id": "central_live_national_savings_time_deposit_td",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Savings Time Deposit (TD)",
@@ -10592,7 +10592,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Time%20Deposit%20(TD)",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-23",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10904,7 +10904,7 @@
       "id": "central_live_national_livestock_mission_genetic_improveme",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Livestock Mission: Genetic Improvement of Pig Breeds - Import of Exotic Pig Germplasm",
@@ -10947,7 +10947,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Livestock%20Mission%3A%20Genetic%20Improvement%20of%20Pig%20Breeds%20-%20Import%20of%20Exotic%20Pig%20Germplasm",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-23",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [

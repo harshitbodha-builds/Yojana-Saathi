@@ -1,42 +1,25 @@
 {
-  "updatedAt": "2026-12-22T07:56:33.940Z",
+  "updatedAt": "2026-12-23T07:48:51.281Z",
   "sourcesChecked": [
-    "myscheme.gov.in (Assam)",
-    "myscheme.gov.in (West Bengal)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
   "added": [],
   "closed": [
-    "central_live_national_mission_on_edible_oil_oil_palm_plan",
-    "central_live_pradhan_mantri_ujjwala_yojana_2_0",
-    "wb_live_swachh_bharat_mission_urban_2_0",
-    "as_live_abhinandan_education_loan_subsidy_scheme",
-    "as_live_disability_pension_a_b_o_c_w_w_b",
-    "as_live_maternity_benefit_a_b_o_c_w_w_b",
-    "as_live_financial_grants_in_aid_to_sc_st_patients_su",
-    "as_live_swachh_bharat_mission_urban_2_0",
-    "as_live_financial_assistance_for_higher_studies"
+    "central_live_national_livestock_mission_establishment_of_",
+    "central_live_national_savings_time_deposit_td"
   ],
   "reactivated": [
-    "central_live_pradhan_mantri_krishi_sinchayee_yojana_per_d",
-    "central_live_the_prime_minister_s_awards_for_excellence_i",
-    "wb_live_gatidhara_scheme",
-    "wb_live_matsya_jeebi_credit_card_mjcc",
-    "wb_live_financial_assistance_for_education_of_self_c",
-    "wb_live_free_travel_for_people_with_dementia",
-    "as_live_swahid_dayal_das_panika_swaniyojan_achoni",
-    "as_live_financial_incentive_to_sc_meritorious_boy_st",
-    "as_live_the_artist_welfare_fund_of_assam",
-    "as_live_silpi_pension_scheme_assam",
-    "as_live_national_food_security_mission_nfsm"
+    "central_live_national_mission_on_edible_oil_oil_palm_plan",
+    "central_live_production_linked_incentive_pli_scheme_for_n",
+    "central_live_national_livestock_mission_genetic_improveme"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.26",
+      "version": "2.0.27",
       "total": 143,
-      "active": 59,
-      "closed": 84
+      "active": 60,
+      "closed": 83
     },
     "WB": {
       "version": "2.0.26",
