@@ -1,25 +1,43 @@
 {
-  "updatedAt": "2026-12-23T07:48:51.281Z",
+  "updatedAt": "2026-12-24T07:51:49.363Z",
   "sourcesChecked": [
+    "myscheme.gov.in (Assam)",
     "myscheme.gov.in (Central)",
     "official_portal_liveness"
   ],
   "added": [],
   "closed": [
-    "central_live_national_livestock_mission_establishment_of_",
-    "central_live_national_savings_time_deposit_td"
+    "central_live_national_bamboo_mission",
+    "central_live_sardar_patel_national_unity_award",
+    "central_live_pradhan_mantri_kaushal_vikas_yojana_short_te",
+    "central_live_national_water_awards",
+    "central_live_production_linked_incentive_pli_scheme_for_n",
+    "central_live_mahatma_gandhi_national_rural_employment_gua",
+    "as_live_swami_vivekananda_assam_youth_empowerment",
+    "as_live_general_pension_a_b_o_c_w_w_b",
+    "as_live_north_east_skill_centre",
+    "as_live_inter_state_border_areas_development_program",
+    "as_live_mukhya_mantrir_eti_koli_duti_paat",
+    "as_live_mukhiya_mantri_protsahan_yojna",
+    "as_live_simon_sing_horo_special_post_matric_scholars"
   ],
   "reactivated": [
-    "central_live_national_mission_on_edible_oil_oil_palm_plan",
-    "central_live_production_linked_incentive_pli_scheme_for_n",
-    "central_live_national_livestock_mission_genetic_improveme"
+    "central_live_tagore_national_fellowship_for_cultural_rese",
+    "central_live_national_awards_to_teachers",
+    "central_live_national_savings_time_deposit_td",
+    "as_live_abhinandan_education_loan_subsidy_scheme",
+    "as_live_chief_minister_floriculture_mission",
+    "as_live_coaching_for_higher_studies",
+    "as_live_maternity_benefit_a_b_o_c_w_w_b",
+    "as_live_promotion_of_tribal_culture",
+    "as_live_financial_assistance_for_higher_studies"
   ],
   "packs": {
     "CENTRAL": {
-      "version": "2.0.27",
+      "version": "2.0.28",
       "total": 143,
-      "active": 60,
-      "closed": 83
+      "active": 57,
+      "closed": 86
     },
     "WB": {
       "version": "2.0.26",
@@ -28,10 +46,10 @@
       "closed": 35
     },
     "AS": {
-      "version": "2.0.25",
+      "version": "2.0.26",
       "total": 100,
-      "active": 64,
-      "closed": 36
+      "active": 63,
+      "closed": 37
     }
   }
 }

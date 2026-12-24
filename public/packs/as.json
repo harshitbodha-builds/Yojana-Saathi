@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.25",
-  "updatedAt": "2026-12-22",
+  "version": "2.0.26",
+  "updatedAt": "2026-12-24",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2261,7 +2261,7 @@
       "id": "as_live_swami_vivekananda_assam_youth_empowerment",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Swami Vivekananda Assam Youth Empowerment",
@@ -2310,7 +2310,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Swami%20Vivekananda%20Assam%20Youth%20Empowerment",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2338,7 +2338,7 @@
       "id": "as_live_abhinandan_education_loan_subsidy_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Abhinandan Education Loan Subsidy Scheme",
@@ -2390,7 +2390,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Abhinandan%20Education%20Loan%20Subsidy%20Scheme",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2883,7 +2883,7 @@
       "id": "as_live_general_pension_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "General Pension (A.B.O.C.W.W.B)",
@@ -2932,7 +2932,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=General%20Pension%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3191,7 +3191,7 @@
       "id": "as_live_chief_minister_floriculture_mission",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister Floriculture Mission",
@@ -3240,7 +3240,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%20Floriculture%20Mission",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4192,7 +4192,7 @@
       "id": "as_live_coaching_for_higher_studies",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Coaching For Higher Studies",
@@ -4241,7 +4241,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Coaching%20For%20Higher%20Studies",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4580,7 +4580,7 @@
       "id": "as_live_north_east_skill_centre",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "North East Skill Centre",
@@ -4629,7 +4629,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=North%20East%20Skill%20Centre",
-      "last_verified": "2026-11-29",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4891,7 +4891,7 @@
       "id": "as_live_maternity_benefit_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit (A.B.O.C.W.W.B)",
@@ -4940,7 +4940,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6763,7 +6763,7 @@
       "id": "as_live_inter_state_border_areas_development_program",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Inter-state Border Areas Development Programme",
@@ -6812,7 +6812,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Inter-state%20Border%20Areas%20Development%20Programme",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8075,7 +8075,7 @@
       "id": "as_live_mukhya_mantrir_eti_koli_duti_paat",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Mukhya Mantrir Eti koli duti paat",
@@ -8124,7 +8124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Mukhya%20Mantrir%20Eti%20koli%20duti%20paat",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8152,7 +8152,7 @@
       "id": "as_live_promotion_of_tribal_culture",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Promotion of Tribal Culture",
@@ -8201,7 +8201,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Promotion%20of%20Tribal%20Culture",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8229,7 +8229,7 @@
       "id": "as_live_mukhiya_mantri_protsahan_yojna",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Mukhiya Mantri Protsahan Yojna",
@@ -8278,7 +8278,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Mukhiya%20Mantri%20Protsahan%20Yojna",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8460,7 +8460,7 @@
       "id": "as_live_simon_sing_horo_special_post_matric_scholars",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Simon Sing Horo Special Post-Matric Scholarship",
@@ -8512,7 +8512,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Simon%20Sing%20Horo%20Special%20Post-Matric%20Scholarship",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8540,7 +8540,7 @@
       "id": "as_live_financial_assistance_for_higher_studies",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Higher Studies",
@@ -8589,7 +8589,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Higher%20Studies",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-24",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
