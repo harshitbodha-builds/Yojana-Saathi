@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.27",
-  "updatedAt": "2026-12-25",
+  "version": "2.0.28",
+  "updatedAt": "2026-12-26",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2998,7 +2998,7 @@
       "id": "wb_live_the_west_bengal_incentive_scheme_state_capit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "The West Bengal Incentive Scheme: State Capital Investment Subsidy",
@@ -3047,7 +3047,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20West%20Bengal%20Incentive%20Scheme%3A%20State%20Capital%20Investment%20Subsidy",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4230,7 +4230,7 @@
       "id": "wb_live_death_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Death Benefit",
@@ -4279,7 +4279,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4307,7 +4307,7 @@
       "id": "wb_live_credit_linked_subsidy_scheme_for_rural_entre",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Credit Linked Subsidy Scheme for Rural Entrepreneurs to set up Custom Hiring Centres (CHC) of Farm Machinery",
@@ -4356,7 +4356,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Credit%20Linked%20Subsidy%20Scheme%20for%20Rural%20Entrepreneurs%20to%20set%20up%20Custom%20Hiring%20Centres%20(CHC)%20of%20Farm%20Machinery",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4461,7 +4461,7 @@
       "id": "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Farm Machinery Bank (FMB)/Farm Machinery Hub (FMH)",
@@ -4510,7 +4510,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Farm%20Machinery%20Bank%20(FMB)%2FFarm%20Machinery%20Hub%20(FMH)",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5693,7 +5693,7 @@
       "id": "wb_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -5742,7 +5742,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5770,7 +5770,7 @@
       "id": "wb_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -5819,7 +5819,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5924,7 +5924,7 @@
       "id": "wb_live_west_bengal_freeship_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "West Bengal Freeship Scheme",
@@ -5973,7 +5973,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=West%20Bengal%20Freeship%20Scheme",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6155,7 +6155,7 @@
       "id": "wb_live_financial_assistance_for_education_of_self_c",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Education of Self/ Children of Beneficiaries",
@@ -6207,7 +6207,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Education%20of%20Self%2F%20Children%20of%20Beneficiaries",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6469,7 +6469,7 @@
       "id": "wb_live_free_travel_for_people_with_dementia",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Free Travel for People With Dementia",
@@ -6518,7 +6518,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Free%20Travel%20for%20People%20With%20Dementia",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6931,7 +6931,7 @@
       "id": "wb_live_old_age_pension_to_handloom_weavers_under_co",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Old Age Pension To Handloom Weavers Under Coop. Fold",
@@ -6985,7 +6985,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Old%20Age%20Pension%20To%20Handloom%20Weavers%20Under%20Coop.%20Fold",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -7014,7 +7014,7 @@
       "id": "wb_live_lokprasar_prakalpo_scheme",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Lokprasar Prakalpo Scheme",
@@ -7063,7 +7063,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Lokprasar%20Prakalpo%20Scheme",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.27",
-  "updatedAt": "2026-12-25",
+  "version": "2.0.28",
+  "updatedAt": "2026-12-26",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2338,7 +2338,7 @@
       "id": "as_live_abhinandan_education_loan_subsidy_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Abhinandan Education Loan Subsidy Scheme",
@@ -2390,7 +2390,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Abhinandan%20Education%20Loan%20Subsidy%20Scheme",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2418,7 +2418,7 @@
       "id": "as_live_interest_subvention_scheme_for_housing_loan_",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Interest Subvention Scheme For Housing Loan For Regular State Government Employee Under APUN GHAR",
@@ -2467,7 +2467,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Interest%20Subvention%20Scheme%20For%20Housing%20Loan%20For%20Regular%20State%20Government%20Employee%20Under%20APUN%20GHAR",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2495,7 +2495,7 @@
       "id": "as_live_special_incentive_to_obc_meritorious_student",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Special Incentive to OBC Meritorious Students (Boys & Girls)",
@@ -2544,7 +2544,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Special%20Incentive%20to%20OBC%20Meritorious%20Students%20(Boys%20%26%20Girls)",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2806,7 +2806,7 @@
       "id": "as_live_orthodox_or_specialty_tea_production_subsidy",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "\"Orthodox or Specialty Tea Production Subsidy\" under the \"Assam Tea Industries Special Incentives Scheme\"",
@@ -2855,7 +2855,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%22Orthodox%20or%20Specialty%20Tea%20Production%20Subsidy%22%20under%20the%20%22Assam%20Tea%20Industries%20Special%20Incentives%20Scheme%22",
-      "last_verified": "2026-11-28",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3807,7 +3807,7 @@
       "id": "as_live_financial_assistance_for_upsc_apsc_mains_exa",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for UPSC/APSC Mains Exam",
@@ -3856,7 +3856,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20UPSC%2FAPSC%20Mains%20Exam",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3961,7 +3961,7 @@
       "id": "as_live_aamar_dukan_on_wheels",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Aamar Dukan On Wheels",
@@ -4010,7 +4010,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Aamar%20Dukan%20On%20Wheels",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4814,7 +4814,7 @@
       "id": "as_live_chief_minister_s_jeevan_jyoti_swaniyojan_yoj",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister's Jeevan Jyoti Swaniyojan Yojana",
@@ -4863,7 +4863,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister's%20Jeevan%20Jyoti%20Swaniyojan%20Yojana",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4891,7 +4891,7 @@
       "id": "as_live_maternity_benefit_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit (A.B.O.C.W.W.B)",
@@ -4940,7 +4940,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-24",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5356,7 +5356,7 @@
       "id": "as_live_ishan_uday_special_scholarship_scheme_for_no",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
@@ -5408,7 +5408,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%E2%80%9CIshan%20Uday%E2%80%9D%20Special%20Scholarship%20Scheme%20For%20North%20Eastern%20Region",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5590,7 +5590,7 @@
       "id": "as_live_price_support_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Price Support Scheme",
@@ -5639,7 +5639,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Price%20Support%20Scheme",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5753,7 +5753,7 @@
       "id": "as_live_sneha_sparsha",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Sneha Sparsha",
@@ -5802,7 +5802,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Sneha%20Sparsha",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5830,7 +5830,7 @@
       "id": "as_live_prime_minister_s_scholarship_scheme_for_the_",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Scholarship Scheme for the Wards of Central Armed Police Forces & Assam Rifles",
@@ -5882,7 +5882,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Scholarship%20Scheme%20for%20the%20Wards%20of%20Central%20Armed%20Police%20Forces%20%26%20Assam%20Rifles",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6994,7 +6994,7 @@
       "id": "as_live_national_startup_awards",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -7043,7 +7043,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7151,7 +7151,7 @@
       "id": "as_live_integrated_scheme_on_agriculture_cooperation",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Integrated Scheme on Agriculture Cooperation",
@@ -7200,7 +7200,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Integrated%20Scheme%20on%20Agriculture%20Cooperation",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7536,7 +7536,7 @@
       "id": "as_live_scheme_of_grant_in_aid_to_voluntary_organisa",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Scheme of Grant-in-Aid to Voluntary Organisations Working for the Welfare of Scheduled Tribes",
@@ -7585,7 +7585,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20of%20Grant-in-Aid%20to%20Voluntary%20Organisations%20Working%20for%20the%20Welfare%20of%20Scheduled%20Tribes",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7613,7 +7613,7 @@
       "id": "as_live_financial_assistance_for_tagore_cultural_com",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Tagore Cultural Complexes (TCC)",
@@ -7662,7 +7662,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Tagore%20Cultural%20Complexes%20(TCC)",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8667,6 +8667,237 @@
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Export%20Promotion%20Capital%20Goods%20Scheme",
       "last_verified": "2026-12-25",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Assam)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "as_live_social_security_for_tea_plantation_workers_i",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Social Security for Tea Plantation Workers in Assam",
+        "bn": "Social Security for Tea Plantation Workers in Assam",
+        "as": "Social Security for Tea Plantation Workers in Assam",
+        "hi": "Social Security for Tea Plantation Workers in Assam",
+        "ne": "Social Security for Tea Plantation Workers in Assam"
+      },
+      "benefit": {
+        "en": "Official Assam welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "আসাম সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "অসম চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Assam की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Assam को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "AS"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo",
+          "dc_office"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Social%20Security%20for%20Tea%20Plantation%20Workers%20in%20Assam"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Social%20Security%20for%20Tea%20Plantation%20Workers%20in%20Assam",
+      "last_verified": "2026-12-26",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Assam)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "as_live_pdtti_assam",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "PDTTI-ASSAM",
+        "bn": "PDTTI-ASSAM",
+        "as": "PDTTI-ASSAM",
+        "hi": "PDTTI-ASSAM",
+        "ne": "PDTTI-ASSAM"
+      },
+      "benefit": {
+        "en": "Official Assam welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "আসাম সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "অসম চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Assam की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Assam को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "AS"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo",
+          "dc_office"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=PDTTI-ASSAM"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=PDTTI-ASSAM",
+      "last_verified": "2026-12-26",
+      "verified_by": "myscheme_live_sync",
+      "owner": "myscheme.gov.in (Assam)",
+      "target_groups": [
+        "bpl_low_income"
+      ],
+      "steps": {
+        "en": [
+          "Keep your Aadhaar card, bank passbook, and supporting eligibility documents ready",
+          "Open the official myScheme.gov.in listing to review latest guidelines and open the application portal",
+          "Submit the application online or at your nearest CSC / BDO office and save the acknowledgement receipt"
+        ],
+        "bn": [
+          "আপনার আধার কার্ড, ব্যাঙ্ক পাসবই এবং প্রয়োজনীয় নথি প্রস্তুত রাখুন",
+          "সর্বশেষ নিয়মাবলী জানতে অফিসিয়াল myScheme.gov.in পেজ খুলুন",
+          "অনলাইনে বা নিকটতম সিএসসি / বিডিও অফিসে আবেদন জমা দিয়ে রসিদ সংরক্ষণ করুন"
+        ],
+        "as": [
+          "আপোনাৰ আধাৰ কাৰ্ড, বেংক পাছবুক আৰু প্ৰয়োজনীয় নথিপত্ৰ সাজু ৰাখক",
+          "শেহতীয়া নিয়ম-নীতিৰ বাবে অফিচিয়েল myScheme.gov.in পৃষ্ঠা খোলক",
+          "অনলাইন বা ওচৰৰ চিএছচি / বিডিঅ’ কাৰ্যালয়ত আবেদন দাখিল কৰি ৰচিদ ৰাখক"
+        ]
+      }
+    },
+    {
+      "id": "as_live_nari_adalat",
+      "level": "state",
+      "state": "AS",
+      "status": "active",
+      "version": "1.0.0",
+      "name": {
+        "en": "Nari Adalat",
+        "bn": "Nari Adalat",
+        "as": "Nari Adalat",
+        "hi": "Nari Adalat",
+        "ne": "Nari Adalat"
+      },
+      "benefit": {
+        "en": "Official Assam welfare scheme listed on myScheme.gov.in. Check full benefit amount, eligibility criteria, and online application steps on the official portal.",
+        "bn": "আসাম সরকার-এর সরকারি প্রকল্প (myScheme.gov.in থেকে স্বয়ংক্রিয়ভাবে আপডেট করা হয়েছে)। বিস্তারিত সুবিধা ও আবেদনের জন্য অফিসিয়াল পোর্টাল দেখুন।",
+        "as": "অসম চৰকাৰৰ চৰকাৰী আঁচনি (myScheme.gov.in ৰ পৰা স্বয়ংক্ৰিয়ভাৱে আপডেট কৰা হৈছে)। সবিশেষ সুবিধা আৰু আবেদনৰ বাবে অফিচিয়েল পৰ্টেল চাওক।",
+        "hi": "Assam की आधिकारिक योजना (myScheme.gov.in से ऑटो-अपडेटेड)। पूरी पात्रता और लाभ के लिए आधिकारिक पोर्टल देखें।",
+        "ne": "Assam को आधिकारिक योजना (myScheme.gov.in बाट स्वतः अपडेट गरिएको)। पूर्ण लाभ र आवेदन विवरणको लागि आधिकारिक पोर्टल हेर्नुहोस्।"
+      },
+      "eligibility": {
+        "all": [
+          {
+            "field": "state",
+            "op": "==",
+            "value": "AS"
+          },
+          {
+            "field": "has_bank_account",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "documents": [
+        {
+          "id": "aadhaar"
+        },
+        {
+          "id": "bank_passbook"
+        }
+      ],
+      "where": {
+        "office_type": [
+          "csc",
+          "bdo",
+          "dc_office"
+        ],
+        "portal_url": "https://www.myscheme.gov.in/search?keyword=Nari%20Adalat"
+      },
+      "cost": "free",
+      "deadline": null,
+      "source_url": "https://www.myscheme.gov.in/search?keyword=Nari%20Adalat",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [

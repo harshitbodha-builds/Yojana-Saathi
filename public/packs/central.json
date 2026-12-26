@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.29",
-  "updatedAt": "2026-12-25",
+  "version": "2.0.30",
+  "updatedAt": "2026-12-26",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -2895,7 +2895,7 @@
       "id": "central_live_pradhan_mantri_viksit_bharat_rozgar_yojana_p",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Viksit Bharat Rozgar Yojana: Part B- Support to Employers with Focus on Manufacturing Sector",
@@ -2938,7 +2938,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Viksit%20Bharat%20Rozgar%20Yojana%3A%20Part%20B-%20Support%20to%20Employers%20with%20Focus%20on%20Manufacturing%20Sector",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3395,7 +3395,7 @@
       "id": "central_live_pradhan_mantri_krishi_sinchayee_yojana_per_d",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
@@ -3441,7 +3441,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Krishi%20Sinchayee%20Yojana%3A%20Per%20Drop%20More%20Crop",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3614,7 +3614,7 @@
       "id": "central_live_national_means_cum_merit_scholarship_scheme",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Means-cum-Merit Scholarship Scheme",
@@ -3660,7 +3660,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Means-cum-Merit%20Scholarship%20Scheme",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3762,7 +3762,7 @@
       "id": "central_live_national_handloom_development_programme_nhdp",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Handloom Development Programme (NHDP): Scholarship Component",
@@ -3813,7 +3813,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Handloom%20Development%20Programme%20(NHDP)%3A%20Scholarship%20Component",
-      "last_verified": "2026-12-17",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -3984,7 +3984,7 @@
       "id": "central_live_prime_minister_s_scholarship_scheme_for_the_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Prime Minister’s Scholarship Scheme for the Wards of States/UTs Police Personnel",
@@ -4030,7 +4030,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Prime%20Minister%E2%80%99s%20Scholarship%20Scheme%20for%20the%20Wards%20of%20States%2FUTs%20Police%20Personnel",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -4913,7 +4913,7 @@
       "id": "central_live_atal_mission_for_rejuvenation_and_urban_tran",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Atal Mission For Rejuvenation And Urban Transformation",
@@ -4956,7 +4956,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Atal%20Mission%20For%20Rejuvenation%20And%20Urban%20Transformation",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6700,7 +6700,7 @@
       "id": "central_live_national_award_for_individual_excellence",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Award for Individual Excellence",
@@ -6743,7 +6743,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Award%20for%20Individual%20Excellence",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7339,7 +7339,7 @@
       "id": "central_live_pradhan_mantri_bhartiya_janaushadhi_pariyoja",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
@@ -7382,7 +7382,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Bhartiya%20Janaushadhi%20Pariyojana",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8552,7 +8552,7 @@
       "id": "central_live_national_startup_awards",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Startup Awards",
@@ -8595,7 +8595,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Startup%20Awards",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8623,7 +8623,7 @@
       "id": "central_live_national_apprenticeship_promotion_scheme_2",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Apprenticeship Promotion Scheme-2",
@@ -8666,7 +8666,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Apprenticeship%20Promotion%20Scheme-2",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8907,7 +8907,7 @@
       "id": "central_live_pradhan_mantri_dakshta_aur_kushalta_sampann_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH)",
@@ -8950,7 +8950,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Dakshta%20Aur%20Kushalta%20Sampann%20Hitgrahi%20(PM-DAKSH)",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9336,7 +9336,7 @@
       "id": "central_live_national_grassroots_innovation_and_outstandi",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Grassroots Innovation and Outstanding Traditional Knowledge Awards",
@@ -9379,7 +9379,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Grassroots%20Innovation%20and%20Outstanding%20Traditional%20Knowledge%20Awards",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9407,7 +9407,7 @@
       "id": "central_live_national_scheme_of_apprenticeship_training",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Scheme of Apprenticeship Training",
@@ -9450,7 +9450,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scheme%20of%20Apprenticeship%20Training",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10475,7 +10475,7 @@
       "id": "central_live_pradhan_mantri_kisan_maandhan_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Kisan Maandhan Yojana",
@@ -10521,7 +10521,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Kisan%20Maandhan%20Yojana",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10549,7 +10549,7 @@
       "id": "central_live_national_savings_time_deposit_td",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Savings Time Deposit (TD)",
@@ -10592,7 +10592,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Time%20Deposit%20(TD)",
-      "last_verified": "2026-12-24",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10833,7 +10833,7 @@
       "id": "central_live_mahatma_gandhi_national_rural_employment_gua",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Mahatma Gandhi National Rural Employment Guarantee Act",
@@ -10876,7 +10876,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Mahatma%20Gandhi%20National%20Rural%20Employment%20Guarantee%20Act",
-      "last_verified": "2026-12-24",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10975,7 +10975,7 @@
       "id": "central_live_pradhan_mantri_jan_vikas_karyakram",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Jan vikas karyakram",
@@ -11018,7 +11018,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Jan%20vikas%20karyakram",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -11472,7 +11472,7 @@
       "id": "central_live_workers_for_class_9th_to_12th_through_nation",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Workers for Class 9th to 12th Through National Scholarship (JKBOCWWB)",
@@ -11518,7 +11518,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Workers%20for%20Class%209th%20to%2012th%20Through%20National%20Scholarship%20(JKBOCWWB)",
-      "last_verified": "2026-12-21",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -11546,7 +11546,7 @@
       "id": "central_live_pm_poshan_prime_minister_s_overarching_schem",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "PM POSHAN - Prime Minister's Overarching Scheme For Holistic Nourishment",
@@ -11589,7 +11589,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=PM%20POSHAN%20-%20Prime%20Minister's%20Overarching%20Scheme%20For%20Holistic%20Nourishment",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-26",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
