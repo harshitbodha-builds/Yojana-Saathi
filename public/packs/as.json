@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.28",
-  "updatedAt": "2026-12-26",
+  "version": "2.0.29",
+  "updatedAt": "2026-12-27",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2021,7 +2021,7 @@
       "id": "as_live_post_graduate_scholarship_for_ph_d_llm_stude",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Post Graduate Scholarship for Ph.D./LLM Students",
@@ -2073,7 +2073,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Post%20Graduate%20Scholarship%20for%20Ph.D.%2FLLM%20Students",
-      "last_verified": "2026-12-06",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2181,7 +2181,7 @@
       "id": "as_live_combined_merit_scholarship",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Combined Merit Scholarship",
@@ -2233,7 +2233,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Combined%20Merit%20Scholarship",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2572,7 +2572,7 @@
       "id": "as_live_community_canning_training_on_fruit_preserva",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Community Canning & Training On Fruit Preservation",
@@ -2621,7 +2621,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Community%20Canning%20%26%20Training%20On%20Fruit%20Preservation",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2806,7 +2806,7 @@
       "id": "as_live_orthodox_or_specialty_tea_production_subsidy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "\"Orthodox or Specialty Tea Production Subsidy\" under the \"Assam Tea Industries Special Incentives Scheme\"",
@@ -2855,7 +2855,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%22Orthodox%20or%20Specialty%20Tea%20Production%20Subsidy%22%20under%20the%20%22Assam%20Tea%20Industries%20Special%20Incentives%20Scheme%22",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3114,7 +3114,7 @@
       "id": "as_live_promotion_and_development_of_tea_tourism_inf",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Promotion And Development Of Tea Tourism Infrastructure In Assam",
@@ -3163,7 +3163,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Promotion%20And%20Development%20Of%20Tea%20Tourism%20Infrastructure%20In%20Assam",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3422,7 +3422,7 @@
       "id": "as_live_film_finance_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Film Finance Scheme",
@@ -3471,7 +3471,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Film%20Finance%20Scheme",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4038,7 +4038,7 @@
       "id": "as_live_financial_incentive_to_sc_meritorious_boy_st",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Financial Incentive to SC Meritorious Boy Students",
@@ -4087,7 +4087,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Incentive%20to%20SC%20Meritorious%20Boy%20Students",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4192,7 +4192,7 @@
       "id": "as_live_coaching_for_higher_studies",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Coaching For Higher Studies",
@@ -4241,7 +4241,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Coaching%20For%20Higher%20Studies",
-      "last_verified": "2026-12-24",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4657,7 +4657,7 @@
       "id": "as_live_pre_matric_post_matric_scholarship",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pre-Matric & Post-Matric Scholarship",
@@ -4709,7 +4709,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pre-Matric%20%26%20Post-Matric%20Scholarship",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4814,7 +4814,7 @@
       "id": "as_live_chief_minister_s_jeevan_jyoti_swaniyojan_yoj",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister's Jeevan Jyoti Swaniyojan Yojana",
@@ -4863,7 +4863,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister's%20Jeevan%20Jyoti%20Swaniyojan%20Yojana",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5199,7 +5199,7 @@
       "id": "as_live_pre_matric_scholarship_for_scheduled_tribe_s",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pre-Matric Scholarship For Scheduled Tribe Students Studying In Classes 9th & 10th",
@@ -5251,7 +5251,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pre-Matric%20Scholarship%20For%20Scheduled%20Tribe%20Students%20Studying%20In%20Classes%209th%20%26%2010th",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5356,7 +5356,7 @@
       "id": "as_live_ishan_uday_special_scholarship_scheme_for_no",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
@@ -5408,7 +5408,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%E2%80%9CIshan%20Uday%E2%80%9D%20Special%20Scholarship%20Scheme%20For%20North%20Eastern%20Region",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6298,7 +6298,7 @@
       "id": "as_live_scheme_of_scholarship_for_sainik_schools",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Scheme of Scholarship for Sainik Schools",
@@ -6350,7 +6350,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20of%20Scholarship%20for%20Sainik%20Schools",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6609,7 +6609,7 @@
       "id": "as_live_chief_minister_s_free_diagnostic_services",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister’s Free Diagnostic Services",
@@ -6658,7 +6658,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister%E2%80%99s%20Free%20Diagnostic%20Services",
-      "last_verified": "2026-12-15",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6917,7 +6917,7 @@
       "id": "as_live_national_food_security_mission_nfsm",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Food Security Mission NFSM",
@@ -6966,7 +6966,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Food%20Security%20Mission%20NFSM",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7071,7 +7071,7 @@
       "id": "as_live_incentive_award_for_marriage_with_disabled_p",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Incentive Award For Marriage With Disabled Person",
@@ -7123,7 +7123,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Incentive%20Award%20For%20Marriage%20With%20Disabled%20Person",
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7613,7 +7613,7 @@
       "id": "as_live_financial_assistance_for_tagore_cultural_com",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Tagore Cultural Complexes (TCC)",
@@ -7662,7 +7662,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Tagore%20Cultural%20Complexes%20(TCC)",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7690,7 +7690,7 @@
       "id": "as_live_improved_cultivation_and_advanced_retting_ex",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Improved Cultivation and Advanced Retting Exercise (I-CARE)",
@@ -7739,7 +7739,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Improved%20Cultivation%20and%20Advanced%20Retting%20Exercise%20(I-CARE)",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7767,7 +7767,7 @@
       "id": "as_live_scheme_for_financial_assistance_for_veteran_",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Scheme For Financial Assistance For Veteran Artists",
@@ -7816,7 +7816,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20For%20Financial%20Assistance%20For%20Veteran%20Artists",
-      "last_verified": "2026-12-10",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8152,7 +8152,7 @@
       "id": "as_live_promotion_of_tribal_culture",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Promotion of Tribal Culture",
@@ -8201,7 +8201,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Promotion%20of%20Tribal%20Culture",
-      "last_verified": "2026-12-24",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8771,7 +8771,7 @@
       "id": "as_live_pdtti_assam",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "PDTTI-ASSAM",
@@ -8820,7 +8820,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=PDTTI-ASSAM",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-27",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
