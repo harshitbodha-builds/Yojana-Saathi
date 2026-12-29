@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.30",
-  "updatedAt": "2026-12-28",
+  "version": "2.0.31",
+  "updatedAt": "2026-12-29",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2764,7 +2764,7 @@
       "id": "wb_live_disability_pension_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Disability Pension - West Bengal",
@@ -2816,7 +2816,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Disability%20Pension%20-%20West%20Bengal",
-      "last_verified": "2026-12-19",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3229,7 +3229,7 @@
       "id": "wb_live_gatidhara_scheme",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Gatidhara Scheme",
@@ -3278,7 +3278,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Gatidhara%20Scheme",
-      "last_verified": "2026-12-22",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3460,7 +3460,7 @@
       "id": "wb_live_accidental_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Accidental Benefit",
@@ -3509,7 +3509,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Accidental%20Benefit",
-      "last_verified": "2026-12-20",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3537,7 +3537,7 @@
       "id": "wb_live_annapurna_yojana",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Annapurna Yojana",
@@ -3586,7 +3586,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Annapurna%20Yojana",
-      "last_verified": "2026-12-08",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4307,7 +4307,7 @@
       "id": "wb_live_credit_linked_subsidy_scheme_for_rural_entre",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Credit Linked Subsidy Scheme for Rural Entrepreneurs to set up Custom Hiring Centres (CHC) of Farm Machinery",
@@ -4356,7 +4356,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Credit%20Linked%20Subsidy%20Scheme%20for%20Rural%20Entrepreneurs%20to%20set%20up%20Custom%20Hiring%20Centres%20(CHC)%20of%20Farm%20Machinery",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6155,7 +6155,7 @@
       "id": "wb_live_financial_assistance_for_education_of_self_c",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Financial Assistance for Education of Self/ Children of Beneficiaries",
@@ -6207,7 +6207,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Financial%20Assistance%20for%20Education%20of%20Self%2F%20Children%20of%20Beneficiaries",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6235,7 +6235,7 @@
       "id": "wb_live_large_cardamom_irrigation_land_development_i",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Large cardamom Irrigation Land Development : Irrigation equipment (nos)",
@@ -6284,7 +6284,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Large%20cardamom%20Irrigation%20Land%20Development%20%3A%20Irrigation%20equipment%20(nos)",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6392,7 +6392,7 @@
       "id": "wb_live_maternity_benefit",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit",
@@ -6441,7 +6441,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6931,7 +6931,7 @@
       "id": "wb_live_old_age_pension_to_handloom_weavers_under_co",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Old Age Pension To Handloom Weavers Under Coop. Fold",
@@ -6985,7 +6985,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Old%20Age%20Pension%20To%20Handloom%20Weavers%20Under%20Coop.%20Fold",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-29",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
