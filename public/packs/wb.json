@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.31",
-  "updatedAt": "2026-12-29",
+  "version": "2.0.32",
+  "updatedAt": "2026-12-30",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -2764,7 +2764,7 @@
       "id": "wb_live_disability_pension_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Disability Pension - West Bengal",
@@ -2816,7 +2816,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Disability%20Pension%20-%20West%20Bengal",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3075,7 +3075,7 @@
       "id": "wb_live_shikshashree",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Shikshashree",
@@ -3124,7 +3124,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Shikshashree",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3229,7 +3229,7 @@
       "id": "wb_live_gatidhara_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Gatidhara Scheme",
@@ -3278,7 +3278,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Gatidhara%20Scheme",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3460,7 +3460,7 @@
       "id": "wb_live_accidental_benefit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Accidental Benefit",
@@ -3509,7 +3509,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Accidental%20Benefit",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -3537,7 +3537,7 @@
       "id": "wb_live_annapurna_yojana",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Annapurna Yojana",
@@ -3586,7 +3586,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Annapurna%20Yojana",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4461,7 +4461,7 @@
       "id": "wb_live_farm_machinery_bank_fmb_farm_machinery_hub_f",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Farm Machinery Bank (FMB)/Farm Machinery Hub (FMH)",
@@ -4510,7 +4510,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Farm%20Machinery%20Bank%20(FMB)%2FFarm%20Machinery%20Hub%20(FMH)",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6078,7 +6078,7 @@
       "id": "wb_live_toposili_bandhu_old_age_pension_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Toposili Bandhu (Old Age Pension) Scheme",
@@ -6127,7 +6127,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Toposili%20Bandhu%20(Old%20Age%20Pension)%20Scheme",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6312,7 +6312,7 @@
       "id": "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "IVRI Institute Scholarship For M.V.Sc. And Ph.D.",
@@ -6364,7 +6364,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=IVRI%20Institute%20Scholarship%20For%20M.V.Sc.%20And%20Ph.D.",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6392,7 +6392,7 @@
       "id": "wb_live_maternity_benefit",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Maternity Benefit",
@@ -6441,7 +6441,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Maternity%20Benefit",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6623,7 +6623,7 @@
       "id": "wb_live_nijasharee_housing_scheme",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "NIJASHAREE HOUSING SCHEME",
@@ -6672,7 +6672,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=NIJASHAREE%20HOUSING%20SCHEME",
-      "last_verified": "2026-12-28",
+      "last_verified": "2026-12-30",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
