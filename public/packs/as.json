@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.32",
-  "updatedAt": "2026-12-30",
+  "version": "2.0.33",
+  "updatedAt": "2026-12-31",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -2101,7 +2101,7 @@
       "id": "as_live_bidya_lakshmi_loan",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Bidya Lakshmi Loan",
@@ -2153,7 +2153,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Bidya%20Lakshmi%20Loan",
-      "last_verified": "2026-12-25",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2181,7 +2181,7 @@
       "id": "as_live_combined_merit_scholarship",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Combined Merit Scholarship",
@@ -2233,7 +2233,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Combined%20Merit%20Scholarship",
-      "last_verified": "2026-12-27",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2418,7 +2418,7 @@
       "id": "as_live_interest_subvention_scheme_for_housing_loan_",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Interest Subvention Scheme For Housing Loan For Regular State Government Employee Under APUN GHAR",
@@ -2467,7 +2467,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Interest%20Subvention%20Scheme%20For%20Housing%20Loan%20For%20Regular%20State%20Government%20Employee%20Under%20APUN%20GHAR",
-      "last_verified": "2026-12-26",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -2649,7 +2649,7 @@
       "id": "as_live_distribution_of_tractor_unit_under_cmsguy",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Distribution Of Tractor Unit Under CMSGUY",
@@ -2701,7 +2701,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Distribution%20Of%20Tractor%20Unit%20Under%20CMSGUY",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -3576,7 +3576,7 @@
       "id": "as_live_cm_s_jibon_anuprerana_scheme",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "CM's Jibon Anuprerana Scheme",
@@ -3625,7 +3625,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=CM's%20Jibon%20Anuprerana%20Scheme",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4657,7 +4657,7 @@
       "id": "as_live_pre_matric_post_matric_scholarship",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pre-Matric & Post-Matric Scholarship",
@@ -4709,7 +4709,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pre-Matric%20%26%20Post-Matric%20Scholarship",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -5356,7 +5356,7 @@
       "id": "as_live_ishan_uday_special_scholarship_scheme_for_no",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
@@ -5408,7 +5408,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=%E2%80%9CIshan%20Uday%E2%80%9D%20Special%20Scholarship%20Scheme%20For%20North%20Eastern%20Region",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6532,7 +6532,7 @@
       "id": "as_live_awareness_programme_on_child_human_trafficki",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Awareness Programme on Child/Human Trafficking, Family Planning, Legal Awareness, Health etc.",
@@ -6581,7 +6581,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Awareness%20Programme%20on%20Child%2FHuman%20Trafficking%2C%20Family%20Planning%2C%20Legal%20Awareness%2C%20Health%20etc.",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -6763,7 +6763,7 @@
       "id": "as_live_inter_state_border_areas_development_program",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Inter-state Border Areas Development Programme",
@@ -6812,7 +6812,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Inter-state%20Border%20Areas%20Development%20Programme",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -7998,7 +7998,7 @@
       "id": "as_live_death_benefit_a_b_o_c_w_w_b",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Death Benefit (A.B.O.C.W.W.B)",
@@ -8047,7 +8047,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Death%20Benefit%20(A.B.O.C.W.W.B)",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -8848,7 +8848,7 @@
       "id": "as_live_nari_adalat",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Nari Adalat",
@@ -8897,7 +8897,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Nari%20Adalat",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -9079,7 +9079,7 @@
       "id": "as_live_scheme_for_financial_assistance_to_select_st",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Scheme for Financial Assistance to select States/UTs for Skill Development in Electronics System Design and Manufacturin",
@@ -9128,7 +9128,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Scheme%20for%20Financial%20Assistance%20to%20select%20States%2FUTs%20for%20Skill%20Development%20in%20Electronics%20System%20Design%20and%20Manufacturing%20(ESDM)%20sector",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
