@@ -1,8 +1,8 @@
 {
   "packId": "wb_welfare_pack_v2",
   "state": "WB",
-  "version": "2.0.32",
-  "updatedAt": "2026-12-30",
+  "version": "2.0.33",
+  "updatedAt": "2027-01-01",
   "schemes": [
     {
       "id": "wb_lakshmir_bhandar",
@@ -3768,7 +3768,7 @@
       "id": "wb_live_the_west_bengal_incentive_scheme_additional_",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "The West Bengal Incentive Scheme: Additional Incentive on Generation of Employment",
@@ -3817,7 +3817,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20West%20Bengal%20Incentive%20Scheme%3A%20Additional%20Incentive%20on%20Generation%20of%20Employment",
-      "last_verified": "2026-12-28",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -4307,7 +4307,7 @@
       "id": "wb_live_credit_linked_subsidy_scheme_for_rural_entre",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Credit Linked Subsidy Scheme for Rural Entrepreneurs to set up Custom Hiring Centres (CHC) of Farm Machinery",
@@ -4356,7 +4356,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Credit%20Linked%20Subsidy%20Scheme%20for%20Rural%20Entrepreneurs%20to%20set%20up%20Custom%20Hiring%20Centres%20(CHC)%20of%20Farm%20Machinery",
-      "last_verified": "2026-12-29",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -5847,7 +5847,7 @@
       "id": "wb_live_pratyasha_scheme_west_bengal",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pratyasha Scheme- West Bengal",
@@ -5896,7 +5896,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pratyasha%20Scheme-%20West%20Bengal",
-      "last_verified": "2026-12-28",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6312,7 +6312,7 @@
       "id": "wb_live_ivri_institute_scholarship_for_m_v_sc_and_ph",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "IVRI Institute Scholarship For M.V.Sc. And Ph.D.",
@@ -6364,7 +6364,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=IVRI%20Institute%20Scholarship%20For%20M.V.Sc.%20And%20Ph.D.",
-      "last_verified": "2026-12-30",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6854,7 +6854,7 @@
       "id": "wb_live_sishu_saathi",
       "level": "state",
       "state": "WB",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Sishu Saathi",
@@ -6903,7 +6903,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Sishu%20Saathi",
-      "last_verified": "2026-12-19",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -6931,7 +6931,7 @@
       "id": "wb_live_old_age_pension_to_handloom_weavers_under_co",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Old Age Pension To Handloom Weavers Under Coop. Fold",
@@ -6985,7 +6985,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Old%20Age%20Pension%20To%20Handloom%20Weavers%20Under%20Coop.%20Fold",
-      "last_verified": "2026-12-29",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [
@@ -7091,7 +7091,7 @@
       "id": "wb_live_the_west_bengal_incentive_scheme_tourism_pro",
       "level": "state",
       "state": "WB",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "The West Bengal Incentive Scheme: Tourism Promotion Assistance in lieu of Interest Subsidy",
@@ -7140,7 +7140,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=The%20West%20Bengal%20Incentive%20Scheme%3A%20Tourism%20Promotion%20Assistance%20in%20lieu%20of%20Interest%20Subsidy",
-      "last_verified": "2026-12-28",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (West Bengal)",
       "target_groups": [

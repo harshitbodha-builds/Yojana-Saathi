@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.35",
-  "updatedAt": "2026-12-31",
+  "version": "2.0.36",
+  "updatedAt": "2027-01-01",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -4984,7 +4984,7 @@
       "id": "central_live_grant_to_meritorious_wards_of_esm_in_sports_",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Grant to Meritorious Wards of ESM in Sports: National / International Level (Sainik Welfare)",
@@ -5027,7 +5027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Grant%20to%20Meritorious%20Wards%20of%20ESM%20in%20Sports%3A%20National%20%2F%20International%20Level%20(Sainik%20Welfare)",
-      "last_verified": "2026-12-28",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5126,7 +5126,7 @@
       "id": "central_live_national_awards_for_e_governance",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Awards for e-Governance",
@@ -5169,7 +5169,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Awards%20for%20e-Governance",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -5268,7 +5268,7 @@
       "id": "central_live_national_scheme_of_welfare_of_fishermen",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Scheme Of Welfare Of Fishermen",
@@ -5311,7 +5311,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scheme%20Of%20Welfare%20Of%20Fishermen",
-      "last_verified": "2026-12-27",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6558,7 +6558,7 @@
       "id": "central_live_pradhan_mantri_garib_kalyan_anna_yojana",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Garib Kalyan Anna Yojana",
@@ -6601,7 +6601,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Garib%20Kalyan%20Anna%20Yojana",
-      "last_verified": "2026-12-29",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6984,7 +6984,7 @@
       "id": "central_live_pradhan_mantri_kaushal_vikas_yojana_short_te",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Kaushal Vikas Yojana - Short Term Training",
@@ -7027,7 +7027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Kaushal%20Vikas%20Yojana%20-%20Short%20Term%20Training",
-      "last_verified": "2026-12-29",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8836,7 +8836,7 @@
       "id": "central_live_pradhan_mantri_vanbandhu_kalyan_yojana",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Vanbandhu Kalyan Yojana",
@@ -8879,7 +8879,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Vanbandhu%20Kalyan%20Yojana",
-      "last_verified": "2026-12-30",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9407,7 +9407,7 @@
       "id": "central_live_national_scheme_of_apprenticeship_training",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Scheme of Apprenticeship Training",
@@ -9450,7 +9450,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scheme%20of%20Apprenticeship%20Training",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10549,7 +10549,7 @@
       "id": "central_live_national_savings_time_deposit_td",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "National Savings Time Deposit (TD)",
@@ -10592,7 +10592,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Savings%20Time%20Deposit%20(TD)",
-      "last_verified": "2026-12-30",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -11688,7 +11688,7 @@
       "id": "central_live_application_for_subsidy_on_winning_national_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Application for Subsidy on Winning National Award",
@@ -11731,7 +11731,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Application%20for%20Subsidy%20on%20Winning%20National%20Award",
-      "last_verified": "2026-12-28",
+      "last_verified": "2027-01-01",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
