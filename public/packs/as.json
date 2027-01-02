@@ -1,8 +1,8 @@
 {
   "packId": "as_welfare_pack_v2",
   "state": "AS",
-  "version": "2.0.34",
-  "updatedAt": "2027-01-01",
+  "version": "2.0.35",
+  "updatedAt": "2027-01-02",
   "schemes": [
     {
       "id": "as_orunodoi_3",
@@ -4580,7 +4580,7 @@
       "id": "as_live_north_east_skill_centre",
       "level": "state",
       "state": "AS",
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "North East Skill Centre",
@@ -4629,7 +4629,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=North%20East%20Skill%20Centre",
-      "last_verified": "2026-12-24",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [
@@ -4814,7 +4814,7 @@
       "id": "as_live_chief_minister_s_jeevan_jyoti_swaniyojan_yoj",
       "level": "state",
       "state": "AS",
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Chief Minister's Jeevan Jyoti Swaniyojan Yojana",
@@ -4863,7 +4863,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Chief%20Minister's%20Jeevan%20Jyoti%20Swaniyojan%20Yojana",
-      "last_verified": "2026-12-27",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Assam)",
       "target_groups": [

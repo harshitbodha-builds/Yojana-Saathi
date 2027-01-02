@@ -1,8 +1,8 @@
 {
   "packId": "central_welfare_pack_v2",
   "state": "CENTRAL",
-  "version": "2.0.36",
-  "updatedAt": "2027-01-01",
+  "version": "2.0.37",
+  "updatedAt": "2027-01-02",
   "schemes": [
     {
       "id": "central_pm_kisan",
@@ -6558,7 +6558,7 @@
       "id": "central_live_pradhan_mantri_garib_kalyan_anna_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Garib Kalyan Anna Yojana",
@@ -6601,7 +6601,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Garib%20Kalyan%20Anna%20Yojana",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -6984,7 +6984,7 @@
       "id": "central_live_pradhan_mantri_kaushal_vikas_yojana_short_te",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Kaushal Vikas Yojana - Short Term Training",
@@ -7027,7 +7027,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Kaushal%20Vikas%20Yojana%20-%20Short%20Term%20Training",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -7339,7 +7339,7 @@
       "id": "central_live_pradhan_mantri_bhartiya_janaushadhi_pariyoja",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
@@ -7382,7 +7382,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Bhartiya%20Janaushadhi%20Pariyojana",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8836,7 +8836,7 @@
       "id": "central_live_pradhan_mantri_vanbandhu_kalyan_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Vanbandhu Kalyan Yojana",
@@ -8879,7 +8879,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Vanbandhu%20Kalyan%20Yojana",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -8907,7 +8907,7 @@
       "id": "central_live_pradhan_mantri_dakshta_aur_kushalta_sampann_",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi (PM-DAKSH)",
@@ -8950,7 +8950,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Pradhan%20Mantri%20Dakshta%20Aur%20Kushalta%20Sampann%20Hitgrahi%20(PM-DAKSH)",
-      "last_verified": "2026-12-28",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -9407,7 +9407,7 @@
       "id": "central_live_national_scheme_of_apprenticeship_training",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "National Scheme of Apprenticeship Training",
@@ -9450,7 +9450,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=National%20Scheme%20of%20Apprenticeship%20Training",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -10833,7 +10833,7 @@
       "id": "central_live_mahatma_gandhi_national_rural_employment_gua",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Mahatma Gandhi National Rural Employment Guarantee Act",
@@ -10876,7 +10876,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Mahatma%20Gandhi%20National%20Rural%20Employment%20Guarantee%20Act",
-      "last_verified": "2026-12-26",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -11188,7 +11188,7 @@
       "id": "central_live_mukhyamantri_ayushman_aarogya_yojana",
       "level": "central",
       "state": null,
-      "status": "closed",
+      "status": "active",
       "version": "1.0.0",
       "name": {
         "en": "Mukhyamantri Ayushman Aarogya Yojana",
@@ -11231,7 +11231,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Mukhyamantri%20Ayushman%20Aarogya%20Yojana",
-      "last_verified": "2026-12-16",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
@@ -11259,7 +11259,7 @@
       "id": "central_live_honor_encouragement_of_national_internationa",
       "level": "central",
       "state": null,
-      "status": "active",
+      "status": "closed",
       "version": "1.0.0",
       "name": {
         "en": "Honor/ Encouragement of National/ International Level Tribal Sports Player",
@@ -11302,7 +11302,7 @@
       "cost": "free",
       "deadline": null,
       "source_url": "https://www.myscheme.gov.in/search?keyword=Honor%2F%20Encouragement%20of%20National%2F%20International%20Level%20Tribal%20Sports%20Player",
-      "last_verified": "2026-12-17",
+      "last_verified": "2027-01-02",
       "verified_by": "myscheme_live_sync",
       "owner": "myscheme.gov.in (Central)",
       "target_groups": [
